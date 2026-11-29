@@ -331,7 +331,7 @@
     <div class="quiz-head">
       <div class="sec-label">The taste quiz</div>
       <h2 class="sec-title">Find your 5 perfect Malaysian beans</h2>
-      <p class="sec-sub">Five quick taps. We'll read your taste, name your coffee profile, and match you to beans — and the roasters who make them — from across all 55.</p>
+      <p class="sec-sub">Six quick taps. We'll read your taste, name your coffee profile, and match you to beans — and the roasters who make them — from across all 55.</p>
     </div>
 
     <div class="quiz-card">
@@ -339,7 +339,7 @@
 
       <!-- Q1 — black or milk -->
       <div class="quiz-step active" data-step="1">
-        <div class="quiz-q-num">Question 1 of 5</div>
+        <div class="quiz-q-num">Question 1 of 6</div>
         <div class="quiz-q">First up — how do you take your coffee?</div>
         <div class="quiz-hint">However you drink it most days.</div>
         <div class="quiz-opts" data-single data-key="milk">
@@ -356,7 +356,7 @@
 
       <!-- Q2 — brew -->
       <div class="quiz-step" data-step="2">
-        <div class="quiz-q-num">Question 2 of 5</div>
+        <div class="quiz-q-num">Question 2 of 6</div>
         <div class="quiz-q">How do you usually brew at home?</div>
         <div class="quiz-hint">Pick the one you reach for most.</div>
         <div class="quiz-opts" data-single data-key="brew">
@@ -375,7 +375,7 @@
 
       <!-- Q3 — flavour (icon cards) -->
       <div class="quiz-step" data-step="3">
-        <div class="quiz-q-num">Question 3 of 5</div>
+        <div class="quiz-q-num">Question 3 of 6</div>
         <div class="quiz-q">What flavours pull you in?</div>
         <div class="quiz-hint">Pick up to 2.</div>
         <div class="quiz-opts icons" data-multi="2">
@@ -395,7 +395,7 @@
 
       <!-- Q4 — roast (5 levels) -->
       <div class="quiz-step" data-step="4">
-        <div class="quiz-q-num">Question 4 of 5</div>
+        <div class="quiz-q-num">Question 4 of 6</div>
         <div class="quiz-q">Roast level you reach for?</div>
         <div class="quiz-hint">From bright and light to deep and dark — no wrong answer.</div>
         <div class="quiz-opts" data-single data-key="roast">
@@ -414,7 +414,7 @@
 
       <!-- Q5 — budget -->
       <div class="quiz-step" data-step="5">
-        <div class="quiz-q-num">Question 5 of 5</div>
+        <div class="quiz-q-num">Question 5 of 6</div>
         <div class="quiz-q">Rough budget per 200g bag?</div>
         <div class="quiz-hint">So we match beans you'd actually buy.</div>
         <div class="quiz-opts" data-single data-key="budget">
@@ -430,8 +430,25 @@
         </div>
       </div>
 
-      <!-- EMAIL GATE -->
+      <!-- Q6 — how they found us (attribution) -->
       <div class="quiz-step" data-step="6">
+        <div class="quiz-q-num">Question 6 of 6</div>
+        <div class="quiz-q">Last one — how did you hear about us?</div>
+        <div class="quiz-hint">Helps us know where to keep showing up.</div>
+        <div class="quiz-opts" data-single data-key="referral">
+          <button class="quiz-opt" data-val="instagram">Instagram</button>
+          <button class="quiz-opt" data-val="tiktok">TikTok</button>
+          <button class="quiz-opt" data-val="google-search">Searching on Google</button>
+          <button class="quiz-opt" data-val="word-of-mouth">Word of mouth</button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back">← Back</button>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- EMAIL GATE -->
+      <div class="quiz-step" data-step="7">
         <div class="gate">
           <div class="gate-icon">✦</div>
           <div class="gate-title">Your coffee profile is ready.</div>
@@ -450,7 +467,7 @@
       </div>
 
       <!-- RESULTS -->
-      <div class="quiz-step" data-step="7">
+      <div class="quiz-step" data-step="8">
         <div class="verdict" id="verdict"></div>
         <div class="results-head">
           <div class="results-title" id="resultsTitle">Your beans are on the way ✦</div>
@@ -568,7 +585,7 @@
   <script>
     var FORMSPREE = 'https://formspree.io/f/mnjbkkaj';
     var BEANS = [];
-    var answers = { milk: null, brew: null, flavours: [], roast: null, budget: null };
+    var answers = { milk: null, brew: null, flavours: [], roast: null, budget: null, referral: null };
 
     // ---------- helpers ----------
     function parsePrice(s) {
@@ -685,8 +702,8 @@
     function goStep(n) {
       current = n;
       stepEls.forEach(function (s) { s.classList.toggle('active', parseInt(s.dataset.step) === n); });
-      var pct = Math.min(n, 5) / 5 * 100;
-      if (n >= 6) pct = 100;
+      var pct = Math.min(n, 6) / 6 * 100;
+      if (n >= 7) pct = 100;
       document.getElementById('progressBar').style.width = pct + '%';
       var card = document.querySelector('.quiz-card');
       if (n > 1) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -825,12 +842,12 @@
       var consent = (consentBox && consentBox.checked) ? 'yes' : 'no';
       var btn = document.getElementById('gateBtn');
       btn.textContent = 'Matching…'; btn.disabled = true;
-      gtag('event', 'quiz_complete');
+      gtag('event', 'quiz_complete', { referral: answers.referral || 'not-answered' });
       answers.name = name;
       var payload = {
         name: name, email: email, source: 'find-your-beans-quiz',
         milk: answers.milk, brew: answers.brew, flavours: answers.flavours.join(', '),
-        roast: answers.roast, budget: answers.budget,
+        roast: answers.roast, budget: answers.budget, referral: answers.referral,
         marketing_consent: consent
       };
       fetch(FORMSPREE, {
@@ -875,7 +892,7 @@
       if (answers.name) {
         document.getElementById('resultsTitle').textContent = 'Your beans are on the way, ' + answers.name + ' ✦';
       }
-      goStep(7);
+      goStep(8);
     }
 
     // ---------- NEWSLETTER ----------
