@@ -90,7 +90,16 @@ RewriteRule ^ /posts/%1 [NC,R=301,L]
 # ──────────────────────────────────────────────────
 
 <IfModule mod_headers.c>
-Header set Content-Security-Policy "script-src 'self' 'unsafe-inline' 'unsafe-eval' *thebeanshub.com"
+# Content-Security-Policy - script-src only. Allowed script origins:
+#   'self' + *.thebeanshub.com  -> our own JS (e.g. /js/lenis.min.js) and subdomains
+#   'unsafe-inline'             -> inline gtag config + inline onclick buy_click handlers
+#   'unsafe-eval'               -> kept from the original policy
+#   *.googletagmanager.com      -> gtag.js for GA4 G-JY42YLKPRM (every page)
+#   *.google-analytics.com      -> GA4's own helper script loads
+#   unpkg.com                   -> Leaflet 1.9.4 on /posts/specialty-coffee-johor
+# No Google Ads/doubleclick tags exist on the site, so those domains are deliberately absent.
+# WARNING: Any new third-party <script> domain must be added here or it will be silently blocked.
+Header set Content-Security-Policy "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.thebeanshub.com https://*.googletagmanager.com https://*.google-analytics.com https://unpkg.com"
 </IfModule>
 
 # ── Server-Side Includes (SSI): shared header/footer partials ──
