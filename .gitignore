@@ -68,3 +68,10 @@ img/Girl-bought-coffee-from-the-beans-hub.jpeg
 # img/iced-latte/iced-latte-hero-*.jpg are real site assets. Pattern, not exact
 # names, so the next camera original can't slip through either.
 img/iced-latte/TheBeansHub-*
+
+# Search Console performance exports (29 Nov 2026). Google exports these as a
+# folder of CSVs named "<property>-Performance-on-Search-<date>/", and they land
+# in the repo root, which IS the public webroot — committing one publishes our
+# own query, click and position data as a downloadable file. Pattern, not an
+# exact name, so next month's export can't slip through either.
+*-Performance-on-Search-*/
