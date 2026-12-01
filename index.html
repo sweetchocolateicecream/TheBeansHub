@@ -66,7 +66,7 @@
     /* HERO */
     .hero-wrapper { padding: 126px 20px 0; background: var(--cream); }
     .hero { position: relative; min-height: 92vh; border-radius: 24px; overflow: hidden; display: flex; align-items: center; }
-    .hero-bg { position: absolute; inset: 0; border-radius: 24px; background: linear-gradient(135deg, rgba(41,98,65,0.88) 0%, rgba(41,98,65,0.45) 55%, rgba(41,98,65,0.3) 100%), url('img/hero-bg.jpg') center/cover no-repeat; }
+    .hero-bg { position: absolute; inset: 0; border-radius: 24px; background: linear-gradient(135deg, rgba(37, 77, 53, 0.88) 0%, rgba(113, 100, 67, 0.45) 55%, rgba(225, 230, 227, 0.3) 100%), url('img/hero-bg.jpg') center/cover no-repeat; }
     .hero-grain { position: absolute; inset: 0; border-radius: 24px; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; }
     .hero-dots { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
     .hero-dot { position: absolute; background: rgba(253,161,29,0.35); border-radius: 50%; animation: floatDot linear infinite; }
@@ -404,17 +404,15 @@
       <div class="hero-grain"></div>
       <div class="hero-dots" id="heroDots"></div>
       <div class="hero-content">
-        <div class="hero-eyebrow" data-anim="up" data-anim-on="load">☕ Roasted in Malaysia</div>
+        <div class="hero-eyebrow" data-anim="up" data-anim-on="load">Specialty Coffee Beans in Malaysia</div>
         <h1 class="hero-title" data-anim="split" data-anim-on="load" data-anim-delay="0.12" data-anim-stagger="0.07">Find the cup you've<br />been <em>looking for</em></h1>
         <p class="hero-sub" data-anim="up" data-anim-on="load" data-anim-delay="0.5">Discover, compare and fall for specialty beans from Malaysia's best roasters — then buy fresh, straight from the source.</p>
         <div class="hero-actions" data-anim="up" data-anim-on="load" data-anim-delay="0.62">
-          <a class="btn-primary" href="/find-your-beans">Find Your Perfect Bean →</a>
-          <a class="btn-ghost" href="/shop">Browse all beans →</a>
-          <a class="btn-ghost" href="#flavour-finder">Find by taste ↓</a>
+          <a class="btn-primary" href="/shop">Browse all beans →</a>
+          <a class="btn-ghost" href="/find-your-beans">Find Your Perfect Bean →</a>
         </div>
-        <p class="hero-trust" data-anim="up" data-anim-on="load" data-anim-delay="0.74"><strong>872 beans</strong> · <strong>64 roasters</strong> · one place, no middleman</p>
+        <p class="hero-trust" data-anim="up" data-anim-on="load" data-anim-delay="0.74"><strong>872 beans</strong> · <strong>64 roasters</strong> available at your fingertips</p>
       </div>
-      <div class="hero-teaser">What does your perfect cup taste like?</div>
     </section>
   </div>
 
@@ -436,18 +434,18 @@
         <a class="persona-card" href="/shop?maxprice=50&amp;sort=price_asc">
           <span class="persona-emoji">☕</span>
           <span class="persona-name">Daily driver under RM50</span>
-          <span class="persona-desc">Great-value everyday beans that won't break the budget.</span>
+          <span class="persona-desc">per 200g. Great-value everyday beans that won't break the budget.</span>
           <span class="persona-link">Show me →</span>
         </a>
         <a class="persona-card" href="/shop?sort=price_desc">
           <span class="persona-emoji">✨</span>
-          <span class="persona-name">Impress a guest</span>
+          <span class="persona-name">A Treat For Yourself</span>
           <span class="persona-desc">Showpiece lots and rare finds for when the cup needs to wow.</span>
           <span class="persona-link">Show me →</span>
         </a>
         <a class="persona-card" href="/shop?taste=Fruity&amp;roast=Light">
           <span class="persona-emoji">🍓</span>
-          <span class="persona-name">Bright &amp; fruity</span>
+          <span class="persona-name">Bright & fruity</span>
           <span class="persona-desc">Light roasts bursting with juicy, vibrant flavour.</span>
           <span class="persona-link">Show me →</span>
         </a>
@@ -669,12 +667,12 @@
         <div class="stat-item" data-anim="left">
           <div class="stat-num" data-target="872">0</div>
           <div class="stat-label">Coffee Beans Listed</div>
-          <p class="stat-desc">Every specialty bag we can track down in Malaysia, filtered by taste note, roast level, origin and process.</p>
+          <p class="stat-desc">Every specialty bag we can find in Malaysia, filtered by taste note, roast level, origin and process.</p>
         </div>
         <div class="stat-item" data-anim="left" data-anim-delay="0.18">
           <div class="stat-num" data-target="64">0</div>
           <div class="stat-label">Malaysian Roasters</div>
-          <p class="stat-desc">From KL cafe roasteries to small-batch roasters up the peninsula, each one linked straight to their own shop.</p>
+          <p class="stat-desc">From award winning roasters to micro roasteries in Malaysia.</p>
         </div>
         <div class="stat-item" data-anim="left" data-anim-delay="0.36">
           <div class="stat-num" data-target="28">0</div>
