@@ -588,10 +588,21 @@ function toggleMenu() {
     tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
   }
   if (headings[0]) setActive(headings[0].id);
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
-  }, { rootMargin: '-10% 0px -80% 0px', threshold: 0 });
-  headings.forEach(h => observer.observe(h));
+  let tocRaf = 0;
+  function syncActive() {
+    tocRaf = 0;
+    const line = 120;
+    let current = headings[0];
+    for (let i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
+      else break;
+    }
+    setActive(current.id);
+  }
+  function queueSync() { if (!tocRaf) tocRaf = requestAnimationFrame(syncActive); }
+  window.addEventListener('scroll', queueSync, { passive: true });
+  window.addEventListener('resize', queueSync, { passive: true });
+  syncActive();
   document.querySelectorAll('.toc-link[href^="#"]').forEach(link => {
     link.addEventListener('click', function (e) {
       const target = document.querySelector(this.getAttribute('href'));
