@@ -12,21 +12,21 @@
 <meta charset="utf-8"/>
 <meta content="jqlfBshOy4vgYUb478viCuTswoIsaWL_jdOhL0srx0w" name="google-site-verification"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Coffee Taste Notes in Malaysia: The Flavour Atlas | The Beans Hub</title>
-<meta name="description" content="We mapped taste notes across 868 Malaysian-roasted beans — which origin tastes like strawberry or jasmine, plus beans that taste like lemongrass, Milo and biscoff."/>
+<title>Coffee Taste Notes in Malaysia: What 861 Bags Taste Like | The Beans Hub</title>
+<meta name="description" content="We read the taste notes on 861 bags from 64 Malaysian roasters and counted every flavour. Chocolate leads, orange follows — and 233 bags taste of local fruit."/>
 <meta name="robots" content="index, follow"/>
 <link href="/img/thebeanshub_logo.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link rel="canonical" href="https://www.thebeanshub.com/posts/coffee-taste-notes-malaysia"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="Coffee Taste Notes in Malaysia: The Flavour Atlas | The Beans Hub"/>
-<meta property="og:description" content="We mapped taste notes across 868 Malaysian-roasted beans — which origin tastes like strawberry or jasmine, plus beans that taste like lemongrass, Milo and biscoff."/>
+<meta property="og:title" content="Coffee Taste Notes in Malaysia: What 861 Bags Taste Like | The Beans Hub"/>
+<meta property="og:description" content="We read the taste notes on 861 bags from 64 Malaysian roasters and counted every flavour. Chocolate leads, orange follows — and 233 bags taste of local fruit."/>
 <meta property="og:url" content="https://www.thebeanshub.com/posts/coffee-taste-notes-malaysia"/>
 <meta property="og:image" content="https://www.thebeanshub.com/img/how-to-read-flavour-notes-2.webp"/>
 <meta property="og:site_name" content="The Beans Hub"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Coffee Taste Notes in Malaysia: The Flavour Atlas | The Beans Hub"/>
-<meta name="twitter:description" content="We mapped taste notes across 868 Malaysian-roasted beans — which origin tastes like strawberry or jasmine, plus beans that taste like lemongrass, Milo and biscoff."/>
+<meta name="twitter:title" content="Coffee Taste Notes in Malaysia: What 861 Bags Taste Like | The Beans Hub"/>
+<meta name="twitter:description" content="We read the taste notes on 861 bags from 64 Malaysian roasters and counted every flavour. Chocolate leads, orange follows — and 233 bags taste of local fruit."/>
 <meta name="twitter:image" content="https://www.thebeanshub.com/img/how-to-read-flavour-notes-2.webp"/>
 <script type="application/ld+json">
 {
@@ -58,11 +58,11 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Coffee Taste Notes in Malaysia: The Flavour Atlas | The Beans Hub",
-  "description": "We mapped taste notes across 868 Malaysian-roasted beans — which origin tastes like strawberry or jasmine, plus beans that taste like lemongrass, Milo and biscoff.",
+  "headline": "Coffee Taste Notes in Malaysia: What 861 Bags Taste Like | The Beans Hub",
+  "description": "We read the taste notes on 861 bags from 64 Malaysian roasters and counted every flavour. Chocolate leads, orange follows — and 233 bags taste of local fruit.",
   "url": "https://www.thebeanshub.com/posts/coffee-taste-notes-malaysia",
   "datePublished": "2026-07-03",
-  "dateModified": "2026-07-03",
+  "dateModified": "2026-12-01",
   "image": "https://www.thebeanshub.com/img/how-to-read-flavour-notes-2.webp",
   "author": {
     "@type": "Organization",
@@ -340,6 +340,55 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+/* ---- bean rail: shop-style product cards, horizontally scrollable ---- */
+/* .post-body is a grid item carrying `margin: 0 auto`, and auto margins on a grid
+   item switch it from stretch to fit-content sizing. With a 1585px-wide rail inside,
+   fit-content resolves to its own max-width (720px), so the column blew out on any
+   screen under ~760px. width:100% restores stretch; min-width:0 lets it shrink.
+   Scoped to this page -- the same latent bug sits in every post that gets wide content. */
+.post-body { width: 100%; min-width: 0; }
+.bean-rail, .bean-rail-track, .local-table-wrap { min-width: 0; }
+.bean-rail { margin: 32px 0 10px; }
+.bean-rail-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 4px 4px 16px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.bean-rail-track::-webkit-scrollbar { height: 8px; }
+.bean-rail-track::-webkit-scrollbar-track { background: transparent; }
+.bean-rail-track::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.bean-rail-track::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.bean-rail .card { flex: 0 0 240px; width: 240px; scroll-snap-align: start; background: var(--white); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+.bean-rail .card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(41, 98, 65, 0.12); }
+.bean-rail .card-img { width: 100%; height: 180px; object-fit: cover; background: var(--cream); display: block; }
+.bean-rail .card-img-placeholder { width: 100%; height: 180px; background: linear-gradient(135deg, #f0ebe0 0%, #DDD0BC 100%); align-items: center; justify-content: center; font-size: 2.5rem; }
+.bean-rail .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.bean-rail .card-brand { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
+.bean-rail .card-name { font-family: var(--font-display, "Outfit", sans-serif); font-size: 1rem; font-weight: 700; color: var(--green); line-height: 1.3; }
+.bean-rail .card-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.bean-rail .card-meta-item { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 3px; }
+.bean-rail .card-meta-item span { color: var(--green); font-weight: 500; }
+.bean-rail .taste-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.bean-rail .taste-tag { padding: 2px 8px; background: var(--tag-bg); color: var(--green); border-radius: 10px; font-size: 0.68rem; font-weight: 500; }
+.bean-rail .card-footer { padding: 12px 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); margin-top: auto; }
+.bean-rail .card-price { font-family: var(--font-display, "Outfit", sans-serif); font-size: 1.05rem; font-weight: 700; color: var(--green); }
+.bean-rail .card-price-sub { font-family: "Outfit", sans-serif; font-size: 0.68rem; color: var(--muted); font-weight: 400; }
+.bean-rail .buy-btn { padding: 8px 16px; background: var(--orange); color: #fff; border: none; border-radius: 8px; font-family: "Outfit", sans-serif; font-size: 0.8rem; font-weight: 600; text-decoration: none; display: inline-block; white-space: nowrap; transition: background 0.2s, transform 0.15s; letter-spacing: 0.02em; }
+.bean-rail .buy-btn:hover { background: var(--orange-dark); transform: scale(1.03); }
+.bean-rail-more { flex: 0 0 180px; width: 180px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px; background: var(--tag-bg); border: 1px dashed var(--border); border-radius: 14px; text-decoration: none; color: var(--green); font-family: "Outfit", sans-serif; font-weight: 600; font-size: 0.92rem; line-height: 1.35; transition: background 0.2s, transform 0.2s; }
+.bean-rail-more:hover { background: #e7dfcf; transform: translateY(-3px); }
+.bean-rail-more-arrow { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+.bean-rail-hint { font-size: 0.78rem; color: var(--muted); margin: 0 0 30px; }
+.bean-rail-hint a { color: var(--green); font-weight: 600; }
+/* ---- local flavour count table ---- */
+.local-table-wrap { overflow-x: auto; margin: 24px 0; border: 1px solid var(--border); border-radius: 14px; }
+.local-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--white); }
+.local-table th { background: var(--tag-bg); color: var(--green); font-family: "Outfit", sans-serif; font-weight: 700; text-align: left; padding: 11px 14px; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.local-table td { padding: 9px 14px; border-top: 1px solid var(--border); color: var(--text); }
+.local-table td:nth-child(2), .local-table td:nth-child(4) { font-family: "Outfit", sans-serif; font-weight: 700; color: var(--green); width: 64px; }
+/* safety net: never let a content image blow out the column again */
+.post-body img { max-width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .bean-rail .card, .bean-rail-more { flex-basis: 215px; width: 215px; }
+  .bean-rail-track { gap: 12px; }
+}
+
 </style>
 </head><body>
 <!--#include virtual="/partials/header.html" -->
@@ -347,30 +396,36 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Local Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Local Guide</span></div>
-<h1>Coffee Taste Notes in Malaysia: A Flavour Atlas of 868 Beans</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>July 2026</span><span class="hero-meta-dot"></span><span>10 min read</span></div>
+<h1>Coffee Taste Notes in Malaysia: What 861 Bags Actually Taste Like</h1>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>July 2026</span><span class="hero-meta-dot"></span><span>9 min read</span></div>
 </div>
 </div>
-<figure class="hero-figure"><img src="/img/how-to-read-flavour-notes-2.webp" alt="Coffee Taste Notes in Malaysia: A Flavour Atlas of 868 Beans"/></figure>
+<figure class="hero-figure"><img src="/img/how-to-read-flavour-notes-2.webp" alt="Coffee Taste Notes in Malaysia: What 861 Bags Actually Taste Like"/></figure>
 <div class="post-layout">
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
-<p class="rail-title">Coffee Taste Notes in Malaysia: A Flavour Atlas of 868 Beans</p>
-<p class="rail-date">July 2026 · 10 min read</p>
+<p class="rail-title">Coffee Taste Notes in Malaysia: What 861 Bags Actually Taste Like</p>
+<p class="rail-date">July 2026 · 9 min read</p>
 <div class="rail-toc-title">On this page</div>
-<nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#the-map">The flavour map</a>
-<a class="toc-link" href="#if-you-like">If you like this, buy that</a>
-<a class="toc-link" href="#flavour-price">Flavour has a price tag</a>
-<a class="toc-link" href="#only-one">The one-of-a-kind shelf</a>
-<a class="toc-link" href="#liberica">The Malaysian signature</a>
+<nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#chocolate">Chocolate, the biggest shelf</a>
+<a class="toc-link" href="#orange">Orange and citrus</a>
+<a class="toc-link" href="#tea">The tea shelf</a>
+<a class="toc-link" href="#flowers">The flower shelf</a>
+<a class="toc-link" href="#local">Our shelf: local fruit</a>
+<a class="toc-link" href="#liberica">Liberica, the one that’s ours</a>
+<a class="toc-link" href="#strange">The strange corner</a>
+<a class="toc-link" href="#what-to-do">What to do with this</a>
 <a class="toc-link" href="#faq">FAQ</a></nav>
 <details>
 <summary>On this page</summary>
-<nav class="toc-nav"><a class="toc-link" href="#the-map">The flavour map</a>
-<a class="toc-link" href="#if-you-like">If you like this, buy that</a>
-<a class="toc-link" href="#flavour-price">Flavour has a price tag</a>
-<a class="toc-link" href="#only-one">The one-of-a-kind shelf</a>
-<a class="toc-link" href="#liberica">The Malaysian signature</a>
+<nav class="toc-nav"><a class="toc-link" href="#chocolate">Chocolate, the biggest shelf</a>
+<a class="toc-link" href="#orange">Orange and citrus</a>
+<a class="toc-link" href="#tea">The tea shelf</a>
+<a class="toc-link" href="#flowers">The flower shelf</a>
+<a class="toc-link" href="#local">Our shelf: local fruit</a>
+<a class="toc-link" href="#liberica">Liberica, the one that’s ours</a>
+<a class="toc-link" href="#strange">The strange corner</a>
+<a class="toc-link" href="#what-to-do">What to do with this</a>
 <a class="toc-link" href="#faq">FAQ</a></nav>
 </details>
 <div class="share-panel">
@@ -386,228 +441,692 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 </aside>
 <div class="post-body">
+<p>For about a year I read taste notes the way I read the ingredients on a packet of biscuits. Which is to say — I didn't. I looked at the origin, looked at the price, looked at whether it said light or dark, and bought.</p>
 
-<p>Somewhere in Malaysia right now, a roaster is selling a coffee that tastes like lemongrass. Another one tastes like Milo. There's a bean with biscoff on the label, one with brown sugar milk tea, and one that tastes like a cigar. These aren't gimmicks — they're real coffee taste notes on real bags from Malaysian roasters, and they're hiding in plain sight among the 868 beans we mapped for this atlas. If you've ever picked up a bag, read "bergamot, coffee blossom, roselle" and quietly put it back down — this page is the translation layer.</p>
-<p><em>The atlas covers the taste notes of 868 beans across 64 Malaysian roasters in The Beans Hub catalogue, mapped mid-2026. One honest caveat: notes are what the roaster tastes and promises, not a lab result — treat them as a well-informed preview, not a guarantee.</em></p>
+<p>Then one night I sat down with our whole catalogue open in one window and started copying out the taste notes. All of them. 861 bags that bother to tell you what's inside. I wanted to know one simple thing: <strong>if you walked past every specialty coffee bag in Malaysia, what would you smell the most?</strong></p>
 
-<hr class="section-rule"/>
-<h2 id="the-map">The flavour map: 8 families, one search box</h2>
-<p>Every taste note on the Malaysian market sorts into eight flavour families — the same eight you can filter by in <a href="/shop">our catalogue</a>. Type a flavour you love into the box (try <em>strawberry</em>, <em>caramel</em> or <em>jasmine</em>), or tap a family to open it.</p>
+<p>It took me three evenings and I ended up with 940 different phrases. Some roasters wrote four words. Some wrote <em>"Mata Kucing, Bunga Kantan, Roselle Syrup, Durian Crepe, Burrata"</em> — which I'll come back to, because that one made me put my laptop down.</p>
 
-<div class="flavour-search">🔍 <input type="text" id="flavourSearch" placeholder="Type a flavour… strawberry, caramel, jasmine, lychee" aria-label="Search taste notes"/></div>
-<div class="flavour-map" id="flavourMap">
+<p>This is what I found. Not a lecture on how to cup coffee, I'm not the person for that. Just a walk down the shelf, from the front where everything is familiar, to the back where it gets strange.</p>
 
-<details class="flavour-cat" open>
-<summary><img src="/img/beanshub-icons/fruity_taste_note.jpeg" alt="Fruity taste notes icon"/><div><div class="flavour-cat-name">Fruity</div><div class="flavour-cat-count">On 653 of 868 beans — the biggest family by far</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>berries</span><span>orange</span><span>mango</span><span>peach</span><span>pineapple</span><span>apricot</span><span>red apple</span><span>cherry</span><span>tangerine</span><span>plum</span><span>blueberry</span><span>blackcurrant</span><span>strawberry</span><span>lychee</span><span>grapefruit</span><span>raisin</span><span>jackfruit</span><span>longan</span><span>watermelon</span><span>pomelo</span></div>
-<a href="/shop/natural-process-coffee-beans">Browse fruit-forward natural process beans →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/sweet_taste_note.jpeg" alt="Sweet taste notes icon"/><div><div class="flavour-cat-name">Sweet</div><div class="flavour-cat-count">On 337 beans</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>caramel</span><span>honey</span><span>brown sugar</span><span>vanilla</span><span>toffee</span><span>sugar cane</span><span>gula melaka</span><span>molasses</span><span>maple syrup</span><span>butterscotch</span><span>cotton candy</span><span>biscoff</span></div>
-<a href="/shop">Browse the full catalogue for sweet profiles →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/cocoa_taste_note.jpeg" alt="Nutty and cocoa taste notes icon"/><div><div class="flavour-cat-name">Nutty / Cocoa</div><div class="flavour-cat-count">On 299 beans — the everyday family</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>chocolate</span><span>dark chocolate</span><span>milk chocolate</span><span>nutty</span><span>almond</span><span>hazelnut</span><span>peanut butter</span><span>praline</span><span>cocoa nibs</span><span>walnut</span></div>
-<a href="/shop/brazil-coffee-beans">Browse Brazil beans — the home of chocolate &amp; nuts →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/floral_taste_note.jpeg" alt="Floral taste notes icon"/><div><div class="flavour-cat-name">Floral</div><div class="flavour-cat-count">On 265 beans — the priciest family</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>jasmine</span><span>rose</span><span>orange blossom</span><span>bergamot</span><span>coffee blossom</span><span>roselle</span><span>lavender</span><span>hibiscus</span><span>ginger flower</span></div>
-<a href="/shop/ethiopia-coffee-beans">Browse Ethiopia beans — floral headquarters →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/roasted_taste_note.jpeg" alt="Roasted taste notes icon"/><div><div class="flavour-cat-name">Roasted</div><div class="flavour-cat-count">On 43 beans</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>smoke</span><span>tobacco</span><span>pipe tobacco</span><span>toast</span><span>roasted almond</span><span>cigar</span><span>dark cocoa</span></div>
-<a href="/shop/indonesia-coffee-beans">Browse Indonesia beans — deep &amp; roasty →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/green_taste_note.jpeg" alt="Green and vegetative taste notes icon"/><div><div class="flavour-cat-name">Green / Vegetative</div><div class="flavour-cat-count">On 47 beans</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>black tea</span><span>oolong</span><span>herbal</span><span>tea-like</span><span>pandan</span><span>grassy</span><span>sarsaparilla</span></div>
-<a href="/shop/washed-process-coffee-beans">Browse clean washed-process beans →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/spices_taste_note.jpeg" alt="Spices taste notes icon"/><div><div class="flavour-cat-name">Spices</div><div class="flavour-cat-count">On 35 beans</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>cinnamon</span><span>clove</span><span>nutmeg</span><span>spice</span><span>ginger</span></div>
-<a href="/shop/indonesia-coffee-beans">Browse Indonesia beans — where spice lives →</a>
-</div>
-</details>
-
-<details class="flavour-cat">
-<summary><img src="/img/beanshub-icons/sour:fermented_taste_note.jpeg" alt="Sour and fermented taste notes icon"/><div><div class="flavour-cat-name">Sour / Fermented</div><div class="flavour-cat-count">On 39 beans — small but wild</div></div><span class="flavour-cat-arrow">▾</span></summary>
-<div class="flavour-cat-body">
-<div class="flavour-chips"><span>winey</span><span>boozy</span><span>red wine</span><span>fermented</span><span>yogurt</span><span>ribena</span></div>
-<a href="/shop/fermented-coffee-beans">Browse fermented-process beans →</a>
-</div>
-</details>
-
-</div>
-<p class="flavour-map-note">Bean counts use each bean's flavour categories, so one bean can appear in more than one family. Chocolate alone appears on 96 bags — the single most common taste note in Malaysia.</p>
+<p><em>Counted across 861 bags with taste notes, from 64 Malaysian roasters in The Beans Hub catalogue. One honest caveat before we start: a taste note is what the roaster tasted, not a lab result. Treat it as a well-informed preview, not a promise.</em></p>
 
 <hr class="section-rule"/>
-<h2 id="if-you-like">If you like this, buy that: the origin cheat sheet</h2>
-<p>Here's the finding that makes this atlas useful rather than just pretty: origins have statistical signatures. We compared how often each note appears on beans from one origin versus the whole market — and some flavours point at one origin like a compass.</p>
-<div class="price-table-wrap">
-<table class="price-table">
-<thead><tr><th>If you like…</th><th>Buy…</th><th>How strong the signal is</th></tr></thead>
+<h2 id="chocolate">The front of the shop smells like chocolate</h2>
+
+<p><strong>213 bags say chocolate.</strong> One in four. Nothing else comes close.</p>
+
+<p>Of those, 61 specify dark chocolate and 44 say milk. And once you see the pattern you can't unsee it: chocolate almost never travels alone. It arrives holding hands with caramel (81 bags), brown sugar (46), and nuts — 41 just say "nutty", 32 say almond, 30 say hazelnut. That whole corner of the shelf is really one flavour wearing different coats. Roasted, sweet, a bit thick on the tongue.</p>
+
+<p>This is the taste most of us actually mean when we say "coffee". It's what a kopitiam cup is reaching for. It's also what survives milk, which is why almost every espresso blend in the country lives right here.</p>
+
+<p>And it's the cheapest shelf by a mile. Not because it's lesser — because it's what the market makes the most of, so the price comes down. You are not settling.</p>
+
+<div class="bean-rail" id="rail-chocolate">
+<div class="bean-rail-track">
+<div class="card">
+<img class="card-img" src="https://static.wixstatic.com/media/43ac7f_ee7cf007c4144194a59c94f8152dd1ac~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg" alt="Bittersweet" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">MJU Official</div>
+<div class="card-name">Bittersweet</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Indonesia</span></div><div class="card-meta-item">🔥 <span>Medium-Dark</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Dark Chocolate</span><span class="taste-tag">Strong</span><span class="taste-tag">Intense</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 18</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.mjuofficial.com/product-page/mju-bittersweet-single-origin-sumatra-arabica-coffee-bean-medium-dark" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Bittersweet&quot;,roaster:&quot;MJU Official&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://byroastability.com/cdn/shop/files/CerradoMedium.png?v=1781761916&amp;width=823" alt="Cerrado Medium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Roastability Coffee Roaster</div>
+<div class="card-name">Cerrado Medium</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Brazil</span></div><div class="card-meta-item">⚙️ <span>Natural</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Nutty</span><span class="taste-tag">Chocolate</span><span class="taste-tag">Caramel</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 26</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://byroastability.com/products/cerrado-medium-1?" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Cerrado Medium&quot;,roaster:&quot;Roastability Coffee Roaster&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0609/6374/9959/files/CocoanutRedo3.webp?v=1753182484" alt="COCOANUT - Signature House Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Ang Ang Roastery</div>
+<div class="card-name">COCOANUT - Signature House Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>—</span></div><div class="card-meta-item">⚙️ <span>(a) Natural; (b) Washed</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Milk Chocolate</span><span class="taste-tag">Almond</span><span class="taste-tag">Brown Sugar</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 33</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://aarcoffeelibrary.com/products/cocoanut-signature-house-blend-1" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;COCOANUT - Signature House Blend&quot;,roaster:&quot;Ang Ang Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://soonspecialtycoffee.com/cdn/shop/files/Decaf_173a3025-54c8-4865-9f37-5c5075d33c6a_590x.png?v=1773156619" alt="Decaf Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Soon Specialty Coffee</div>
+<div class="card-name">Decaf Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>—</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Spice</span><span class="taste-tag">Sweet Chocolate</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 36</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://soonspecialtycoffee.com/collections/blends/products/decaf" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Decaf Blend&quot;,roaster:&quot;Soon Specialty Coffee&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0935/4988/7771/files/IMG-4719.png?v=1784348076" alt="Brazil, Cerrado Santa Maria, Natural, Catuai" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Dateless Coffee Roaster</div>
+<div class="card-name">Brazil, Cerrado Santa Maria, Natural, Catuai</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Brazil</span></div><div class="card-meta-item">⚙️ <span>Natural</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Milk Chocolate</span><span class="taste-tag">Hazelnut</span><span class="taste-tag">Black Plum</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 40</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://datelesscoffee.com/products/panama-agricola-washed-obata-copy" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Brazil, Cerrado Santa Maria, Natural, Catuai&quot;,roaster:&quot;Dateless Coffee Roaster&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.store-assets.com/s/642193/i/93484624.png?width=1024&amp;format=webp" alt="Colombia Supremo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">HisBrew Roastery</div>
+<div class="card-name">Colombia Supremo</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Colombia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Chocolate</span><span class="taste-tag">Fruity</span><span class="taste-tag">Caramel</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 40</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.hisbrewroastery.com/collections/coffee-bean/products/hisbrew-colombia-supremo-coffee-bean-medium-dark-roast-100-arabica" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Colombia Supremo&quot;,roaster:&quot;HisBrew Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<a class="bean-rail-more" href="/shop?q=chocolate"><span class="bean-rail-more-arrow">→</span><span>More chocolate notes</span></a>
+</div>
+</div>
+<div class="bean-rail-hint">Swipe or scroll sideways to see all six · <a href="/shop?q=chocolate">More chocolate notes</a></div>
+
+<div class="callout">
+<p class="callout-title">☕ If you drink with milk, start here and don't feel bad</p>
+<p>Chocolate, caramel and nuts are the three notes that come through condensed milk, oat milk, a latte, anything. The fruity and floral stuff gets swallowed. There's no shame in buying for how you actually drink.</p>
+</div>
+
+<hr class="section-rule"/>
+<h2 id="orange">Then you notice everything smells like orange</h2>
+
+<p><strong>126 bags say orange.</strong> Add the rest of the citrus drawer — lemon on 49, tangerine 30, grapefruit 21, lime 13, pomelo 11, plus 63 bags that just write "citrus" and leave it at that — and citrus is quietly the second language of the Malaysian shelf.</p>
+
+<p>Here's what took me far too long to understand: "orange" in a taste note is almost never orange juice. It's the smell when you peel one. That bright, slightly bitter, slightly sweet thing that hits the back of your nose before you've eaten anything at all. Roasters write it because it's the kindest way to say <em>this coffee is sour, in a nice way.</em></p>
+
+<p>And citrus has cousins that each mean something different. <strong>Blood orange</strong> (14 bags) is deeper and more jammy. <strong>Pomelo</strong> is the gentlest of the lot — a bit bitter, not very sweet — which is exactly right, and I love that eleven roasters trusted us to know that without explaining. <strong>Bergamot</strong> (11 bags) isn't a fruit you'd eat at all. It's the smell of Earl Grey.</p>
+
+<div class="bean-rail" id="rail-citrus">
+<div class="bean-rail-track">
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-23030-o8r57pnpblov90.webp" alt="Colombia Huila Pitalito" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Craft Origin</div>
+<div class="card-name">Colombia Huila Pitalito</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Colombia</span></div><div class="card-meta-item">🔥 <span>Unroasted</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Pear</span><span class="taste-tag">Grapefruit</span><span class="taste-tag">Apple</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 18</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/Craft-Origin-Colombia-Huila-PItalito-Unroasted-Arabica-Green-Bean-i.961720340.23331472984" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Colombia Huila Pitalito&quot;,roaster:&quot;Craft Origin&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.store-assets.com/s/1328774/i/98851882.png" alt="COLOMBIA INZA WUCHI" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Tatih Roastworks</div>
+<div class="card-name">COLOMBIA INZA WUCHI</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Colombia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Fully Washed</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Orange</span><span class="taste-tag">Raspberries</span><span class="taste-tag">Milk Chocolate</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 30</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://tatihroastworks.easy.co/products/colombia-supremo-fully-washed" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;COLOMBIA INZA WUCHI&quot;,roaster:&quot;Tatih Roastworks&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0857/6437/4885/files/doora.png?v=1772824885" alt="Doora - Natural Ethiopian" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Theus Micro</div>
+<div class="card-name">Doora - Natural Ethiopian</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">⚙️ <span>Natural</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Pineapple</span><span class="taste-tag">Sunkist Orange</span><span class="taste-tag">Red Berries</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 34</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://theusmicro.com/products/doora-natural-ethiopian" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Doora - Natural Ethiopian&quot;,roaster:&quot;Theus Micro&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0564/8646/1604/files/VesterbroBlend_bdb9b660-7f0e-44fa-9a8e-2c7134314938.png?v=1773645970" alt="Vesterbro Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Kopenhagen Coffee</div>
+<div class="card-name">Vesterbro Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Brazil, Ethiopia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Rancho Grande: Natural; Suke</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Stonefruit</span><span class="taste-tag">Orange Citrus</span><span class="taste-tag">Macadamia Nut</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 40</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.kopenhagencoffee.com/products/vesterbro-blend" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Vesterbro Blend&quot;,roaster:&quot;Kopenhagen Coffee&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-820l6-mh9yggs1iwwd54.webp" alt="Opus Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Omni Coffee Roasters</div>
+<div class="card-name">Opus Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Guatemala, Ethiopia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Washed,Natural</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Citrus</span><span class="taste-tag">Molasses Sugar</span><span class="taste-tag">Nougat</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 44</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/-Espresso-OPUS-BLEND-3.0-Coffee-Bean-Omni-Coffee-Roasters-i.160932567.24276236883" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Opus Blend&quot;,roaster:&quot;Omni Coffee Roasters&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-7ras8-mbby2d15w69z2b.webp" alt="Dear Mug" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Charlie&#x27;s Factory</div>
+<div class="card-name">Dear Mug</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Natural Sun Dried</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Mandarin</span><span class="taste-tag">Floral</span><span class="taste-tag">Black Tea</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 60</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/Charlie&#x27;s-Factory-Dear-Mug-Specialty-Ethiopia-Aroresa-100-Arabica-Single-Origin-Omni-Coffee-Bean-Medium-i.1062845438.43505556312?extraParams=%7B%22display_model_id%22%3A290468668240%7D" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Dear Mug&quot;,roaster:&quot;Charlie&#x27;s Factory&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<a class="bean-rail-more" href="/shop?q=orange"><span class="bean-rail-more-arrow">→</span><span>More citrus notes</span></a>
+</div>
+</div>
+<div class="bean-rail-hint">Swipe or scroll sideways to see all six · <a href="/shop?q=orange">More citrus notes</a></div>
+
+<hr class="section-rule"/>
+<h2 id="tea">The shelf that tastes like tea</h2>
+
+<p><strong>115 bags mention tea</strong> — 42 of them black tea specifically, the rest green tea, white tea, Earl Grey, or just "tea-like".</p>
+
+<p>When a roaster writes black tea, they're usually telling you about <em>texture</em>, not flavour. Thin, drying, a little grippy at the back of your mouth. The same feeling as a cup of teh-o that's been sitting a bit too long. That's not a flaw and it isn't an insult to the coffee. For some of us it's the entire point — it's the shelf for people who find most coffee too heavy.</p>
+
+<p>If you've ever finished a cup and thought "that was nice but it felt like drinking nothing", you probably want this shelf, and nobody ever told you it existed.</p>
+
+<div class="bean-rail" id="rail-tea">
+<div class="bean-rail-track">
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0026/0299/1734/files/Minimalist_Elegant_Modern_Cosmetics_Shampoo_Label_Sticker_3.png?v=1737803385" alt="Emery Forest Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Emery Coffee Roastery</div>
+<div class="card-name">Emery Forest Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia, Costa Rica</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Washed, Natural</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Stone Fruit</span><span class="taste-tag">Black Tea</span><span class="taste-tag">Fruit Chocolate</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 29</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://emery.coffee/products/esc-forest-blend" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Emery Forest Blend&quot;,roaster:&quot;Emery Coffee Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0710/0026/0919/files/aceh-gayo-ratawali-7062859.jpg?v=1777402566" alt="Aceh Gayo Ratawali" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Wolf &amp; Turtle Coffee</div>
+<div class="card-name">Aceh Gayo Ratawali</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Indonesia</span></div><div class="card-meta-item">🔥 <span>Medium-Dark</span></div><div class="card-meta-item">⚙️ <span>Fully Washed</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Cacao</span><span class="taste-tag">English Tea</span><span class="taste-tag">Almond Aftertaste</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 40</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://wolfandturtlecoffee.com/products/aceh-gayo-ratawali" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Aceh Gayo Ratawali&quot;,roaster:&quot;Wolf &amp; Turtle Coffee&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-7rase-m4mocq349r4p5c.webp" alt="Milk God Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Hani Coffee Roastery</div>
+<div class="card-name">Milk God Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Brazil, Kenya</span></div><div class="card-meta-item">🔥 <span>Medium-Dark</span></div><div class="card-meta-item">⚙️ <span>Natural,Washed</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Dark Chocolate</span><span class="taste-tag">Black Tea</span><span class="taste-tag">Brown Sugar</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 55</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/Medium-Dark-Roast-Milk-God-Blend-Espresso-Hani-Coffee-Roastery-i.1366418076.29822661477" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Milk God Blend&quot;,roaster:&quot;Hani Coffee Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://shop.cloudcatcher.asia/cdn/shop/files/CommunityNorteWEB.png?v=1758531685&amp;width=2501" alt="Colombia Community Norte Huila Tatacoa - Washed" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Cloud Catcher Roastery</div>
+<div class="card-name">Colombia Community Norte Huila Tatacoa - Washed</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Colombia</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Black Tea</span><span class="taste-tag">Floral</span><span class="taste-tag">Green Apple</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 64</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shop.cloudcatcher.asia/products/colombia-colombia-community-norte-huila-tatacoa-washed" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Colombia Community Norte Huila Tatacoa - Washed&quot;,roaster:&quot;Cloud Catcher Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-7rasm-m1psdrtijw9zda.webp" alt="Macro Filter Ethiopia Gargari Gutity G1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Afloat Coffee Roaster</div>
+<div class="card-name">Macro Filter Ethiopia Gargari Gutity G1</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">⚙️ <span>Natural</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Orange</span><span class="taste-tag">White Tea</span><span class="taste-tag">Pomelo</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 72</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/MACRO-FILTER-200g-ETHIOPIA-Single-Origin-Specialty-Grade-Coffee-Bean-Afloat-%E7%B2%BE%E5%93%81%E5%92%96%E5%95%A1%E8%B1%86-%E6%B5%AE%E7%94%9F-i.982766659.20078840768?extraParams=%7B%22display_model_id%22%3A89348902268%7D" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Macro Filter Ethiopia Gargari Gutity G1&quot;,roaster:&quot;Afloat Coffee Roaster&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-820lb-mkia7j6evhfm5a.webp" alt="Thailand Chiang Rai Srima Strawberry" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Overdose Kitten</div>
+<div class="card-name">Thailand Chiang Rai Srima Strawberry</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Thailand</span></div><div class="card-meta-item">⚙️ <span>Co-Fermentation Double Anaer</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Hibiscus Tea</span><span class="taste-tag">Strawberry</span><span class="taste-tag">White Peach</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 80</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/Thailand-Chiang-Rai-Srima-Strawberry-i.13781295.21013375578" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Thailand Chiang Rai Srima Strawberry&quot;,roaster:&quot;Overdose Kitten&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<a class="bean-rail-more" href="/shop?q=tea"><span class="bean-rail-more-arrow">→</span><span>More tea-like notes</span></a>
+</div>
+</div>
+<div class="bean-rail-hint">Swipe or scroll sideways to see all six · <a href="/shop?q=tea">More tea-like notes</a></div>
+
+<hr class="section-rule"/>
+<h2 id="flowers">And the one that smells like a flower shop</h2>
+
+<p><strong>118 bags say floral</strong>, and 41 go further and name jasmine. Then rose on 37, hibiscus 15, lavender 13, plus orange blossom, honeysuckle, elderflower — and this one made me grin — <strong>chrysanthemum on six bags.</strong> Someone out there tasted their Ethiopian and thought, <em>eh, that's a cup of leong cha.</em> And they were right.</p>
+
+<p>I'll be honest with you, floral was the shelf I bounced off hardest. My first jasmine coffee tasted like perfume to me, like I was drinking something I was supposed to be wearing. It took maybe twenty bags before it clicked, and now it's the one I reach for on a slow Sunday morning when I'm not doing anything else.</p>
+
+<p>So if you've tried one and hated it, that's completely allowed. Just try one more in six months. Taste moves.</p>
+
+<div class="bean-rail" id="rail-floral">
+<div class="bean-rail-track">
+<div class="card">
+<img class="card-img" src="https://www.rumahpanggang.com/wp-content/uploads/2025/02/5-1.png" alt="GUATEMALA HUEHUETENANGO" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Rumah Panggang</div>
+<div class="card-name">GUATEMALA HUEHUETENANGO</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Guatemala</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Floral</span><span class="taste-tag">Citrus</span><span class="taste-tag">Nuts</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 23</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.rumahpanggang.com/product/guatemala-hue-hue-tanego/" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;GUATEMALA HUEHUETENANGO&quot;,roaster:&quot;Rumah Panggang&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0609/6374/9959/files/SidamoBensa9.webp?v=1753191786" alt="Ethiopia Sidamo Bensa G2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Ang Ang Roastery</div>
+<div class="card-name">Ethiopia Sidamo Bensa G2</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Chrysanthemum</span><span class="taste-tag">Orange</span><span class="taste-tag">Plum</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 42</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://aarcoffeelibrary.com/products/ethiopia-sidamo-bensa-g2-1" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Ethiopia Sidamo Bensa G2&quot;,roaster:&quot;Ang Ang Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0814/4027/6715/files/NLCR_ShopeeImg_justbox-01.jpg?v=1771650239" alt="111 Blend" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Nine Lives Coffee Roaster</div>
+<div class="card-name">111 Blend</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">⚙️ <span>Washed, Natural</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">floral</span><span class="taste-tag">berry</span><span class="taste-tag">earl grey</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 48</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://ninelivescoffee.co/products/111-blend" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;111 Blend&quot;,roaster:&quot;Nine Lives Coffee Roaster&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/7624871b7c248da477dba11e928354c3.webp" alt="Samii Nensebo Refisa #2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Vamos Coffee Roastery</div>
+<div class="card-name">Samii Nensebo Refisa #2</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Brown Spice</span><span class="taste-tag">Floral</span><span class="taste-tag">Fruity</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 60</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/100-Imported-Coffee-Beans-Specialty-Samii-Nensebo-Refisa-2-(Organic)-by-VAMOS-COFFEE-ROASTERY-SPECIALTY-BEANS--i.320101323.9315263241" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Samii Nensebo Refisa #2&quot;,roaster:&quot;Vamos Coffee Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0564/8646/1604/files/EthiopiaBensaBombe_ffbc5b0c-8dda-48c3-a614-75b37b588265.png?v=1773646059" alt="Bensa Bombe #2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Kopenhagen Coffee</div>
+<div class="card-name">Bensa Bombe #2</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">🔥 <span>Light</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Orange Marmalade</span><span class="taste-tag">Chrysanthemum</span><span class="taste-tag">Earl Grey</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 68</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.kopenhagencoffee.com/products/magarrissa-tulise-copy" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Bensa Bombe #2&quot;,roaster:&quot;Kopenhagen Coffee&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-820lc-mmjt178ts2dr87.webp" alt="Ethiopia Samii Bensa Setamo #1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">VCR</div>
+<div class="card-name">Ethiopia Samii Bensa Setamo #1</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia</span></div><div class="card-meta-item">🔥 <span>Light</span></div><div class="card-meta-item">⚙️ <span>Washed</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Floral</span><span class="taste-tag">Orange Marmalade</span><span class="taste-tag">Lemon</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 80</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/VCR-Single-Origin-Arabica-Coffee-(Filter-Roast)-Ethiopia-Samii-Bensa-Setamo-1-(Coffee-Bean-Ground-Coffee)-(200g)-i.254595420.53458092858" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Ethiopia Samii Bensa Setamo #1&quot;,roaster:&quot;VCR&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<a class="bean-rail-more" href="/shop?taste=Floral"><span class="bean-rail-more-arrow">→</span><span>More floral notes</span></a>
+</div>
+</div>
+<div class="bean-rail-hint">Swipe or scroll sideways to see all six · <a href="/shop?taste=Floral">More floral notes</a></div>
+
+<hr class="section-rule"/>
+<h2 id="local">Our shelf: the fruit you already know</h2>
+
+<p>This is the part I actually wrote this whole thing for.</p>
+
+<p><strong>233 bags describe themselves with fruit from our side of the world.</strong> Not "tropical fruit" as a vague wave of the hand — specific things, by name:</p>
+
+<div class="local-table-wrap">
+<table class="local-table">
+<thead><tr><th>Taste note</th><th>Bags</th><th>Taste note</th><th>Bags</th></tr></thead>
 <tbody>
-<tr><td>Blackcurrant, Ribena</td><td>Kenya</td><td class="num">8.8x more likely than average — the strongest signature in the data</td></tr>
-<tr><td>Strawberry, berry jam</td><td>Ethiopian naturals</td><td class="num">A third of all strawberry beans; two-thirds are natural process</td></tr>
-<tr><td>Chocolate, nuts, caramel</td><td>Brazil</td><td class="num">Nutty 4.6x, milk chocolate 4.4x, caramel 3x</td></tr>
-<tr><td>Jasmine, raspberry, orange blossom</td><td>Panama</td><td class="num">Raspberry 6.5x, orange blossom 6.1x, jasmine 4.9x</td></tr>
-<tr><td>Bergamot, blueberry</td><td>Ethiopia</td><td class="num">Bergamot 3.5x, blueberry 3x</td></tr>
-<tr><td>Plum, cherry</td><td>Honduras</td><td class="num">Plum 4.5x, cherry 4.3x</td></tr>
-<tr><td>Red apple</td><td>Colombia</td><td class="num">3.8x</td></tr>
-<tr><td>Honey</td><td>Costa Rica</td><td class="num">3x</td></tr>
-<tr class="hl"><td>Jackfruit, dried longan, black tea</td><td>Malaysian Liberica 🇲🇾</td><td class="num">The signature of our own beans — see below</td></tr>
+<tr><td>lychee</td><td>26</td><td>papaya</td><td>6</td></tr>
+<tr><td>roselle</td><td>14</td><td>banana</td><td>6</td></tr>
+<tr><td>pomelo</td><td>11</td><td>chrysanthemum</td><td>6</td></tr>
+<tr><td>lemongrass</td><td>9</td><td>starfruit</td><td>5</td></tr>
+<tr><td>longan</td><td>8</td><td>palm sugar</td><td>5</td></tr>
+<tr><td>coconut</td><td>8</td><td>rambutan</td><td>4</td></tr>
+<tr><td>jackfruit</td><td>7</td><td>soursop</td><td>3</td></tr>
 </tbody>
 </table>
 </div>
-<p>Two ways to use this. Shopping forwards: love Ribena? Start with a <a href="/shop">Kenyan</a>. Shopping backwards: loved a bean with plum notes? There's a good chance it was Honduran — now you know what to look for next time. If reading notes on a bag still feels like decoding poetry, our guide to <a href="/posts/how-to-read-flavour-notes">reading flavour notes</a> covers why roasters write them this way.</p>
+
+<p>Plus mangosteen on two bags, gula melaka on two, calamansi on two, mata kucing on two. And exactly one bag each of <strong>durian, ciku, kedondong and bunga kantan.</strong></p>
+
+<p>Nine bags say lemongrass. <em>Lemongrass.</em> Cloud Catcher alone has three of them — there's a Honduras of theirs reading "Jasmine, Peach, Lemongrass, White Grapes, Lavender", which is a sentence I would like framed. Arkib Kopi's Ethiopian goes "Strawberry, Red Berries, Lemongrass, Vanilla, Watermelon". Decrypt's Colombia Gesha says "Nuomichi Lychee, Lemongrass, sweet osmanthus" — they didn't just write lychee, they told you <em>which</em> lychee.</p>
+
+<p>Space Roastery has one called Lychee Dukun Merapi, and the notes are "Lychee, Strawberry, Longan, Rambutan". Four fruits, three of which were in my grandmother's fridge every single Chinese New Year.</p>
+
+<p>Here's what I think is going on, and I'm guessing a little. These flavours are not new. A washed Kenyan has tasted the way it tastes for decades. What changed is <strong>who's doing the describing.</strong> A roaster in Portland tastes that same Kenyan and writes "stone fruit, blackcurrant", because that's their pantry. A roaster in Johor tastes it and writes <strong>ciku</strong> — because ciku is right there, and honestly, it's closer.</p>
+
+<p>And three roasters have stopped translating altogether.</p>
+
+<div class="callout">
+<p class="callout-title">🇲🇾 Three roasters who write their notes in Malay</p>
+<p><strong>Arkib Kopi:</strong> <em>"Mata Kucing, Bunga Kantan, Roselle Syrup, Durian Crepe, Burrata."</em> And on another bag, <em>"Longan, Buah Kedondong, Jeruk Buah, Assam Baldu."</em> And another, <em>"Mango Smoothie, Guava, Red Cherry Syrup, Kek Buah Kukus."</em> Steamed fruit cake. As a coffee note.</p>
+<p><strong>Rumah Panggang's</strong> espresso blend, three words: <em>"Kelapa, Gula Melaka, Karamel."</em></p>
+<p><strong>Aksara Gayo:</strong> <em>"Madu kelulut, Buah tropika, Tebu, Pisang."</em> Stingless bee honey, tropical fruit, sugarcane, banana. And on another bag — <em>"Orange, Apple, Madu kelulut, Milo."</em></p>
+<p><strong>Milo.</strong> Someone wrote Milo on a bag of coffee and meant it sincerely, and I have never felt more spoken to by a product label.</p>
+</div>
+
+<div class="bean-rail" id="rail-local">
+<div class="bean-rail-track">
+<div class="card">
+<img class="card-img" src="https://www.rumahpanggang.com/wp-content/uploads/2025/01/Packaging-Cards-Instagram-Post-3.png" alt="NYOK-NYOK – ESPRESSO BLEND series RU.PA" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Rumah Panggang</div>
+<div class="card-name">NYOK-NYOK – ESPRESSO BLEND series RU.PA</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Guatemala, Brazil</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Kelapa</span><span class="taste-tag">Gula Melaka</span><span class="taste-tag">Karamel</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 23</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.rumahpanggang.com/product/nyok-nyok-espresso-blend-series-ru-pa/" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;NYOK-NYOK \u2013 ESPRESSO BLEND series RU.PA&quot;,roaster:&quot;Rumah Panggang&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/2797/8666/files/ABADI-0_56f6f3e2-4c07-402a-8b27-ce54636cd233.png?v=1753332030" alt="ABADI" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Arkib Kopi</div>
+<div class="card-name">ABADI</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Brazil, Rwanda</span></div><div class="card-meta-item">🔥 <span>Light</span></div><div class="card-meta-item">⚙️ <span>natural</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Mango Smoothie</span><span class="taste-tag">Guava</span><span class="taste-tag">Red Cherry Syrup</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 48</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://arkibkopi.my/products/abadi" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;ABADI&quot;,roaster:&quot;Arkib Kopi&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-820l7-mmyi8ctxw8i09a.webp" alt="Colombia El Paraiso 92P-00R Red Bourbon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Kaffei Roastery</div>
+<div class="card-name">Colombia El Paraiso 92P-00R Red Bourbon</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Colombia</span></div><div class="card-meta-item">🔥 <span>Light</span></div><div class="card-meta-item">⚙️ <span>Yeast Anaerobic</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Lychee</span><span class="taste-tag">Strawberry</span><span class="taste-tag">Floral Tea</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 54</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/-KAFFEI-Specialty-Single-Origin-Colombia-El-Paraiso-92P-00R-Red-Bourbon-100-Arabica-Coffee-Bean-i.1005149109.51753101175" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Colombia El Paraiso 92P-00R Red Bourbon&quot;,roaster:&quot;Kaffei Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/id-11134207-81zte-mumui7hsvoxya6.webp" alt="Lychee Dukun Merapi" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Space Roastery</div>
+<div class="card-name">Lychee Dukun Merapi</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Indonesia</span></div><div class="card-meta-item">⚙️ <span>Anaerobic Natural (168h ferm</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Lychee</span><span class="taste-tag">Strawberry</span><span class="taste-tag">Longan</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 65</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/LYCHEE-DUKUN-MERAPI-Specialty-Coffee-Beans-by-Space-Roastery-Single-Origin-Arabica-Coffee-Beans-i.281352318.29310831752" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Lychee Dukun Merapi&quot;,roaster:&quot;Space Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://framerusercontent.com/images/hNZPUibY9lhMxPjSV5O4bFHMvU.jpg?scale-down-to=1024&amp;width=1332&amp;height=1332" alt="Fruit of Eden" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Curate Coffee Roaster</div>
+<div class="card-name">Fruit of Eden</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Ethiopia, Colombia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Natural, Anaerobic</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Peach</span><span class="taste-tag">Lychee</span><span class="taste-tag">Black Tea</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 70</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://curatecoffeeroasters.co/products/fruit-of-eden-beans/with-grind-options" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Fruit of Eden&quot;,roaster:&quot;Curate Coffee Roaster&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://cdn.store-assets.com/s/390997/i/108495326.png" alt="El Salvador - Natural" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">2F Coffee Roastery</div>
+<div class="card-name">El Salvador - Natural</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>El Salvador</span></div><div class="card-meta-item">🔥 <span>Medium Light</span></div><div class="card-meta-item">⚙️ <span>Natural</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Tropical fruit</span><span class="taste-tag">Mangosteen</span><span class="taste-tag">Mango Pudding</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 80</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://www.2fcoffeeroastery.com/collections/coffee-bean/products/copy-panama-geisha-anaerobic-slow-dry-process" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;El Salvador - Natural&quot;,roaster:&quot;2F Coffee Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<a class="bean-rail-more" href="/shop?taste=Fruity"><span class="bean-rail-more-arrow">→</span><span>More tropical notes</span></a>
+</div>
+</div>
+<div class="bean-rail-hint">Swipe or scroll sideways to see all six · <a href="/shop?taste=Fruity">More tropical notes</a></div>
 
 <hr class="section-rule"/>
-<h2 id="flavour-price">Flavour has a price tag</h2>
-<p>Here's something we didn't expect to find: the flavour on the bag predicts the price on the tag. Beans whose notes say <strong>nutty</strong> sell at a typical RM37 per 200g. <strong>Chocolate</strong> and <strong>caramel</strong>: RM40. Then the florals: <strong>jasmine</strong> RM106, <strong>rose</strong> RM120, <strong>raspberry</strong> RM126, <strong>white grape</strong> RM160.</p>
-<p><strong>Chocolate is the cheapest flavour in Malaysia. Florals cost three times more.</strong> It isn't arbitrary — floral notes come from high-grown, carefully processed, usually lightly roasted lots (Geishas above all), while chocolate and nut notes come from dependable workhorse origins like Brazil. Your palate sets your budget: if you're a chocolate-and-caramel person, specialty coffee is cheap for you. If you fall in love with jasmine, we're sorry about your wallet — our full <a href="/posts/coffee-bean-prices-malaysia">Malaysian coffee bean price guide</a> breaks down what to pay at every level.</p>
+<h2 id="liberica">Liberica: the one that's actually ours</h2>
+
+<p>Fifteen bags in the catalogue are grown in Malaysia, and most of them are Liberica — the third coffee species, the one that barely exists anywhere else as specialty coffee.</p>
+
+<p>Read their taste notes in a row and they rhyme. Ghostbird: <em>jackfruit, dried longan, black tea.</em> Overdose Kitten: <em>jackfruit, dried longan, sarsaparilla.</em> Curate: <em>jackfruit, monkfruit, longan.</em> Drunk Coffee Roasters: <em>jackfruit, green mango, almond.</em> The Roast Things: <em>licorice, jackfruit, banana.</em></p>
+
+<p>Five roasters, no coordination between them, and four land on <strong>jackfruit</strong> while three land on <strong>dried longan</strong>. When that many people independently reach for the same two words, that's not marketing. That's just what the thing tastes like.</p>
+
+<p>There's also a sweetness in those notes that keeps getting described strangely — monkfruit, stevia, "stevia sweetness". Sweet, but not sugar-sweet. Slightly hollow, slightly medicinal, the way a herbal drink is sweet. Nobody can quite name it, so they all reach for the sweetener aisle.</p>
+
+<p>Then there's sarsaparilla and root beer, on two separate Liberica bags. One Half's version literally lists <em>"sarsi"</em>. Which is honestly perfect: the most Malaysian coffee we have tastes a bit like a cold can of sarsi.</p>
+
+<p>If you've never had Liberica, fair warning — it will not taste like coffee to you the first time.</p>
+
+<div class="bean-rail" id="rail-liberica">
+<div class="bean-rail-track">
+<div class="card">
+<img class="card-img" src="https://cdn.shopify.com/s/files/1/0519/6749/2290/files/liberica_sun_dried.png?v=1760502195" alt="Malaysia Liberica Sun-Dried Natural" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Ghostbird Coffee</div>
+<div class="card-name">Malaysia Liberica Sun-Dried Natural</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Malaysia</span></div><div class="card-meta-item">🔥 <span>Medium</span></div><div class="card-meta-item">⚙️ <span>Sun-Dried Natural</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Jackfruit</span><span class="taste-tag">Dried Longan</span><span class="taste-tag">Black Tea</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 65</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://ghostbirdcoffee.co/products/malaysia-liberica-sun-dried-natural" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Malaysia Liberica Sun-Dried Natural&quot;,roaster:&quot;Ghostbird Coffee&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://images.ctfassets.net/vfhhplr8rv8r/27xLFDdyklXK0R8kExoI6I/8d68cfae1ca21076de6d809128716711/meranti-liberica-g1.png?w=1800&amp;h=1800&amp;fit=pad&amp;fm=webp&amp;q=86" alt="Meranti Liberica G1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Drunk Coffee Roasters</div>
+<div class="card-name">Meranti Liberica G1</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Malaysia</span></div><div class="card-meta-item">⚙️ <span>Honey</span></div><div class="card-meta-item">☕ <span>Espresso</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Jackfruit</span><span class="taste-tag">Green Mango</span><span class="taste-tag">Almond</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 69</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://drunkcoffeeroasters.com/coffee/meranti-liberica-g1" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Meranti Liberica G1&quot;,roaster:&quot;Drunk Coffee Roasters&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://down-my.img.susercontent.com/file/my-11134207-820lh-mki9fhoahlad92.webp" alt="Malaysia Tampin Liberica Natural" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Overdose Kitten</div>
+<div class="card-name">Malaysia Tampin Liberica Natural</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Malaysia</span></div><div class="card-meta-item">⚙️ <span>Green House Natural</span></div><div class="card-meta-item">☕ <span>Both</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Jackfruit</span><span class="taste-tag">Dried longan</span><span class="taste-tag">Sarsaparilla</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 70</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shopee.com.my/Malaysia-Tampin-Liberica-Natural-i.13781295.14971490705" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Malaysia Tampin Liberica Natural&quot;,roaster:&quot;Overdose Kitten&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://framerusercontent.com/images/8SvJvSQGIT4JdQ1xGW4EYjEw4.jpg?scale-down-to=1024&amp;width=1332&amp;height=1332" alt="Malaysia MyLiberica Sun Dry" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Curate Coffee Roaster</div>
+<div class="card-name">Malaysia MyLiberica Sun Dry</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Malaysia</span></div><div class="card-meta-item">⚙️ <span>Natural Sun Dry</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Jackfruit</span><span class="taste-tag">Monkfruit</span><span class="taste-tag">Longan</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 116</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://curatecoffeeroasters.co/products/malaysia-myliberica/with-grind-options-with-no-size-option" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Malaysia MyLiberica Sun Dry&quot;,roaster:&quot;Curate Coffee Roaster&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://theroastthings.com/cdn/shop/files/TRT26_filter_MalaysiaLiberica_0518.jpg?v=1779172947&amp;width=1024" alt="Malaysia Liberica" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">The Roast Things</div>
+<div class="card-name">Malaysia Liberica</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Malaysia</span></div><div class="card-meta-item">⚙️ <span>Anaerobic-Natural 30 days fe</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Licorice</span><span class="taste-tag">Jackfruit</span><span class="taste-tag">Banana</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 144</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://theroastthings.com/products/malaysia-liberica" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Malaysia Liberica&quot;,roaster:&quot;The Roast Things&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<div class="card">
+<img class="card-img" src="https://shop.cloudcatcher.asia/cdn/shop/files/Malaysia_Liberica_Dark_Room_WEB.jpg?v=1776836479&amp;width=1024" alt="Malaysia Liberica Dark Room - Anaerobic Slow Dry" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="card-img-placeholder" style="display:none">☕</div>
+<div class="card-body">
+<div class="card-brand">Cloud Catcher Roastery</div>
+<div class="card-name">Malaysia Liberica Dark Room - Anaerobic Slow Dry</div>
+<div class="card-meta"><div class="card-meta-item">🌍 <span>Malaysia</span></div><div class="card-meta-item">🔥 <span>Dark</span></div><div class="card-meta-item">⚙️ <span>Dark Room Anaerobic Slow Dry</span></div><div class="card-meta-item">☕ <span>Filter</span></div></div>
+<div class="taste-tags"><span class="taste-tag">Rum &amp; Raisin</span><span class="taste-tag">Cherry</span><span class="taste-tag">Stevia</span></div>
+</div>
+<div class="card-footer">
+<div><div class="card-price">RM 400</div><div class="card-price-sub">per 200g</div></div>
+<a class="buy-btn" href="https://shop.cloudcatcher.asia/products/malaysia-liberica-dark-room-anaerobic-slow-dry" target="_blank" rel="noopener" onclick="gtag(&#x27;event&#x27;,&#x27;buy_click&#x27;,{bean_name:&quot;Malaysia Liberica Dark Room - Anaerobic Slow Dry&quot;,roaster:&quot;Cloud Catcher Roastery&quot;,source:&#x27;/posts/coffee-taste-notes-malaysia&#x27;})">Buy Now ↗</a>
+</div>
+</div>
+<a class="bean-rail-more" href="/shop?origin=Malaysia"><span class="bean-rail-more-arrow">→</span><span>More Malaysian beans</span></a>
+</div>
+</div>
+<div class="bean-rail-hint">Swipe or scroll sideways to see all six · <a href="/shop?origin=Malaysia">More Malaysian beans</a></div>
 
 <hr class="section-rule"/>
-<h2 id="only-one">The one-of-a-kind shelf: beans that taste like nothing else</h2>
-<p>Out of 816 distinct taste notes in the catalogue, most appear on just one or two beans. Some of them are so specifically Malaysian, or so gloriously odd, that they deserve their own tour. Every bean below is real and buyable right now.</p>
+<h2 id="strange">The far corner, where it gets strange</h2>
 
-<div class="bean-pick">
-<div class="bean-pick-info">
-<h4>The one that tastes like durian</h4>
-<div class="bean-pick-roaster">Decrypt Coffee Roaster — Costa Rica San Ramon Hummingbird</div>
-<div class="bean-pick-notes"><span>Grape</span><span>Blueberry Jam</span><span>Durian-like richness (with milk)</span><span>Jackfruit</span></div>
-<p class="bean-pick-why">Yes, really. Add milk and the roaster promises durian-like richness. The only bean in the catalogue brave enough to put the king of fruits on the label.</p>
-</div>
-<div class="bean-pick-cta">
-<div class="bean-pick-price">RM50<small>per 200g</small></div>
-<a href="https://decryptcoffee.com/products/costa-rica-san-ramon-hummingbird?variant=49487561326785" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag('event','buy_click',{bean_name:'Costa Rica San Ramon Hummingbird',roaster:'Decrypt Coffee Roaster',source:'/posts/coffee-taste-notes-malaysia'})">Buy Now</a>
-</div>
-</div>
+<p>Some notes appear exactly once across all 861 bags, and I love them unreasonably:</p>
 
-<div class="bean-pick">
-<div class="bean-pick-info">
-<h4>The one that tastes like Milo</h4>
-<div class="bean-pick-roaster">Aksara Gayo — Extreme Measuration Process</div>
-<div class="bean-pick-notes"><span>Orange</span><span>Apple</span><span>Madu Kelulut</span><span>Milo</span></div>
-<p class="bean-pick-why">An experimental-process Indonesian with Milo and madu kelulut (stingless-bee honey) on the label. Childhood in a cup, upgraded.</p>
-</div>
-<div class="bean-pick-cta">
-<div class="bean-pick-price">RM110<small>per 200g</small></div>
-<a href="https://shopee.com.my/Aksara-Gayo-Extreme-Measuration-Process-Single-Origin-Coffee-200-gram-i.64602193.18836889399" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag('event','buy_click',{bean_name:'Extreme Measuration Process Single Origin',roaster:'Aksara Gayo',source:'/posts/coffee-taste-notes-malaysia'})">Buy Now</a>
-</div>
-</div>
+<ul>
+<li><em>Himalaya Salt, Kek Sarang Semut</em> — Arkib Kopi, on a Kenyan</li>
+<li><em>White Rabbit Candy, Nougat, Coconut</em> — Drunk Coffee Roasters</li>
+<li><em>Ginger Beer, Starfruit, Rambutan, Melon, Zappel</em> — Arkib Kopi, on a Rwandan</li>
+<li><em>Pink Bubblegum, Orange, Lime, Lemongrass, Lemonade, White Pear</em> — Cloud Catcher</li>
+<li><em>Root beer, tropical fruit punch, raspberry candy, rambutan, longan, sarsi</em> — One Half Coffee</li>
+<li><em>Cigar Note, Balance with Chocolate Sweet</em> — Sol Coffee Roastery</li>
+</ul>
 
-<div class="bean-pick">
-<div class="bean-pick-info">
-<h4>The one that tastes like brown sugar milk tea</h4>
-<div class="bean-pick-roaster">Ghostbird Coffee — Rising Star Bronze SOE</div>
-<div class="bean-pick-notes"><span>Milk Chocolate</span><span>Brown Sugar Milk Tea</span><span>Velvety</span></div>
-<p class="bean-pick-why">For everyone who queued for boba in 2019: a Brazilian single-origin espresso that gets you there for RM40, no queue.</p>
-</div>
-<div class="bean-pick-cta">
-<div class="bean-pick-price">RM40<small>per 200g</small></div>
-<a href="https://ghostbirdcoffee.co/products/rising-star-bronze-soe" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag('event','buy_click',{bean_name:'Rising Star Bronze SOE',roaster:'Ghostbird Coffee',source:'/posts/coffee-taste-notes-malaysia'})">Buy Now</a>
-</div>
-</div>
-
-<div class="bean-pick">
-<div class="bean-pick-info">
-<h4>The one that tastes like biscoff</h4>
-<div class="bean-pick-roaster">43 Coffee — Castanhas Do Brazil</div>
-<div class="bean-pick-notes"><span>Chocolate Praline</span><span>Biscoff</span><span>Peanut Candy</span></div>
-<p class="bean-pick-why">Cheapest bean on this list and possibly the most crowd-pleasing: a Brazil that tastes like the biscuit everyone steals from the café counter.</p>
-</div>
-<div class="bean-pick-cta">
-<div class="bean-pick-price">RM22<small>per 200g</small></div>
-<a href="https://43coffee.com/products/castanhas-do-brazil" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag('event','buy_click',{bean_name:'Castanhas Do Brazil',roaster:'43 Coffee',source:'/posts/coffee-taste-notes-malaysia'})">Buy Now</a>
-</div>
-</div>
-
-<div class="bean-pick">
-<div class="bean-pick-info">
-<h4>The one that tastes like a cigar (on purpose)</h4>
-<div class="bean-pick-roaster">Rumah Panggang — Indonesia Tuang Gulang Village Lot #5004</div>
-<div class="bean-pick-notes"><span>Berries</span><span>Tropical Fruit</span><span>Dark Chocolate</span><span>Cigar</span></div>
-<p class="bean-pick-why">A village lot from Indonesia that finishes with an unapologetic cigar note. Polarising, memorable, and exactly why single lots are fun.</p>
-</div>
-<div class="bean-pick-cta">
-<div class="bean-pick-price">RM60<small>per 200g</small></div>
-<a href="https://www.rumahpanggang.com/product/indonesia-tuang-gulang-village/" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag('event','buy_click',{bean_name:'Indonesia Tuang Gulang Village Lot #5004',roaster:'Rumah Panggang',source:'/posts/coffee-taste-notes-malaysia'})">Buy Now</a>
-</div>
-</div>
-
-<div class="bean-pick">
-<div class="bean-pick-info">
-<h4>The one that tastes like Malaysia</h4>
-<div class="bean-pick-roaster">Overdose Kitten — Malaysia Tampin Liberica Natural</div>
-<div class="bean-pick-notes"><span>Jackfruit</span><span>Dried Longan</span><span>Sarsaparilla</span></div>
-<p class="bean-pick-why">Grown in Tampin, Negeri Sembilan. Jackfruit, dried longan and sarsaparilla — a flavour profile no imported bean can copy, because it's ours.</p>
-</div>
-<div class="bean-pick-cta">
-<div class="bean-pick-price">RM70<small>per 200g</small></div>
-<a href="https://shopee.com.my/Malaysia-Tampin-Liberica-Natural-i.13781295.14971490705" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag('event','buy_click',{bean_name:'Malaysia Tampin Liberica Natural',roaster:'Overdose Kitten',source:'/posts/coffee-taste-notes-malaysia'})">Buy Now</a>
-</div>
-</div>
+<p>These will not help you shop. I'm including them because somebody sat with a cup, searched for the closest true thing they could think of, and wrote <em>White Rabbit Candy</em> — and that's a nicer way to sell a coffee than any sentence I could write for them.</p>
 
 <hr class="section-rule"/>
-<h2 id="liberica">The Malaysian signature: jackfruit, longan and black tea</h2>
-<p>One pattern in the data belongs to us alone. Malaysian-grown coffee is mostly <strong>Liberica</strong> — a different species from the Arabica everywhere else in this atlas — and across beans from different farms and different roasters, the same three notes keep appearing: <strong>jackfruit, dried longan and black tea</strong>. Five separate Malaysian Liberica beans in the catalogue carry a longan note. That's not coincidence; that's terroir.</p>
-<p>No Ethiopian tastes like longan. No Brazilian tastes like jackfruit. If you want to taste something that exists nowhere else in the coffee world, the answer grows in Johor and Negeri Sembilan — our <a href="/posts/liberica-coffee-malaysia">Liberica guide</a> tells the full story of Malaysia's own coffee.</p>
+<h2 id="what-to-do">So what do you do with all this</h2>
+
+<p>Pick the shelf, not the bean. That's it, that's the whole thing.</p>
+
+<ul>
+<li><strong>You take milk, and you want it to taste like coffee</strong> → the chocolate shelf. 213 bags, and the cheapest on the market. <a href="/shop?q=chocolate">Browse chocolate notes</a>.</li>
+<li><strong>You drink it black and you want it bright</strong> → orange and citrus. <a href="/shop?q=orange">Browse citrus notes</a>.</li>
+<li><strong>You honestly like tea more than coffee</strong> → the black tea shelf. <a href="/shop?q=tea">Browse tea-like notes</a>.</li>
+<li><strong>You want to taste something you grew up with</strong> → lychee, longan, jackfruit, roselle, lemongrass. <a href="/shop?taste=Fruity">Browse tropical notes</a>, or just type the fruit into the search box.</li>
+</ul>
 
 <div class="callout">
 <p class="callout-title">💡 One thing before you trust any label</p>
-<p>Taste notes assume decent brewing and fresh beans. Brew the bag black at least once, within a month of the roast date, before deciding the roaster imagined things. Milk is wonderful — but it mutes strawberry and erases jasmine.</p>
+<p>Taste notes assume decent brewing and fresh beans. Brew the bag black at least once, within a month of the roast date, before deciding the roaster imagined things. Milk is wonderful — but it mutes strawberry and erases jasmine completely.</p>
 </div>
+
+<p>And if you only remember one line from this page, make it this one: <strong>taste notes are not promises.</strong> Nobody added lemongrass to that bag. A roaster drank it, found the closest true thing they knew, and wrote it down. Sometimes you'll taste exactly what they tasted. Sometimes you'll taste something else entirely — and that one's yours to name.</p>
+
+<p>Next bag you buy, read the notes first. Then after your third cup, write down what <em>you</em> got. Mine almost never matches the bag, and that turned out to be the fun part.</p>
 
 <hr class="section-rule"/>
 <h2 id="faq">Frequently Asked Questions</h2>
 
 <div class="faq-wrap">
 <details class="faq-item">
-<summary>What are the most common coffee taste notes in Malaysia?</summary>
-<div class="faq-a"><p>Chocolate and floral are the most common individual taste notes on Malaysian-roasted specialty coffee — each appears on roughly 75 of the 868 beans we mapped, with honey, caramel and citrus close behind. Fruity is the most common overall category, appearing on more than three-quarters of all beans.</p></div>
+<summary>What is the most common coffee taste note in Malaysia?</summary>
+<div class="faq-a"><p>Chocolate, by a long way. It appears on 213 of the 861 Malaysian-roasted bags we counted — about one in four. Orange is second on 126 bags, then floral on 118 and tea on 115. Of the chocolate bags, 61 specify dark chocolate and 44 specify milk chocolate.</p></div>
 </details>
 <details class="faq-item">
-<summary>Which coffee origin tastes like strawberry?</summary>
-<div class="faq-a"><p>Ethiopia, most reliably — a third of the strawberry-note beans on the Malaysian market are Ethiopian, and two-thirds of them are natural or anaerobic process. The natural process (drying the coffee cherry around the bean) is what produces the strawberry and berry-jam character, so look for "Ethiopia" plus "natural" on the bag.</p></div>
+<summary>What do coffee taste notes actually mean?</summary>
+<div class="faq-a"><p>They're the flavours a roaster tasted when they brewed the coffee themselves — nothing is added to the beans. There's no mango in a mango-note coffee. The bean genuinely carries those smells and acidities, shaped by the variety, the soil, how the cherry was fermented and dried, and how it was roasted. Think of a note as a resemblance, not an ingredient.</p></div>
 </details>
 <details class="faq-item">
-<summary>Why doesn't my coffee taste like the notes on the bag?</summary>
-<div class="faq-a"><p>Taste notes describe resemblances, not ingredients — a bean with "strawberry" on the bag contains no strawberry, it shares acidity and sweetness patterns with one. Notes also assume good brewing: too coarse or too fine a grind mutes them, and milk covers delicate notes entirely. Brew it black with a recent roast date and the resemblance usually appears.</p></div>
+<summary>Why do some Malaysian bags say rambutan, longan or lemongrass?</summary>
+<div class="faq-a"><p>Because the roaster is Malaysian and that's the fruit they actually know. The coffee itself may be Kenyan, Colombian or Ethiopian — but the person describing it reaches for their own pantry instead of borrowing someone else's. We counted 233 bags described with Southeast Asian fruit, including 26 lychee, 14 roselle, 9 lemongrass and 8 longan. Three roasters — Arkib Kopi, Rumah Panggang and Aksara Gayo — write their notes in Malay outright.</p></div>
 </details>
 <details class="faq-item">
-<summary>What do Malaysian-grown coffee beans taste like?</summary>
-<div class="faq-a"><p>Malaysian-grown coffee is mostly Liberica, a different species from the Arabica most specialty roasters use, and it has a signature profile all its own: jackfruit, dried longan and black tea appear again and again across beans from different farms and roasters. It tastes like nothing else in the catalogue — bold, tropical and distinctly local.</p>
+<summary>I can't taste any of the notes on the bag. Am I doing something wrong?</summary>
+<div class="faq-a"><p>Almost certainly not. Taste notes are one person's best attempt at words, and they're easiest to find in black coffee, brewed fresh, drunk slightly cool rather than piping hot. Milk hides most of them, and beans more than a couple of months past roast date lose the delicate ones first. Give it a few bags before you decide your palate is broken — it isn't.</p></div>
+</details>
+<details class="faq-item">
+<summary>What does Malaysian Liberica coffee taste like?</summary>
+<div class="faq-a"><p>Jackfruit and dried longan, over and over, from five different roasters who didn't coordinate with each other — plus an odd herbal sweetness people describe as monkfruit or stevia, and sometimes sarsi or root beer. Liberica is a different species from the Arabica most specialty coffee uses, and it does not taste like regular coffee. That's rather the point.</p>
 
 <div class="callout">
-<p class="callout-title">🗺️ Put the atlas to work</p>
-<p>Filter all 872 beans by these exact flavour families in the <a href="/shop">coffee bean catalogue</a> — or answer three quick questions and <a href="/find-your-beans">let us match beans to your taste</a>.</p>
+<p class="callout-title">🗺️ Put this to work</p>
+<p>Filter all 872 beans by flavour in the <a href="/shop">coffee bean catalogue</a> — or answer three quick questions and <a href="/find-your-beans">let us match beans to your taste</a>.</p>
 </div></div>
 </details>
 </div>
+
 <div class="post-tags">
 <span class="post-tag">Taste Notes</span><span class="post-tag">Flavour Atlas</span><span class="post-tag">Malaysia</span><span class="post-tag">Origins</span><span class="post-tag">Liberica</span><span class="post-tag">Specialty Coffee</span>
 </div>
