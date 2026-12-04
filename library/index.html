@@ -15,7 +15,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Coffee Library | Guides, Recipes &amp; Roaster Spotlights — The Beans Hub</title>
   <meta
-    content="Guides, local roaster spotlights, cafe recipes and more — everything you need to go deeper into Malaysian coffee culture."
+    content="Guides, Malaysia local roaster spotlights, cafe recipes and more — everything you need to go deeper into Malaysian coffee culture."
     name="description" />
   <link href="/img/thebeanshub_logo.png" rel="icon" type="image/png" />
   <link
@@ -712,7 +712,9 @@
 
     /* ── CATEGORY CAROUSELS ── */
     .cat-section {
-      margin-bottom: 48px;
+      /* 48px as before, less the 28px of extra breathing room now baked into
+         .cat-track's bottom padding */
+      margin-bottom: 20px;
     }
 
     .cat-head {
@@ -720,7 +722,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 20px;
+      /* the remaining 18px of the old 20px gap is .cat-track's top padding */
+      margin-bottom: 2px;
     }
 
     .cat-title {
@@ -792,11 +795,22 @@
       display: flex;
       gap: 22px;
       overflow-x: auto;
-      overflow-y: visible;
+      /* MUST NOT be `visible`: CSS coerces `visible` to `auto` when the other
+         axis scrolls, which made every row a vertical scroll container. The
+         off-screen cards sit at translateY(14px) (the .reveal start state, and
+         they never reveal because they are outside the viewport), so each row
+         had ~8px of vertical scroll — enough to swallow the wheel and latch the
+         whole gesture, freezing the page whenever the cursor was over a card. */
+      overflow-y: hidden;
       scroll-behavior: smooth;
       overscroll-behavior-x: contain;
-      touch-action: pan-y;
-      padding-bottom: 6px;
+      /* no touch-action here: it used to be `pan-y`, which killed sideways
+         swiping on phones to protect page scrolling. overflow-y: hidden above
+         now does that job, so the browser can direction-lock normally —
+         horizontal swipe pages the row, vertical swipe scrolls the page. */
+      /* room for the hover lift, its shadow and the reveal offset, so nothing
+         is clipped now that overflow-y is hidden */
+      padding: 18px 0 34px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -1449,9 +1463,8 @@
                         <span class="post-card-tag">Local</span>
                       </div>
                       <div class="post-card-body">
-                        <div class="post-card-title">Coffee Bean Prices in Malaysia: What Should You Pay?</div>
-                        <p>We priced 872 beans from 64 Malaysian roasters — the honest typical price, the four price tiers,
-                          why Geisha costs triple, and ten beans worth buying.</p>
+                        <div class="post-card-title">What is the average price of specialty coffee beans in Malaysia?</div>
+                        <p>Are you paying more or less than the average price for specialty coffee beans in Malaysia? We analyzed 850+ beans from 64 Malaysian roasters.</p>
                         <div class="post-card-foot"><span class="date">Jul 3, 2026</span><span class="read">Read →</span></div>
                       </div>
                     </a>
@@ -1463,10 +1476,37 @@
                         <span class="post-card-tag">Local</span>
                       </div>
                       <div class="post-card-body">
-                        <div class="post-card-title">Coffee Taste Notes in Malaysia: The Flavour Atlas</div>
-                        <p>We mapped the taste notes of 850 Malaysian-roasted beans — which origin tastes like strawberry
+                        <div class="post-card-title">What are the most common taste notes in Malaysian's specialty coffee?</div>
+                        <p>We mapped the taste notes of 850+ Malaysian-roasted beans — which origin tastes like strawberry
                           or jasmine, and the beans that taste like lemongrass, genmaicha, and onde-onde.</p>
                         <div class="post-card-foot"><span class="date">Jul 3, 2026</span><span class="read">Read →</span></div>
+                      </div>
+                    </a>
+
+          <a class="post-card reveal post-item" data-cat="guide" data-keywords="online malaysia buy beans"
+                      href="/posts/buy-coffee-beans-online-malaysia">
+                      <div class="post-card-img cat-guide">
+                        <img src="/img/buy-coffee-beans-online-malaysia-2.webp" alt="Tasting table with Thai coffee origin cards and aroma jars" loading="lazy" />
+                        <span class="post-card-tag">Guide</span>
+                      </div>
+                      <div class="post-card-body">
+                        <div class="post-card-title">Where to Buy Specialty Coffee Beans Online in Malaysia</div>
+                        <p>Where to buy specialty coffee beans online in Malaysia: compare Shopee, roaster websites and The Beans Hub, with local café guides and beans for your latte.</p>
+                        <div class="post-card-foot"><span class="date">Updated Nov 29, 2026</span><span class="read">Read →</span></div>
+                      </div>
+                    </a>
+
+          <a class="post-card reveal post-item" data-cat="local" data-keywords="malaysia best beans 2026"
+                      href="/posts/best-coffee-beans-malaysia">
+                      <div class="post-card-img cat-local">
+                        <img src="/img/best-coffee-beans-malaysia.webp" alt="Best coffee beans in Malaysia 2026" loading="lazy" />
+                        <span class="post-card-tag">Local</span>
+                      </div>
+                      <div class="post-card-body">
+                        <div class="post-card-title">Best Coffee Beans in Malaysia 2026</div>
+                        <p>How to choose the best coffee beans in Malaysia — five buying criteria that matter, local versus
+                          imported-and-roasted, and matching roast level to your brew.</p>
+                        <div class="post-card-foot"><span class="date">May 15, 2026</span><span class="read">Read →</span></div>
                       </div>
                     </a>
 
@@ -1477,7 +1517,7 @@
                         <span class="post-card-tag">Local</span>
                       </div>
                       <div class="post-card-body">
-                        <div class="post-card-title">Liberica Coffee Malaysia: The Native Bean Most Malaysians Have Never Tried</div>
+                        <div class="post-card-title">The Native Bean Most Malaysians Have Never Tried</div>
                         <p>Liberica may not be everyone's cup of tea, but Malaysia grows 90% of the world's Liberica. Read to learn more about what it tastes like and why specialty Liberica is worth trying.</p>
                         <div class="post-card-foot"><span class="date">June 2, 2026</span><span class="read">Read →</span></div>
                       </div>
@@ -1490,7 +1530,7 @@
                         <span class="post-card-tag">Local</span>
                       </div>
                       <div class="post-card-body">
-                        <div class="post-card-title">Malaysian Coffee Heritage: Kopi, White Coffee &amp; Liberica</div>
+                        <div class="post-card-title">Malaysian Coffee Heritage: Kopi, White Coffee & Liberica</div>
                         <p>The story behind kopi Malaysia — kopitiam culture, Ipoh white coffee, Liberica's role, and how traditional Malaysian coffee sits alongside the specialty wave.</p>
                         <div class="post-card-foot"><span class="date">June 2, 2026</span><span class="read">Read →</span></div>
                       </div>
@@ -1769,18 +1809,6 @@
                       </div>
                     </a>
 
-          <a class="post-card reveal post-item" data-cat="guide" data-keywords="online malaysia buy beans"
-                      href="/posts/buy-coffee-beans-online-malaysia">
-                      <div class="post-card-img cat-guide">
-                        <img src="/img/buy-coffee-beans-online-malaysia-2.webp" alt="Tasting table with Thai coffee origin cards and aroma jars" loading="lazy" />
-                        <span class="post-card-tag">Guide</span>
-                      </div>
-                      <div class="post-card-body">
-                        <div class="post-card-title">Where to Buy Specialty Coffee Beans Online in Malaysia</div>
-                        <p>Where to buy specialty coffee beans online in Malaysia: compare Shopee, roaster websites and The Beans Hub, with local café guides and beans for your latte.</p>
-                        <div class="post-card-foot"><span class="date">Updated Nov 29, 2026</span><span class="read">Read →</span></div>
-                      </div>
-                    </a>
 
           <a class="post-card reveal post-item" data-cat="guide" data-keywords="single origin vs blend coffee"
                       href="/posts/single-origin-vs-blend-coffee">
