@@ -287,6 +287,106 @@
       color: var(--text-muted);
     }
 
+    /* ── PRICE RANGE SLIDER ──
+       Two <input type="range"> stacked on one rail. The inputs are invisible
+       and pointer-events:none so they don't block each other; only the thumbs
+       take pointer events, which is what lets both handles stay grabbable. */
+    .price-readout {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 12px;
+    }
+
+    .price-slider {
+      position: relative;
+      height: 28px;
+    }
+
+    /* inset by half a thumb so rail percentages line up with thumb travel */
+    .price-slider-rail {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      right: 10px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+
+    .price-slider-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .price-slider input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      margin: 0;
+      background: none;
+      pointer-events: none;
+    }
+
+    .price-slider input[type="range"]:focus {
+      outline: none;
+    }
+
+    .price-slider input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      pointer-events: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 1px 4px rgba(41, 98, 65, 0.25);
+      cursor: grab;
+    }
+
+    .price-slider input[type="range"]::-moz-range-thumb {
+      pointer-events: auto;
+      width: 20px;
+      height: 20px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 1px 4px rgba(41, 98, 65, 0.25);
+      cursor: grab;
+    }
+
+    .price-slider input[type="range"]::-moz-range-track {
+      background: none;
+      border: none;
+    }
+
+    .price-slider input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; }
+    .price-slider input[type="range"]:active::-moz-range-thumb { cursor: grabbing; }
+
+    .price-slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px rgba(253, 161, 29, 0.45);
+    }
+
+    .price-slider input[type="range"]:focus-visible::-moz-range-thumb {
+      box-shadow: 0 0 0 3px rgba(253, 161, 29, 0.45);
+    }
+
+    .price-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .filter-tags {
       display: flex;
       flex-wrap: wrap;
@@ -1022,6 +1122,16 @@
         <div class="filter-tags" id="tasteTags"></div>
       </div>
       <div class="filter-section">
+        <div class="filter-title">Price per 200g</div>
+        <div class="price-readout" id="priceReadout">RM10 – RM200 and beyond</div>
+        <div class="price-slider">
+          <div class="price-slider-rail"><div class="price-slider-fill" id="priceFill"></div></div>
+          <input type="range" id="priceMin" min="10" max="200" step="5" value="10" aria-label="Minimum price per 200g" />
+          <input type="range" id="priceMax" min="10" max="200" step="5" value="200" aria-label="Maximum price per 200g" />
+        </div>
+        <div class="price-ends"><span>RM10</span><span>RM200+</span></div>
+      </div>
+      <div class="filter-section">
         <div class="filter-title">Origin Country</div>
         <select class="filter-select" id="originSelect" aria-label="Filter by origin country">
           <option value="">All Origins</option>
@@ -1089,12 +1199,94 @@
       brew: [],
       processing: '',
       blend: 'all',
+      minprice: null,
       maxprice: null,
       page: 1,
       sort: 'default'
     };
 
     const PER_PAGE = 24;
+
+    /* ── PRICE SLIDER ──
+       The track runs PRICE_FLOOR..PRICE_CEIL. Either end parked at its
+       extreme means "no limit that side", so state.minprice / state.maxprice
+       stay null and the filter is skipped — that is what makes the top of the
+       range read "RM200 and beyond" rather than capping at RM200. */
+    const PRICE_FLOOR = 10;
+    const PRICE_CEIL = 200;
+    const PRICE_SUFFIXES = ['', 'Mobile'];
+
+    function initPriceSlider() {
+      PRICE_SUFFIXES.forEach(sfx => {
+        const lo = document.getElementById('priceMin' + sfx);
+        const hi = document.getElementById('priceMax' + sfx);
+        if (!lo || !hi) return;
+        lo.addEventListener('input', () => handlePriceInput(sfx, 'min'));
+        hi.addEventListener('input', () => handlePriceInput(sfx, 'max'));
+      });
+      syncPriceUI();
+    }
+
+    function handlePriceInput(sfx, moved) {
+      const lo = document.getElementById('priceMin' + sfx);
+      const hi = document.getElementById('priceMax' + sfx);
+      let a = Number(lo.value), b = Number(hi.value);
+      /* The handle being dragged wins and shoves the other along. Clamping the
+         dragged one instead would dead-end the slider: with both handles stacked
+         on the ceiling, min is unreachable underneath max and max would snap
+         straight back, leaving Clear All as the only way out. */
+      if (a > b) { if (moved === 'min') b = a; else a = b; }
+      state.minprice = a <= PRICE_FLOOR ? null : a;
+      state.maxprice = b >= PRICE_CEIL ? null : b;
+      state.page = 1;
+      syncPriceUI();
+      render();
+    }
+
+    // Single source of truth: paints both panels from state, so the sidebar,
+    // the mobile drawer, a ?minprice=/?maxprice= URL and Clear All all agree.
+    function syncPriceUI() {
+      const clamp = v => Math.max(PRICE_FLOOR, Math.min(PRICE_CEIL, v));
+      const lo = state.minprice == null ? PRICE_FLOOR : clamp(state.minprice);
+      const hi = state.maxprice == null ? PRICE_CEIL : clamp(state.maxprice);
+      const hiText = state.maxprice == null
+        ? 'RM' + PRICE_CEIL + ' and beyond'
+        : 'RM' + state.maxprice;
+      PRICE_SUFFIXES.forEach(sfx => {
+        const a = document.getElementById('priceMin' + sfx);
+        const b = document.getElementById('priceMax' + sfx);
+        if (!a || !b) return;
+        a.value = lo;
+        b.value = hi;
+        a.setAttribute('aria-valuetext', 'Minimum RM' + lo);
+        b.setAttribute('aria-valuetext', 'Maximum ' + hiText);
+        /* Stacked handles: only the topmost is grabbable. Anywhere mid-track
+           that is max (drag it right to separate), but once both sit on the
+           ceiling only min can still move inward, so lift it above. */
+        const stackedAtCeiling = lo === hi && hi === PRICE_CEIL;
+        a.style.zIndex = stackedAtCeiling ? '3' : '1';
+        b.style.zIndex = stackedAtCeiling ? '1' : '2';
+        const out = document.getElementById('priceReadout' + sfx);
+        // "RM200 – RM200 and beyond" says the same thing twice
+        if (out) out.textContent = (lo === PRICE_CEIL && state.maxprice == null)
+          ? hiText
+          : 'RM' + lo + ' – ' + hiText;
+        const fill = document.getElementById('priceFill' + sfx);
+        if (fill) {
+          const span = PRICE_CEIL - PRICE_FLOOR;
+          fill.style.left = ((lo - PRICE_FLOOR) / span * 100) + '%';
+          fill.style.right = ((PRICE_CEIL - hi) / span * 100) + '%';
+        }
+      });
+    }
+
+    // Numeric 200g price, or null when the bean has none. Kept separate from
+    // parsePrice(), whose 9999 sentinel exists to sort unpriced beans last.
+    function beanPrice(bean) {
+      if (!bean.price_200g) return null;
+      const n = parseFloat(String(bean.price_200g).replace(/[^0-9.]/g, ''));
+      return isNaN(n) ? null : n;
+    }
 
     // INIT FILTERS
     function initFilters() {
@@ -1175,6 +1367,9 @@
 
       // Blend - default active
       document.querySelector('[data-blend="all"]').classList.add('active');
+
+      // Price slider (markup is static, so this wires the drawer's copy too)
+      initPriceSlider();
     }
 
     function toggleFilter(type, value) {
@@ -1236,10 +1431,13 @@
       if (state.blend === 'blend') results = results.filter(b => b.is_blend);
       if (state.blend === 'single') results = results.filter(b => !b.is_blend);
 
-      if (state.maxprice) {
+      if (state.minprice != null || state.maxprice != null) {
         results = results.filter(b => {
-          const p = parsePrice(b.price_200g || b.price_500g || b.price_1kg);
-          return p <= state.maxprice;
+          const p = beanPrice(b);
+          if (p == null) return false; // an unpriced bean can't satisfy a price range
+          if (state.minprice != null && p < state.minprice) return false;
+          if (state.maxprice != null && p > state.maxprice) return false;
+          return true;
         });
       }
 
@@ -1305,6 +1503,15 @@
       if (state.origin) chips.push({ label: `Origin: ${state.origin}`, remove: () => { state.origin = ''; document.getElementById('originSelect').value = ''; state.page = 1; render(); } });
       if (state.processing) chips.push({ label: `Process: ${state.processing}`, remove: () => { state.processing = ''; document.getElementById('processingSelect').value = ''; state.page = 1; render(); } });
       if (state.blend !== 'all') chips.push({ label: state.blend === 'blend' ? 'Blend only' : 'Single Origin only', remove: () => setBlend('all') });
+      if (state.minprice != null || state.maxprice != null) {
+        const lo = state.minprice == null ? PRICE_FLOOR : state.minprice;
+        const label = state.maxprice == null
+          ? `Price: RM${lo} and beyond`
+          : state.minprice == null
+            ? `Price: up to RM${state.maxprice}`
+            : `Price: RM${lo}–RM${state.maxprice}`;
+        chips.push({ label, remove: () => { state.minprice = null; state.maxprice = null; state.page = 1; syncPriceUI(); render(); } });
+      }
 
       const container = document.getElementById('activeFilters');
       container.innerHTML = chips.map((c, i) => `
@@ -1371,7 +1578,8 @@
     }
 
     function clearAllFilters() {
-      state = { ...state, search: '', tastes: [], origin: '', roast: [], brew: [], processing: '', blend: 'all', maxprice: null, page: 1 };
+      state = { ...state, search: '', tastes: [], origin: '', roast: [], brew: [], processing: '', blend: 'all', minprice: null, maxprice: null, page: 1 };
+      syncPriceUI();
       document.getElementById('searchInput').value = '';
       document.getElementById('originSelect').value = '';
       document.getElementById('processingSelect').value = '';
@@ -1469,6 +1677,16 @@
           });
         }
 
+        const qParam = urlParams.get('q');
+        if (qParam) {
+          hasUrlFilter = true;
+          state.search = qParam.trim().toLowerCase();
+          const si = document.getElementById('searchInput');
+          if (si) si.value = qParam.trim();
+          const siM = document.getElementById('searchInputMobile');
+          if (siM) siM.value = qParam.trim();
+        }
+
         const originParam = urlParams.get('origin');
         if (originParam) {
           hasUrlFilter = true;
@@ -1477,6 +1695,12 @@
           if (originSel) originSel.value = state.origin;
           const originSelM = document.getElementById('originSelectMobile');
           if (originSelM) originSelM.value = state.origin;
+        }
+
+        const minpriceParam = urlParams.get('minprice');
+        if (minpriceParam) {
+          const mn = parseFloat(minpriceParam);
+          if (!isNaN(mn)) { hasUrlFilter = true; state.minprice = mn; }
         }
 
         const maxpriceParam = urlParams.get('maxprice');
@@ -1504,6 +1728,9 @@
         // Initialise mobile filters (after desktop so it can clone origin/processing options)
         initMobileFilters();
 
+        // Paint both price panels from whatever the URL params left in state
+        syncPriceUI();
+
         // Final render — guarantees all beans show on first load
         render();
       })
@@ -1527,6 +1754,16 @@
     <div class="filter-section">
       <div class="filter-title">Taste Profile</div>
       <div class="filter-tags" id="tasteTagsMobile"></div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Price per 200g</div>
+      <div class="price-readout" id="priceReadoutMobile">RM10 – RM200 and beyond</div>
+      <div class="price-slider">
+        <div class="price-slider-rail"><div class="price-slider-fill" id="priceFillMobile"></div></div>
+        <input type="range" id="priceMinMobile" min="10" max="200" step="5" value="10" aria-label="Minimum price per 200g" />
+        <input type="range" id="priceMaxMobile" min="10" max="200" step="5" value="200" aria-label="Maximum price per 200g" />
+      </div>
+      <div class="price-ends"><span>RM10</span><span>RM200+</span></div>
     </div>
     <div class="filter-section">
       <div class="filter-title">Origin Country</div>
