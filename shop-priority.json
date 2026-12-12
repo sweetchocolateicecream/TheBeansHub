@@ -1,0 +1,18 @@
+{
+  "_how_to_edit": "Read by /shop on every page load, and by 'SEO plans/regen-category-pages.py' when it rebuilds the category pages. Roaster names must match the 'brands' column in beans.csv exactly (case is ignored). Out-of-stock beans always stay last, whatever is listed here.",
+
+  "priority_roasters": [
+    "Crack Inc Coffee",
+    "Blaq Coffee",
+    "Eight Ounce Coffee",
+    "Kaffei Roastery",
+    "Roastability Coffee Roaster",
+    "Soon Specialty Coffee"
+  ],
+
+  "_pin_note": "Beans whose NAME contains any of these words go to the very top, but only while no filter is applied. Set to [] to switch off.",
+  "pin_to_top_when_unfiltered": ["christmas"],
+
+  "_no_repeat_note": "In the first N beans of the default order, show at most one bean per roaster. Set to 0 to switch off.",
+  "no_repeat_roasters_in_first": 40
+}

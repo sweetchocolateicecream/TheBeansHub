@@ -1456,8 +1456,11 @@
         });
       }
 
-      // Sort
+      // Sort a copy, so a chosen sort never reshuffles the master list
+      // (switching back to Default then restores this visit's order).
+      results = results.slice();
       const sort = document.getElementById('sortSelect')?.value || 'default';
+      if (sort === 'default') return featuredOrder(results, !hasActiveFilter());
       if (sort === 'name_asc') results.sort((a, b) => a.name.localeCompare(b.name));
       if (sort === 'name_desc') results.sort((a, b) => b.name.localeCompare(a.name));
       if (sort === 'brand_asc') results.sort((a, b) => a.brand.localeCompare(b.brand));
@@ -1468,6 +1471,50 @@
       results.sort((a, b) => isOutOfStock(a) - isOutOfStock(b));
 
       return results;
+    }
+
+    /* ── FEATURED ORDER (Default sort) ──
+       Settings live in /shop-priority.json (see that file). Order:
+         1. pinned beans (name contains a pin word), only while nothing is filtered
+         2. priority roasters
+         3. everyone else
+         4. out-of-stock beans, always last
+       Within each group the random per-visit shuffle is kept. Then, within the
+       first N in-stock beans, each roaster appears at most once (pinned beans
+       always stay); the skipped beans follow straight after. */
+    let PRIORITY = { priority_roasters: [], pin_to_top_when_unfiltered: [], no_repeat_roasters_in_first: 0 };
+
+    function loadPriority() {
+      return fetch('/shop-priority.json')
+        .then(r => r.ok ? r.json() : {})
+        .catch(() => ({}))
+        .then(cfg => { PRIORITY = Object.assign(PRIORITY, cfg || {}); });
+    }
+
+    function hasActiveFilter() {
+      return !!(state.search || state.tastes.length || state.roast.length || state.brew.length ||
+        state.origin || state.processing || state.blend !== 'all' ||
+        state.minprice != null || state.maxprice != null);
+    }
+
+    function featuredOrder(list, allowPins) {
+      const norm = v => String(v || '').trim().toLowerCase();
+      const roasters = (PRIORITY.priority_roasters || []).map(norm);
+      const pins = allowPins ? (PRIORITY.pin_to_top_when_unfiltered || []).map(norm).filter(Boolean) : [];
+      const tier = b => pins.some(k => norm(b.name).includes(k)) ? 0 : roasters.includes(norm(b.brand)) ? 1 : 2;
+
+      const inStock = list.filter(b => !isOutOfStock(b)).sort((a, b) => tier(a) - tier(b));
+      const outOfStock = list.filter(isOutOfStock);
+
+      const limit = PRIORITY.no_repeat_roasters_in_first || 0;
+      const head = [], skipped = [], seen = new Set();
+      let i = 0;
+      for (; i < inStock.length && head.length < limit; i++) {
+        const b = inStock[i], key = norm(b.brand);
+        if (tier(b) === 0 || !seen.has(key)) { seen.add(key); head.push(b); }
+        else skipped.push(b);
+      }
+      return head.concat(skipped, inStock.slice(i), outOfStock);
     }
 
     function isOutOfStock(bean) {
@@ -1628,7 +1675,8 @@
       }
     });
     // Load beans from JSON — no external library needed
-    fetch('/beans.json')
+    loadPriority()
+      .then(function () { return fetch('/beans.json'); })
       .then(function (r) {
         if (!r.ok) throw new Error('FETCH_FAILED');
         return r.json();
