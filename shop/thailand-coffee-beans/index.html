@@ -1898,6 +1898,8 @@
       else if (state.sort === 'price-desc') arr.sort((a,b) => b.price - a.price);
       else if (state.sort === 'name')       arr.sort((a,b) => a.name.localeCompare(b.name));
       else arr = originalOrder.map(c => cardData.find(d => d.card === c));
+      // Out-of-stock beans always last (stable sort keeps the chosen order otherwise).
+      arr.sort((a,b) => a.card.classList.contains('card-oos') - b.card.classList.contains('card-oos'));
 
       arr.forEach(d => grid.appendChild(d.card));
       grid.appendChild(emptyMsg);
