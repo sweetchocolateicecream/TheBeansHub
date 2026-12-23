@@ -17,7 +17,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Buy Specialty Coffee Beans Online Malaysia | The Beans Hub</title>
   <meta
-    content="Browse 900+ specialty coffee beans from 67 Malaysian roasters. Filter by origin, process, roast and taste notes. Order online, delivered fresh."
+    content="Browse 950+ specialty coffee beans from 71 Malaysian roasters. Filter by origin, process, roast and taste notes. Order online, delivered fresh."
     name="description" />
   <link href="/img/thebeanshub_logo.png" rel="icon" type="image/png" />
   <link
@@ -1088,14 +1088,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Buy Specialty Coffee Beans Online Malaysia | The Beans Hub">
   <meta property="og:description"
-    content="Browse 900+ specialty coffee beans from 67 Malaysian roasters. Filter by origin, process, roast and taste notes. Order online, delivered fresh.">
+    content="Browse 950+ specialty coffee beans from 71 Malaysian roasters. Filter by origin, process, roast and taste notes. Order online, delivered fresh.">
   <meta property="og:url" content="https://www.thebeanshub.com/shop">
   <meta property="og:image" content="https://www.thebeanshub.com/img/Girl-bought-coffee-from-the-beans-hub-2.jpg">
   <meta property="og:site_name" content="The Beans Hub">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Buy Specialty Coffee Beans Online Malaysia | The Beans Hub">
   <meta name="twitter:description"
-    content="Browse 900+ specialty coffee beans from 67 Malaysian roasters. Filter by origin, process, roast and taste notes. Order online, delivered fresh.">
+    content="Browse 950+ specialty coffee beans from 71 Malaysian roasters. Filter by origin, process, roast and taste notes. Order online, delivered fresh.">
   <meta name="twitter:image" content="https://www.thebeanshub.com/img/Girl-bought-coffee-from-the-beans-hub-2.jpg">
   <script type="application/ld+json">
 {
@@ -1122,7 +1122,7 @@
 <body>
   <!--#include virtual="/partials/header.html" -->
   <div class="page-header">
-    <h1>Find Your Perfect Arabica <span class="result-count" id="headerCount">902</span></h1>
+    <h1>Find Your Perfect Arabica <span class="result-count" id="headerCount">951</span></h1>
     <p>Curated from Malaysian roasters — filter by taste, origin, roast level, and more.</p>
   </div>
   <div class="layout">
@@ -1328,7 +1328,7 @@
       });
 
       // Roast tags
-      const roasts = ['Light', 'Medium Light', 'Medium', 'Medium-Dark', 'Dark'];
+      const roasts = ['Light', 'Medium Light', 'Medium', 'Medium-Dark', 'Dark', 'Unknown'];
       const roastContainer = document.getElementById('roastTags');
       roasts.forEach(r => {
         const btn = document.createElement('button');
@@ -1698,7 +1698,7 @@
             origin: toArray(b.origin),
             taste_notes: toArray(b.taste_notes),
             taste_notes_category: toArray(b.taste_notes_category),
-            roast_level: b.roast_level || b['roast level'] || '',
+            roast_level: b.roast_level || b['roast level'] || 'Unknown',
             roasted_for: b.roasted_for || b['roasted for'] || '',
             processing_method: b.processing_method || b['processing method'] || '',
             is_blend: blendRaw === true || blendRaw === 'Yes' || blendRaw === 'yes'
@@ -1906,7 +1906,7 @@
         tc.appendChild(btn);
       });
 
-      const roasts = ['Light', 'Medium Light', 'Medium', 'Medium-Dark', 'Dark'];
+      const roasts = ['Light', 'Medium Light', 'Medium', 'Medium-Dark', 'Dark', 'Unknown'];
       const rc = document.getElementById('roastTagsMobile');
       roasts.forEach(r => {
         const btn = document.createElement('button');
