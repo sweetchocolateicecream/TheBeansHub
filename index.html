@@ -834,13 +834,11 @@
         .join('');
       var name = escHtml(b.name);
       var brand = escHtml(b.brands || b.brand);
-      var jsName = name.replace(/'/g, "\\'");
-      var jsBrand = brand.replace(/'/g, "\\'");
       var img = b.image_url
         ? '<img src="' + escHtml(b.image_url) + '" alt="' + name + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
         : '<img alt="" aria-hidden="true" style="visibility:hidden">';
       var buy = b.link
-        ? '<a href="' + escHtml(b.link) + '" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + jsName + '\',roaster:\'' + jsBrand + '\',click_source:\'homepage_latest\'})">Buy Now</a>'
+        ? '<a href="' + escHtml(b.link) + '" target="_blank" rel="noopener" class="bean-buy-btn" data-track="buy" data-bean="' + name + '" data-roaster="' + brand + '" data-place="latest">Buy Now</a>'
         : '';
       return '<div class="bean-card">'
         + img
@@ -1023,11 +1021,12 @@
       }).then(function(res) {
         if (res.ok) {
           btn.textContent = 'You are in! ✓';
+          gtag('event', 'email_submit', { form_source: 'homepage' });
           form.querySelector('.sub-name').disabled = true;
           form.querySelector('.sub-email').disabled = true;
           document.getElementById('homeSubMsg').style.display = 'block';
-        } else { btn.textContent = 'Try again'; btn.disabled = false; }
-      }).catch(function() { btn.textContent = 'Network error'; btn.disabled = false; });
+        } else { btn.textContent = 'Try again'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'homepage' }); }
+      }).catch(function() { btn.textContent = 'Network error'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'homepage' }); });
     }
 
   </script>

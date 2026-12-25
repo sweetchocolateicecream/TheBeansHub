@@ -1423,7 +1423,7 @@
       if (!email.includes('@')) { emailEl.style.borderColor = '#e85d4a'; return; }
       btn.textContent = 'Sending...';
       btn.disabled = true;
-      function failed() { btn.textContent = 'Try again'; btn.disabled = false; }
+      function failed() { btn.textContent = 'Try again'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'contact-newsletter' }); }
       fetch('https://formspree.io/f/mnjbkkaj', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1431,6 +1431,7 @@
       }).then(function (res) {
         if (!res.ok) { failed(); return; }
         btn.textContent = '✓ You\'re in!';
+        gtag('event', 'email_submit', { form_source: 'contact-newsletter' });
         nameEl.disabled = true;
         emailEl.disabled = true;
         document.querySelector('.sub-msg').style.display = 'block';
@@ -1455,6 +1456,7 @@
         body: JSON.stringify({ name: name, email: email, topic: topic, message: msg })
       }).then(function(res) {
         if (res.ok) {
+          gtag('event', 'contact_submit', { topic: topic || 'Not selected' });
           document.getElementById('contactForm').style.display = 'none';
           document.getElementById('formSuccess').style.display = 'block';
         } else {

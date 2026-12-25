@@ -735,7 +735,7 @@
           grp.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.remove('selected'); });
           opt.classList.add('selected');
           if (!quizStarted) { quizStarted = true; gtag('event', 'quiz_start'); }
-          if (key) answers[key] = opt.dataset.val;
+          if (key) { answers[key] = opt.dataset.val; tbhQuizStep(step, key); }
           setTimeout(function () { goStep(nextStep(step)); }, 220);
         });
       });
@@ -769,7 +769,7 @@
           nextBtn.style.display = answers.flavours.length ? 'inline-block' : 'none';
         });
       });
-      nextBtn.addEventListener('click', function () { goStep(nextStep(3)); });
+      nextBtn.addEventListener('click', function () { tbhQuizStep(3, 'flavours'); goStep(nextStep(3)); });
     })();
 
     // back buttons
@@ -794,6 +794,7 @@
       answers[key] = m[2];
       quizStarted = true;
       gtag('event', 'quiz_start', { entry: 'post', quiz_type: key });
+      tbhQuizStep(parseInt(opt.closest('.quiz-step').dataset.step), key);   // already answered on the page they came from
       // Drop the hash so a refresh doesn't count as a second start.
       try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* no-op */ }
       if (key === 'milk') { goStep(2); return; }
@@ -847,6 +848,7 @@
       return scored.slice(0, 5).map(function (x) { return x.b; });
     }
 
+    function escAttr(v) { return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
     function renderResults() {
       var beans = matchBeans();
       var grid = document.getElementById('resultsGrid');
@@ -865,7 +867,7 @@
           + '<div><div class="bean-card-price">' + (b.price_200g || '—') + '</div>'
           + '<div class="bean-card-price-sub">' + (b.price_200g ? 'per 200g' : '') + '</div></div>'
           + '<a href="' + b.link + '" target="_blank" rel="noopener" class="bean-buy-btn" '
-          + 'onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + esc(b.name) + '\',roaster:\'' + esc(b.brands) + '\',click_source:\'find-your-beans\'})">Buy Now</a>'
+          + 'data-track="buy" data-bean="' + escAttr(b.name) + '" data-roaster="' + escAttr(b.brands) + '" data-place="quiz_result">Buy Now</a>'
           + '</div></div>';
       }).join('');
     }
@@ -903,10 +905,10 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (res) {
-        gtag('event', 'email_submit', { form_source: 'quiz', success: res.ok });
+        gtag('event', res.ok ? 'email_submit' : 'email_error', { form_source: 'quiz' });
         if (res.ok) reveal(); else gateFailed();
       }).catch(function () {
-        gtag('event', 'email_submit', { form_source: 'quiz', success: false });
+        gtag('event', 'email_error', { form_source: 'quiz' });
         gateFailed();
       });
       return false;
@@ -957,7 +959,7 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ name: name, email: email, source: 'find-your-beans-newsletter', marketing_consent: 'yes' })
       }).then(function (res) {
-        gtag('event', 'email_submit', { form_source: 'newsletter', success: res.ok });
+        gtag('event', res.ok ? 'email_submit' : 'email_error', { form_source: 'newsletter' });
         if (res.ok) {
           btn.textContent = 'You are in! ✓';
           form.querySelector('.sub-name').disabled = true;
@@ -965,7 +967,7 @@
           document.getElementById('fybSubMsg').style.display = 'block';
         } else { btn.textContent = 'Try again'; btn.disabled = false; }
       }).catch(function () {
-        gtag('event', 'email_submit', { form_source: 'newsletter', success: false });
+        gtag('event', 'email_error', { form_source: 'newsletter' });
         btn.textContent = 'Network error'; btn.disabled = false;
       });
     }

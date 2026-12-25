@@ -1435,7 +1435,7 @@
               <circle cx="11" cy="11" r="7" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            <input id="searchInput" type="text" placeholder="Search posts (e.g. cortado, Jeju, Yirgacheffe)"
+            <input id="searchInput" data-track-search="library" type="text" placeholder="Search posts (e.g. cortado, Jeju, Yirgacheffe)"
               autocomplete="off" />
           </div>
           <button class="search-btn" type="submit">Find Now</button>
@@ -2185,13 +2185,15 @@
     });
 
     // Search filter — filters cards across every category, hides empty sections
+    // Also used by the search tracking in partials/footer.html.
+    window.tbhLibraryMatches = q => [...cards].filter(c =>
+      (c.textContent + ' ' + (c.dataset.keywords || '')).toLowerCase().includes(q));
+
     function runSearch(e) {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      cards.forEach(c => {
-        const hay = (c.textContent + ' ' + (c.dataset.keywords || '')).toLowerCase();
-        c.style.display = (!q || hay.includes(q)) ? '' : 'none';
-      });
+      const matches = tbhLibraryMatches(q);
+      cards.forEach(c => { c.style.display = matches.includes(c) ? '' : 'none'; });
       document.querySelectorAll('.cat-section').forEach(section => {
         const anyVisible = [...section.querySelectorAll('.post-item')]
           .some(c => c.style.display !== 'none');
@@ -2221,12 +2223,14 @@
       }).then(function (res) {
         if (res.ok) {
           btn.textContent = 'You are in!';
+          gtag('event', 'email_submit', { form_source: 'library' });
           email.disabled = true;
         } else {
           btn.textContent = 'Try again';
           btn.disabled = false;
+          gtag('event', 'email_error', { form_source: 'library' });
         }
-      }).catch(function () { btn.textContent = 'Network error'; btn.disabled = false; });
+      }).catch(function () { btn.textContent = 'Network error'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'library' }); });
     }
   </script>
 

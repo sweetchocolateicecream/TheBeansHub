@@ -1130,7 +1130,7 @@
     <aside class="sidebar">
       <div class="filter-section">
         <div class="filter-title">Search</div>
-        <input class="search-box" id="searchInput" aria-label="Search beans or brands" placeholder="Search beans or brands..." type="search" autocomplete="off" />
+        <input class="search-box" id="searchInput" data-track-search="#countDisplay" aria-label="Search beans or brands" placeholder="Search beans or brands..." type="search" autocomplete="off" />
       </div>
       <div class="filter-section">
         <div class="filter-title">Taste Profile</div>
@@ -1188,7 +1188,7 @@
           <button class="mobile-filter-btn" id="mobileFilterBtn" aria-haspopup="dialog" onclick="openDrawer()">⚙ Filters</button>
           <div class="top-bar-left">Showing <strong id="countDisplay">0</strong> beans</div>
         </div>
-        <select class="sort-select" id="sortSelect" onchange="render()">
+        <select class="sort-select" id="sortSelect" onchange="render(); if (this.value !== 'default') filterUsed('sort', this.value)">
           <option value="default">Default</option>
           <option value="name_asc">Name A–Z</option>
           <option value="name_desc">Name Z–A</option>
@@ -1238,6 +1238,12 @@
         if (!lo || !hi) return;
         lo.addEventListener('input', () => handlePriceInput(sfx, 'min'));
         hi.addEventListener('input', () => handlePriceInput(sfx, 'max'));
+        // "change" fires once, when the handle is let go
+        [lo, hi].forEach(el => el.addEventListener('change', () => {
+          if (state.minprice == null && state.maxprice == null) return;
+          filterUsed('price', 'RM' + (state.minprice == null ? PRICE_FLOOR : state.minprice) +
+            (state.maxprice == null ? '+' : '-' + state.maxprice));
+        }));
       });
       syncPriceUI();
     }
@@ -1360,7 +1366,7 @@
         opt.value = o; opt.textContent = o;
         originSel.appendChild(opt);
       });
-      originSel.onchange = () => { state.origin = originSel.value; state.page = 1; render(); };
+      originSel.onchange = () => { state.origin = originSel.value; state.page = 1; render(); filterUsed('origin', originSel.value); };
 
       // Processing
       const methods = new Set();
@@ -1371,7 +1377,7 @@
         opt.value = m; opt.textContent = m;
         procSel.appendChild(opt);
       });
-      procSel.onchange = () => { state.processing = procSel.value; state.page = 1; render(); };
+      procSel.onchange = () => { state.processing = procSel.value; state.page = 1; render(); filterUsed('process', procSel.value); };
 
       // Search
       document.getElementById('searchInput').oninput = (e) => {
@@ -1387,9 +1393,17 @@
       initPriceSlider();
     }
 
+    // GA4 filter_use. Off while the page applies filters from the URL, and the
+    // callers skip it when a filter is removed.
+    let trackFilters = false;
+    const FILTER_NAMES = { tastes: 'taste', roast: 'roast', brew: 'brew' };
+    function filterUsed(type, value) {
+      if (trackFilters && value && window.tbhFilterUse) tbhFilterUse(type, value);
+    }
+
     function toggleFilter(type, value) {
       const idx = state[type].indexOf(value);
-      if (idx === -1) state[type].push(value);
+      if (idx === -1) { state[type].push(value); filterUsed(FILTER_NAMES[type], value); }
       else state[type].splice(idx, 1);
       state.page = 1;
 
@@ -1401,6 +1415,7 @@
     }
 
     function setBlend(val) {
+      if (val !== 'all' && val !== state.blend) filterUsed('type', val === 'blend' ? 'Blend' : 'Single Origin');
       state.blend = val;
       state.page = 1;
       document.querySelectorAll('[data-blend]').forEach(b => b.classList.remove('active'));
@@ -1527,6 +1542,8 @@
     }
 
     // RENDER CARD
+    const escAttr = v => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
     function renderCard(bean) {
       const price = bean.price_200g || bean.price_500g || bean.price_1kg || null;
       const priceLabel = bean.price_200g ? '200g' : bean.price_500g ? '500g' : '1kg';
@@ -1559,7 +1576,7 @@
       <div>
         ${price ? `<div class="card-price">${price}</div><div class="card-price-sub">per ${priceLabel}</div>` : '<div class="card-price-sub">Price varies</div>'}
       </div>
-      ${bean.link ? `<a href="${bean.link}" target="_blank" rel="noopener" class="buy-btn">Buy Now ↗</a>` : '<span style="font-size:0.75rem;color:var(--text-muted)">No link</span>'}
+      ${bean.link ? `<a href="${bean.link}" target="_blank" rel="noopener" class="buy-btn" data-track="buy" data-bean="${escAttr(bean.name)}" data-roaster="${escAttr(bean.brand)}" data-place="grid">Buy Now ↗</a>` : '<span style="font-size:0.75rem;color:var(--text-muted)">No link</span>'}
     </div>
   </div>`;
     }
@@ -1804,6 +1821,7 @@
 
         // Final render — guarantees all beans show on first load
         render();
+        trackFilters = true;
       })
       .catch(function (err) {
         if (err && err.message === 'FETCH_FAILED') {
@@ -1820,7 +1838,7 @@
     </div>
     <div class="filter-section">
       <div class="filter-title">Search</div>
-      <input class="search-box" id="searchInputMobile" aria-label="Search beans or brands" placeholder="Search beans or brands..." type="search" autocomplete="off" />
+      <input class="search-box" id="searchInputMobile" data-track-search="#countDisplay" aria-label="Search beans or brands" placeholder="Search beans or brands..." type="search" autocomplete="off" />
     </div>
     <div class="filter-section">
       <div class="filter-title">Taste Profile</div>
@@ -1930,13 +1948,13 @@
       const originSel = document.getElementById('originSelectMobile');
       const opts = document.getElementById('originSelect').querySelectorAll('option');
       opts.forEach(o => originSel.appendChild(o.cloneNode(true)));
-      originSel.onchange = () => { state.origin = originSel.value; document.getElementById('originSelect').value = originSel.value; state.page = 1; render(); };
+      originSel.onchange = () => { state.origin = originSel.value; document.getElementById('originSelect').value = originSel.value; state.page = 1; render(); filterUsed('origin', originSel.value); };
 
       // Processing
       const procSel = document.getElementById('processingSelectMobile');
       const popts = document.getElementById('processingSelect').querySelectorAll('option');
       popts.forEach(o => procSel.appendChild(o.cloneNode(true)));
-      procSel.onchange = () => { state.processing = procSel.value; document.getElementById('processingSelect').value = procSel.value; state.page = 1; render(); };
+      procSel.onchange = () => { state.processing = procSel.value; document.getElementById('processingSelect').value = procSel.value; state.page = 1; render(); filterUsed('process', procSel.value); };
 
       // Search
       document.getElementById('searchInputMobile').oninput = (e) => {
@@ -1960,32 +1978,6 @@
   <!-- FOOTER -->
 <!--#include virtual="/partials/footer.html" -->
 
-  <script>
-    /* Buy click tracking — ONE delegated listener on document.
-       Do NOT go back to attaching listeners per button on DOMContentLoaded:
-       this page builds its cards from fetch('/beans.json'), which resolves
-       AFTER DOMContentLoaded, so a querySelectorAll('.buy-btn') at that point
-       finds nothing and tracks nothing. Delegation also survives every filter
-       re-render, which replaces the whole grid.
-       Requiring a .card ancestor keeps the filter drawer's "See Results"
-       button (also .buy-btn) from firing an empty buy_click. */
-    document.addEventListener('click', function (e) {
-      var target = e.target;
-      if (!target || typeof target.closest !== 'function') return;
-      var btn = target.closest('.buy-btn');
-      if (!btn) return;
-      var card = btn.closest('.card');
-      if (!card) return;
-      if (typeof gtag === 'undefined') return;
-      var nameEl  = card.querySelector('.card-name');
-      var brandEl = card.querySelector('.card-brand');
-      gtag('event', 'buy_click', {
-        bean_name: nameEl ? nameEl.textContent.trim() : '',
-        roaster:   brandEl ? brandEl.textContent.trim() : '',
-        click_source:    window.location.pathname
-      });
-    });
-  </script>
 </body>
 
 </html>

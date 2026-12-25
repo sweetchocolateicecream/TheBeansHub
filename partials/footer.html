@@ -249,7 +249,9 @@
     shown = true;
     teardownTriggers();
     if (suppressed()) { return; }   // another tab may have set the flag meanwhile
-    if (window.tbhInlineQuizSeen) { return; }   // the post already offered the quiz (partials/quiz-inline.html)
+    if (window.tbhInlineQuizSeen) { return; }   // the page already offered the quiz (partials/quiz-inline.html)
+    var inline = document.querySelector('.tbh-iq');   // or is showing it right now
+    if (inline && inline.getBoundingClientRect().top < window.innerHeight) { return; }
 
     card = document.createElement('aside');
     card.className = 'tbh-qp';
@@ -298,22 +300,112 @@
 })();
 </script>
 <script>
-/* Tracked links: add data-track to any roaster link and it is counted here.
-   data-track="buy" needs data-bean and data-roaster; data-track="roaster"
-   needs data-roaster. Never name a parameter "source": GA4 reads it as the
-   visitor's traffic source. */
-document.addEventListener('click', function (e) {
-  var a = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
-  if (!a || typeof gtag !== 'function') { return; }
-  var p = { roaster: a.getAttribute('data-roaster') || '', click_source: window.location.pathname };
-  if (a.getAttribute('data-track') === 'buy') {
-    p.bean_name = a.getAttribute('data-bean') || '';
-    gtag('event', 'buy_click', p);
-  } else {
-    p.destination = 'website';
-    gtag('event', 'roaster_click', p);
+/* GA4 tracking shared by every page. Every event and parameter is listed in
+   GA4-TRACKING-PLAN.md. Never name a parameter "source": GA4 reads it as the
+   visitor's traffic source. Never send names, emails or message text.
+
+   Bean link:    <a data-track="buy" data-bean="NAME" data-roaster="BRAND" data-place="bean_picks">
+   Roaster link: <a data-track="roaster" data-roaster="NAME">
+   Search box:   <input data-track-search="#id-of-the-results-count"> */
+(function () {
+  function send(name, params) {
+    if (typeof gtag === 'function') { gtag('event', name, params || {}); return true; }
+    return false;
   }
-});
+
+  // The price shown next to the link, as a number per 200g. Nothing is sent when
+  // no price is shown, or when it isn't clear which price belongs to the bean.
+  function shownPrice(a) {
+    var fixed = parseFloat(a.getAttribute('data-bean-price'));
+    if (fixed) { return fixed; }
+    var box = a.closest('.card, .bean-card, .pick-card, .bp-card, .bean-shop-card, .info-card, .qp-row, tr, li');
+    if (!box) { return null; }
+    var el = box.querySelector('[data-price], [class*="price"]');
+    var found = ((el || box).textContent.match(/RM\s*\d[\d,]*(\.\d+)?/g) || [])
+      .map(function (s) { return parseFloat(s.replace(/[^\d.]/g, '')); });
+    return found.length === 1 ? found[0] : null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
+    if (!a) { return; }
+    var p = { roaster: a.getAttribute('data-roaster') || '', click_source: window.location.pathname };
+    if (a.getAttribute('data-track') === 'buy') {
+      p.bean_name = a.getAttribute('data-bean') || '';
+      p.placement = a.getAttribute('data-place') || 'bean_picks';
+      var price = shownPrice(a);
+      if (price) { p.bean_price = price; }
+      send('buy_click', p);
+    } else {
+      p.destination = 'website';
+      send('roaster_click', p);
+    }
+  });
+
+  // Filters and sorts, sent only when one is picked. /shop calls tbhFilterUse itself;
+  // the /shop/* pages share the same markup, so they are covered here. Runs in the
+  // capture phase, before the page marks the pressed pill as active.
+  window.tbhFilterUse = function (type, value) {
+    send('filter_use', { filter_type: type, filter_value: value, click_source: window.location.pathname });
+  };
+  window.addEventListener('click', function (e) {
+    var pill = e.target && e.target.closest ? e.target.closest('.filter-pill[data-filter]') : null;
+    if (!pill || pill.classList.contains('active') || pill.getAttribute('data-value') === 'all') { return; }
+    window.tbhFilterUse(pill.getAttribute('data-filter'), pill.textContent.trim());
+  }, true);
+  document.addEventListener('change', function (e) {
+    var sort = e.target;
+    if (!sort.matches || !sort.matches('.filter-bar-sort') || sort.value === 'default') { return; }
+    window.tbhFilterUse('sort', sort.value.replace('-', '_'));
+  });
+
+  // Search: sent once typing has paused for 1.2 seconds. Anything that looks like
+  // an email address or a phone number is never sent.
+  var searchTimer = null, lastTerm = '';
+  document.addEventListener('input', function (e) {
+    var box = e.target;
+    if (!box || !box.matches || !box.matches('input[data-track-search]')) { return; }
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      var term = box.value.trim().toLowerCase();
+      if (term.length < 3 || term === lastTerm) { return; }
+      if (term.indexOf('@') > -1 || (term.match(/\d/g) || []).length >= 6) { return; }
+      var where = box.getAttribute('data-track-search'), count;
+      if (where === 'library') { count = window.tbhLibraryMatches(term).length; }
+      else { count = parseInt((document.querySelector(where) || {}).textContent, 10) || 0; }
+      lastTerm = term;
+      send('search', { search_term: term.slice(0, 100), results_count: count, click_source: window.location.pathname });
+    }, 1200);
+  });
+
+  // quiz_step: each question once per session, however often it is changed.
+  var steps = {};
+  window.tbhQuizStep = function (step, question) {
+    var key = 'tbh_step:' + window.location.pathname + ':' + question;
+    try {
+      if (window.sessionStorage.getItem(key)) { return; }
+      window.sessionStorage.setItem(key, '1');
+    } catch (e) { /* storage blocked: once per page instead */ }
+    if (steps[key]) { return; }
+    steps[key] = true;
+    send('quiz_step', { step: step, question: question });
+  };
+
+  // human_visit: the first real scroll, tap, click or key press, once per session.
+  // It listens for the wheel and touch rather than the "scroll" event, because a page
+  // that scrolls itself (a #section link, /shop?taste=...) also counts as trusted.
+  var KEY = 'tbh_human', TYPES = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+  function seen() { try { return window.sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function human(e) {
+    if (!e.isTrusted) { return; }
+    if (!seen() && !send('human_visit')) { return; }
+    try { window.sessionStorage.setItem(KEY, '1'); } catch (err) { /* storage blocked: once per page instead */ }
+    TYPES.forEach(function (t) { window.removeEventListener(t, human, true); });
+  }
+  if (!seen()) {
+    TYPES.forEach(function (t) { window.addEventListener(t, human, { capture: true, passive: true }); });
+  }
+})();
 </script>
 <script>
 /* Outbound link tracking: safety net for every external link on the site.

@@ -646,7 +646,7 @@
           grp.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.remove('selected'); });
           opt.classList.add('selected');
           markStarted();
-          if (key) answers[key] = opt.dataset.val;
+          if (key) { answers[key] = opt.dataset.val; tbhQuizStep(step, key); }
           setTimeout(function () { goStep(step + 1); }, 220);
         });
       });
@@ -680,7 +680,7 @@
           nextBtn.style.display = answers.flavours.length ? 'inline-block' : 'none';
         });
       });
-      nextBtn.addEventListener('click', function () { goStep(4); });
+      nextBtn.addEventListener('click', function () { tbhQuizStep(3, 'flavours'); goStep(4); });
     })();
 
     // ---------- Q5 DEALBREAKERS ----------
@@ -760,9 +760,10 @@
     document.getElementById('dbSkip').addEventListener('click', function () {
       answers.dealbreakers = [];
       dbChipEls.forEach(function (c) { c.classList.remove('selected'); });
+      tbhQuizStep(5, 'dealbreakers');   // skipping means "none"
       goStep(6);
     });
-    dbNext.addEventListener('click', function () { goStep(6); });
+    dbNext.addEventListener('click', function () { tbhQuizStep(5, 'dealbreakers'); goStep(6); });
 
     // back buttons
     document.querySelectorAll('.quiz-back').forEach(function (b) {
@@ -805,10 +806,10 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (res) {
-        gtag('event', 'email_submit', { form_source: 'tasting-flight', success: res.ok });
+        gtag('event', res.ok ? 'email_submit' : 'email_error', { form_source: 'tasting-flight' });
         if (res.ok) reveal(); else gateFailed();
       }).catch(function () {
-        gtag('event', 'email_submit', { form_source: 'tasting-flight', success: false });
+        gtag('event', 'email_error', { form_source: 'tasting-flight' });
         gateFailed();
       });
       return false;
@@ -829,20 +830,19 @@
       if (email.indexOf('@') === -1) { input.style.borderColor = '#e85d4a'; return false; }
       var btn = document.getElementById('notifyBtn');
       btn.textContent = 'Sending…'; btn.disabled = true;
-      gtag('event', 'flight_notify_submit');
       fetch(FORMSPREE, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ email: email, source: 'tasting-flight-notify' })
       }).then(function (res) {
-        gtag('event', 'email_submit', { form_source: 'tasting-flight-notify', success: res.ok });
+        gtag('event', res.ok ? 'email_submit' : 'email_error', { form_source: 'tasting-flight-notify' });
         if (res.ok) {
           btn.textContent = 'You’re in ✓';
           input.disabled = true;
           document.getElementById('notifyMsg').style.display = 'block';
         } else { btn.textContent = 'Try again'; btn.disabled = false; }
       }).catch(function () {
-        gtag('event', 'email_submit', { form_source: 'tasting-flight-notify', success: false });
+        gtag('event', 'email_error', { form_source: 'tasting-flight-notify' });
         btn.textContent = 'Network error — try again'; btn.disabled = false;
       });
       return false;

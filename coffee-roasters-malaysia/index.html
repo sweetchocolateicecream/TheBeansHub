@@ -1063,13 +1063,14 @@
 
   pills.forEach(function (p) {
     p.addEventListener('click', function () {
+      var already = p.getAttribute('aria-pressed') === 'true';
       pills.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       p.setAttribute('aria-pressed', 'true');
       var f = p.getAttribute('data-filter'), v = p.getAttribute('data-value');
       state.mode = f === 'state' ? 'state' : f;
       state.state = f === 'state' ? v : null;
       apply();
-      fire('filter_use', { filter_type: f, filter_value: v, click_source: location.pathname });
+      if (f !== 'all' && !already) fire('filter_use', { filter_type: f, filter_value: v, click_source: location.pathname });
     });
   });
 
@@ -1080,7 +1081,7 @@
       if (i === -1) { state.areas.push(a); c.setAttribute('aria-pressed', 'true'); }
       else { state.areas.splice(i, 1); c.setAttribute('aria-pressed', 'false'); }
       apply();
-      fire('filter_use', { filter_type: 'kv_area', filter_value: a, click_source: location.pathname });
+      if (i === -1) fire('filter_use', { filter_type: 'kv_area', filter_value: a, click_source: location.pathname });
     });
   });
 

@@ -797,18 +797,16 @@ function toggleMenu() {
     const p = b.price_200g || b.price || '';
     return p ? esc(p) : '';
   }
-  function cardHTML(b, source) {
+  function cardHTML(b, place) {
     const img = esc(b.image_url || PLACEHOLDER);
     const roaster = esc(b.brands || b.roaster || '');
     const name = esc(b.name || 'Coffee bean');
     const notes = esc(b.taste_notes || b.taste_notes_category || '');
     const price = priceStr(b);
     const link = b.link ? esc(b.link) : '';
-    const gaName = (b.name || '').replace(/'/g, "\\'");
-    const gaRoaster = (b.brands || '').replace(/'/g, "\\'");
     const buy = link
       ? '<a class="bean-buy-btn" href="' + link + '" target="_blank" rel="noopener sponsored" ' +
-        'onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + esc(gaName) + '\',roaster:\'' + esc(gaRoaster) + '\',click_source:\'' + source + '\'})">Buy Now</a>'
+        'data-track="buy" data-bean="' + name + '" data-roaster="' + roaster + '" data-place="' + place + '">Buy Now</a>'
       : '<a class="bean-buy-btn" href="/shop/ethiopia-coffee-beans">View</a>';
     const sku = esc(b.SKU || '');
     const hasSim = ((window.__NEIGH || {})[b.SKU] || []).some(id => window.__BYSKU[id]);
@@ -868,7 +866,7 @@ function toggleMenu() {
       subEl.innerHTML = 'Similar to <b>' + esc(base.brands || '') + ' &mdash; ' + esc(base.name || '') + '</b>' +
         (base.taste_notes ? ' &middot; ' + esc(base.taste_notes) : '');
       grid.innerHTML = cards.length
-        ? cards.map(b => cardHTML(b, window.__SRC + ' (similar)')).join('')
+        ? cards.map(b => cardHTML(b, 'similar')).join('')
         : '<div class="shelf-empty">No close matches in stock right now. <a href="/shop/ethiopia-coffee-beans">Browse the catalogue</a>.</div>';
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -885,7 +883,6 @@ function toggleMenu() {
 
   function renderShelves(eth) {
     const assigned = new Set();
-    const source = window.__SRC;
     // Pass 1: specific regions (everything except the catch-all "*"), in DOM order.
     shelves.forEach(shelfEl => {
       const keysAttr = shelfEl.getAttribute('data-keys') || '';
@@ -895,7 +892,7 @@ function toggleMenu() {
       const matches = eth.filter(b => !assigned.has(b.SKU || b) && matchesKeys(b, keys));
       matches.forEach(b => assigned.add(b.SKU || b));
       if (matches.length) {
-        track.innerHTML = matches.map(b => cardHTML(b, source)).join('');
+        track.innerHTML = matches.map(b => cardHTML(b, 'shelf')).join('');
         wireArrows(shelfEl);
       }
     });
@@ -905,7 +902,7 @@ function toggleMenu() {
       const track = shelfEl.querySelector('.shelf-track');
       const rest = eth.filter(b => !assigned.has(b.SKU || b));
       if (rest.length) {
-        track.innerHTML = rest.map(b => cardHTML(b, source)).join('');
+        track.innerHTML = rest.map(b => cardHTML(b, 'shelf')).join('');
         wireArrows(shelfEl);
       } else {
         track.innerHTML = '<div class="shelf-empty">Browse every Ethiopian bean on the <a href="/shop/ethiopia-coffee-beans">Ethiopia catalogue</a>.</div>';
@@ -913,7 +910,6 @@ function toggleMenu() {
     });
   }
 
-  window.__SRC = location.pathname; // GA buy_click source = page path
   // Load the catalogue + the precomputed "tastes similar" neighbour map together.
   Promise.all([
     fetch('/beans.json').then(r => r.json()),
