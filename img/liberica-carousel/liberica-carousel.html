@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Liberica Carousel Illustrations</title>
     <style>
       :root {
@@ -67,6 +68,16 @@
       .small {
         font-family: "Avenir Next", Arial, sans-serif;
         font-weight: 700;
+      }
+
+      /* phones only: the artwork itself is always exported at 1080 x 1350 */
+      @media (max-width: 600px) {
+        html,
+        body,
+        svg {
+          width: 100%;
+          height: auto;
+        }
       }
     </style>
   </head>

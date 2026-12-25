@@ -1124,6 +1124,7 @@
   max-width: 1200px;
   margin: 36px auto 28px;
   padding: 0 24px;
+  overflow-x: clip;
 }
 .intro-lead {
   font-size: 1.18rem;
@@ -4734,7 +4735,7 @@ nav { top: 38px; }
             gtag('event', 'buy_click', {
               bean_name: beanName,
               roaster:   roaster,
-              source:    pagePath
+              click_source:    pagePath
             });
           }
         });
