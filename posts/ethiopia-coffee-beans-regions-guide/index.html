@@ -811,7 +811,7 @@ function toggleMenu() {
         'onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + esc(gaName) + '\',roaster:\'' + esc(gaRoaster) + '\',click_source:\'' + source + '\'})">Buy Now</a>'
       : '<a class="bean-buy-btn" href="/shop/ethiopia-coffee-beans">View</a>';
     const sku = esc(b.SKU || '');
-    const hasSim = window.__NEIGH && window.__NEIGH[b.SKU] && window.__NEIGH[b.SKU].length;
+    const hasSim = ((window.__NEIGH || {})[b.SKU] || []).some(id => window.__BYSKU[id]);
     const simBtn = hasSim
       ? '<button class="bean-similar-btn" type="button" data-sim="' + sku + '">&#10022; Tastes similar</button>'
       : '';
@@ -921,6 +921,8 @@ function toggleMenu() {
   ]).then(([all, neigh]) => {
     window.__NEIGH = neigh || {};
     window.__BYSKU = {};
+    // Out-of-stock beans only show on /shop, so they are left out of the shelves and "Tastes similar".
+    all = all.filter(b => String(b.Availability || '').trim().toLowerCase() !== 'out of stock');
     all.forEach(b => { if (b.SKU != null) window.__BYSKU[b.SKU] = b; });
     renderShelves(all.filter(isEthiopian));
     initSimilar();

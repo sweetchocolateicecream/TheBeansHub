@@ -636,7 +636,10 @@
     fetch('/beans.json')
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        BEANS = data.filter(function (b) { return b.image_url && b.link; });
+        // Out-of-stock beans only show on /shop, so the demo and the matches never see them.
+        BEANS = data.filter(function (b) {
+          return b.image_url && b.link && String(b.Availability || '').trim().toLowerCase() !== 'out of stock';
+        });
         initDemo();
       })
       .catch(function () {
@@ -692,7 +695,7 @@
           + '<div class="demo-card-price">' + (b.price_200g || '') + '</div>'
           + '</div></div>';
       }).join('');
-      document.getElementById('demoCount').innerHTML = '<strong>' + total + '</strong> ' + demoActive + ' beans in the directory';
+      document.getElementById('demoCount').innerHTML = '<strong>' + total + '</strong> ' + demoActive + ' beans in stock';
     }
 
     // ---------- QUIZ ----------
@@ -819,11 +822,9 @@
           else if (answers.budget === 'rm80-plus' && p >= 80) score += 1;
           else if (answers.budget === 'price-isnt-the-deciding-factor') score += 0.5;
         }
-        var oos = String(b.Availability || '').trim().toLowerCase() === 'out of stock' ? 1 : 0;
-        return { b: b, score: score, r: Math.random(), oos: oos };
+        return { b: b, score: score, r: Math.random() };
       });
-      // Out-of-stock beans rank after every in-stock bean, whatever their score.
-      scored.sort(function (a, b) { return (a.oos - b.oos) || (b.score - a.score) || (b.r - a.r); });
+      scored.sort(function (a, b) { return (b.score - a.score) || (b.r - a.r); });
       return scored.slice(0, 5).map(function (x) { return x.b; });
     }
 

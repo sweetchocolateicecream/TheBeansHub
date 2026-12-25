@@ -769,15 +769,13 @@
       return String(b.brands || b.brand || '').trim().toLowerCase();
     }
 
-    // Newest first, but no more than MAX_PER_ROASTER from any one roaster — a
+    // Newest in-stock beans first, but no more than MAX_PER_ROASTER from any one roaster — a
     // single roaster uploading a batch would otherwise fill the whole row.
     function pickLatest(all) {
       var sorted = all
-        .filter(function(b) { return b && b.name && /^\d+$/.test(String(b.SKU || '').trim()); })
-        .sort(function(a, b) {
-          // Out-of-stock beans last, then newest first.
-          return (isOutOfStock(a) - isOutOfStock(b)) || (parseInt(b.SKU, 10) - parseInt(a.SKU, 10));
-        });
+        // Out-of-stock beans only show on /shop, never here.
+        .filter(function(b) { return b && b.name && !isOutOfStock(b) && /^\d+$/.test(String(b.SKU || '').trim()); })
+        .sort(function(a, b) { return parseInt(b.SKU, 10) - parseInt(a.SKU, 10); });
 
       var counts = {};
       var picked = [];
