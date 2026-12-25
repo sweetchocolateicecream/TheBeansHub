@@ -702,12 +702,25 @@
     var stepEls = Array.prototype.slice.call(document.querySelectorAll('.quiz-step'));
     var current = 1;
     var quizStarted = false;
+    // Questions still to ask, in order. A visitor who already gave a budget in a
+    // post (#budget=...) is not asked for it again, so step 5 leaves the list.
+    var questions = [1, 2, 3, 4, 5, 6];
+    var BUDGET_STEP = 5;
+    function nextStep(n) { n += 1; return n <= 6 && questions.indexOf(n) < 0 ? n + 1 : n; }
+    function prevStep(n) { n -= 1; return n >= 1 && questions.indexOf(n) < 0 ? n - 1 : n; }
+    function skipBudgetStep() {
+      questions = questions.filter(function (q) { return q !== BUDGET_STEP; });
+      stepEls.forEach(function (s) {
+        var pos = questions.indexOf(parseInt(s.dataset.step));
+        var label = s.querySelector('.quiz-q-num');
+        if (label && pos >= 0) label.textContent = 'Question ' + (pos + 1) + ' of ' + questions.length;
+      });
+    }
 
     function goStep(n) {
       current = n;
       stepEls.forEach(function (s) { s.classList.toggle('active', parseInt(s.dataset.step) === n); });
-      var pct = Math.min(n, 6) / 6 * 100;
-      if (n >= 7) pct = 100;
+      var pct = n >= 7 ? 100 : (questions.indexOf(n) + 1) / questions.length * 100;
       document.getElementById('progressBar').style.width = pct + '%';
       var card = document.querySelector('.quiz-card');
       if (n > 1) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -723,7 +736,7 @@
           opt.classList.add('selected');
           if (!quizStarted) { quizStarted = true; gtag('event', 'quiz_start'); }
           if (key) answers[key] = opt.dataset.val;
-          setTimeout(function () { goStep(step + 1); }, 220);
+          setTimeout(function () { goStep(nextStep(step)); }, 220);
         });
       });
     });
@@ -756,31 +769,37 @@
           nextBtn.style.display = answers.flavours.length ? 'inline-block' : 'none';
         });
       });
-      nextBtn.addEventListener('click', function () { goStep(4); });
+      nextBtn.addEventListener('click', function () { goStep(nextStep(3)); });
     })();
 
     // back buttons
     document.querySelectorAll('.quiz-back').forEach(function (b) {
       b.addEventListener('click', function () {
         var step = parseInt(b.closest('.quiz-step').dataset.step);
-        if (step > 1) goStep(step - 1);
+        if (step > 1) goStep(prevStep(step));
       });
     });
 
-    // Arriving from a post's inline quiz (/partials/quiz-inline.html):
-    // #start=<question 1 answer> pre-fills question 1 and opens question 2.
+    // Arriving from a post's inline quiz. The answer is in the URL hash:
+    // #start=<answer>  (/partials/quiz-inline.html)        fills in question 1, opens question 2.
+    // #budget=<answer> (/partials/quiz-inline-budget.html) fills in the budget, opens question 1
+    //                                                      and leaves the budget question out.
     (function () {
-      var m = /^#start=([a-z-]+)$/.exec(window.location.hash);
+      var m = /^#(start|budget)=([a-z0-9-]+)$/.exec(window.location.hash);
       if (!m) return;
-      var opt = document.querySelector('.quiz-opts[data-key="milk"] .quiz-opt[data-val="' + m[1] + '"]');
+      var key = m[1] === 'budget' ? 'budget' : 'milk';
+      var opt = document.querySelector('.quiz-opts[data-key="' + key + '"] .quiz-opt[data-val="' + m[2] + '"]');
       if (!opt) return;
       opt.classList.add('selected');
-      answers.milk = m[1];
+      answers[key] = m[2];
       quizStarted = true;
-      gtag('event', 'quiz_start', { entry: 'post' });
+      gtag('event', 'quiz_start', { entry: 'post', quiz_type: key });
       // Drop the hash so a refresh doesn't count as a second start.
       try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* no-op */ }
-      goStep(2);
+      if (key === 'milk') { goStep(2); return; }
+      skipBudgetStep();
+      goStep(1);
+      document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
     })();
 
     // ---------- MATCHING ----------

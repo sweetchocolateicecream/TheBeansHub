@@ -1,0 +1,60 @@
+<!-- ============================================================
+     THE BEANS HUB — INLINE QUIZ STARTER, BUDGET VERSION
+     Used on /posts/coffee-bean-prices-malaysia instead of quiz-inline.html
+     (never both on one page). Asks the quiz's budget question first. The
+     answer travels in the URL hash (#budget=...): /find-your-beans fills in
+     the budget, opens question 1 and skips the budget question later.
+     The five values must match the data-val options of the budget question
+     on /find-your-beans. Keep the styles in step with quiz-inline.html.
+     ============================================================ -->
+<style>
+  .tbh-iq { box-sizing: border-box; margin: 44px 0; padding: 30px 32px 32px; background: #296241; color: #FDF6EC; border-radius: 20px; font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif; }
+  .tbh-iq * { box-sizing: border-box; }
+  .tbh-iq .tbh-iq-eyebrow { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; line-height: 1.4; color: #FDA11D; }
+  .tbh-iq .tbh-iq-title { margin: 0 0 8px; font-size: 1.45rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: #FDF6EC; }
+  .tbh-iq .tbh-iq-body { margin: 0 0 22px; font-size: 0.98rem; line-height: 1.6; color: rgba(253,246,236,0.86); }
+  .tbh-iq .tbh-iq-q { margin: 0 0 12px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: #FDF6EC; }
+  .tbh-iq .tbh-iq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tbh-iq .tbh-iq-opt { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 14px; background: #FDF6EC; color: #296241; border: 2px solid #FDF6EC; border-radius: 12px; font-size: 0.95rem; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; transition: background 0.18s, border-color 0.18s, color 0.18s; }
+  .tbh-iq .tbh-iq-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tbh-iq .tbh-iq-opt:hover { background: #FDA11D; border-color: #FDA11D; color: #1a2e1f; }
+  .tbh-iq .tbh-iq-opt:focus-visible { outline: 3px solid #FDA11D; outline-offset: 3px; }
+  @media (max-width: 600px) { .tbh-iq { margin: 36px 0; padding: 24px 20px; } .tbh-iq .tbh-iq-title { font-size: 1.28rem; } }
+</style>
+<aside class="tbh-iq" aria-labelledby="tbhIqTitle">
+  <p class="tbh-iq-eyebrow">60-second taste quiz</p>
+  <p class="tbh-iq-title" id="tbhIqTitle">Tell us your budget. We'll find the beans.</p>
+  <p class="tbh-iq-body">Answer six quick questions. A real person reads them, picks 5 Malaysian-roasted beans for you and sends them by email.</p>
+  <p class="tbh-iq-q" id="tbhIqQ">How much do you want to spend on a 200g bag?</p>
+  <div class="tbh-iq-opts" role="group" aria-labelledby="tbhIqQ">
+    <a class="tbh-iq-opt" href="/find-your-beans#budget=under-rm30">Under RM30</a>
+    <a class="tbh-iq-opt" href="/find-your-beans#budget=rm30-49">RM30–49</a>
+    <a class="tbh-iq-opt" href="/find-your-beans#budget=rm50-79">RM50–79</a>
+    <a class="tbh-iq-opt" href="/find-your-beans#budget=rm80-plus">RM80+</a>
+    <a class="tbh-iq-opt" href="/find-your-beans#budget=price-isnt-the-deciding-factor">Price isn't the deciding factor</a>
+  </div>
+</aside>
+<script>
+(function () {
+  var box = document.querySelector('.tbh-iq');
+  if (!box) { return; }
+  function track(name, answer) {
+    if (typeof gtag !== 'function') { return; }
+    var p = { page_path: window.location.pathname, quiz_type: 'budget' };
+    if (answer) { p.answer = answer; }
+    try { gtag('event', name, p); } catch (e) { /* no-op */ }
+  }
+  box.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.tbh-iq-opt') : null;
+    if (opt) { track('quiz_inline_click', opt.getAttribute('href').split('budget=')[1]); }
+  });
+  if (!('IntersectionObserver' in window)) { return; }
+  var io = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (en) { return en.isIntersecting; })) { return; }
+    io.disconnect();
+    window.tbhInlineQuizSeen = true;   // read by the slide-in in footer.html
+    track('quiz_inline_view');
+  }, { threshold: 0.4 });
+  io.observe(box);
+})();
+</script>

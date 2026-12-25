@@ -40,7 +40,7 @@
   if (!box) { return; }
   function track(name, answer) {
     if (typeof gtag !== 'function') { return; }
-    var p = { page_path: window.location.pathname };
+    var p = { page_path: window.location.pathname, quiz_type: 'milk' };
     if (answer) { p.answer = answer; }
     try { gtag('event', name, p); } catch (e) { /* no-op */ }
   }
