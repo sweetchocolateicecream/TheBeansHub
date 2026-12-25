@@ -532,6 +532,7 @@
               <input type="email" id="gateEmail" placeholder="your@email.com" required autocomplete="email" />
               <button type="submit" class="btn-primary" id="gateBtn">Join the waitlist →</button>
             </form>
+            <p class="gate-error" id="gateError" role="alert" hidden style="margin-top:12px;color:#c0392b;font-size:0.88rem;font-weight:600;">That didn't send. Please check your connection and try again.</p>
             <p class="gate-fine">We aspire to send you emails about new beans and exclusive offers monthly. But currently, we only email waitlist members about the Tasting Flight. So this is just a "please keep me in the loop" subscription!</p>
           </div>
         </div>
@@ -772,6 +773,13 @@
     });
 
     // ---------- EMAIL GATE ----------
+    var quizCompleted = false;
+    // The results step says "You're in", so it only shows once the answers have really been sent.
+    function gateFailed() {
+      var btn = document.getElementById('gateBtn');
+      btn.textContent = 'Try again'; btn.disabled = false;
+      document.getElementById('gateError').hidden = false;
+    }
     function submitGate(e) {
       e.preventDefault();
       var name = document.getElementById('gateName').value.trim();
@@ -780,7 +788,9 @@
       if (email.indexOf('@') === -1) return false;
       var btn = document.getElementById('gateBtn');
       btn.textContent = 'Joining…'; btn.disabled = true;
-      gtag('event', 'flight_quiz_complete', { form_source: 'tasting-flight' });
+      document.getElementById('gateError').hidden = true;
+      // Once per visit: pressing "Try again" after a failed send is not a second completion.
+      if (!quizCompleted) { quizCompleted = true; gtag('event', 'flight_quiz_complete', { form_source: 'tasting-flight' }); }
       answers.name = name;
       var payload = {
         name: name, email: email, source: 'tasting-flight',
@@ -796,10 +806,10 @@
         body: JSON.stringify(payload)
       }).then(function (res) {
         gtag('event', 'email_submit', { form_source: 'tasting-flight', success: res.ok });
-        reveal();
+        if (res.ok) reveal(); else gateFailed();
       }).catch(function () {
         gtag('event', 'email_submit', { form_source: 'tasting-flight', success: false });
-        reveal(); // still show the results step — don't punish the visitor for a network hiccup
+        gateFailed();
       });
       return false;
     }

@@ -1411,18 +1411,30 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     function handleSubscribe(formId) {
-      const form = document.getElementById(formId);
-      const name = form.querySelector('.sub-name').value.trim();
-      const email = form.querySelector('.sub-email').value.trim();
-      const btn = form.querySelector('.sub-btn');
-      const msg = form.querySelector('.sub-msg');
-      if (!name) { form.querySelector('.sub-name').style.borderColor = '#e85d4a'; return; }
-      if (!email.includes('@')) { form.querySelector('.sub-email').style.borderColor = '#e85d4a'; return; }
-      btn.textContent = '✓ You\'re in!';
+      var form = document.getElementById(formId);
+      var nameEl = form.querySelector('.sub-name');
+      var emailEl = form.querySelector('.sub-email');
+      var btn = form.querySelector('.sub-btn');
+      var name = nameEl.value.trim();
+      var email = emailEl.value.trim();
+      nameEl.style.borderColor = '';
+      emailEl.style.borderColor = '';
+      if (!name) { nameEl.style.borderColor = '#e85d4a'; return; }
+      if (!email.includes('@')) { emailEl.style.borderColor = '#e85d4a'; return; }
+      btn.textContent = 'Sending...';
       btn.disabled = true;
-      form.querySelector('.sub-name').disabled = true;
-      form.querySelector('.sub-email').disabled = true;
-      msg.style.display = 'block';
+      function failed() { btn.textContent = 'Try again'; btn.disabled = false; }
+      fetch('https://formspree.io/f/mnjbkkaj', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, source: 'contact-newsletter' })
+      }).then(function (res) {
+        if (!res.ok) { failed(); return; }
+        btn.textContent = '✓ You\'re in!';
+        nameEl.disabled = true;
+        emailEl.disabled = true;
+        document.querySelector('.sub-msg').style.display = 'block';
+      }).catch(failed);
     }
   </script>
 <script>

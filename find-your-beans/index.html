@@ -462,6 +462,7 @@
             </label>
             <button type="submit" class="btn-primary" id="gateBtn">Show my beans →</button>
           </form>
+            <p class="gate-error" id="gateError" role="alert" hidden style="margin-top:12px;color:#c0392b;font-size:0.88rem;font-weight:600;">That didn't send. Please check your connection and try again.</p>
           <p class="gate-fine">Or catch us on <a href="https://www.instagram.com/thebeanshub/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">Instagram</a>. We post good stuff.</p>
         </div>
       </div>
@@ -850,6 +851,13 @@
     }
 
     // ---------- EMAIL GATE ----------
+    var quizCompleted = false;
+    // The results step promises an email, so it only shows once the answers have really been sent.
+    function gateFailed() {
+      var btn = document.getElementById('gateBtn');
+      btn.textContent = 'Try again'; btn.disabled = false;
+      document.getElementById('gateError').hidden = false;
+    }
     function submitGate(e) {
       e.preventDefault();
       var name = document.getElementById('gateName').value.trim();
@@ -860,7 +868,9 @@
       var consent = (consentBox && consentBox.checked) ? 'yes' : 'no';
       var btn = document.getElementById('gateBtn');
       btn.textContent = 'Matching…'; btn.disabled = true;
-      gtag('event', 'quiz_complete', { referral: answers.referral || 'not-answered' });
+      document.getElementById('gateError').hidden = true;
+      // Once per visit: pressing "Try again" after a failed send is not a second completion.
+      if (!quizCompleted) { quizCompleted = true; gtag('event', 'quiz_complete', { referral: answers.referral || 'not-answered' }); }
       answers.name = name;
       var payload = {
         name: name, email: email, source: 'find-your-beans-quiz',
@@ -874,10 +884,10 @@
         body: JSON.stringify(payload)
       }).then(function (res) {
         gtag('event', 'email_submit', { form_source: 'quiz', success: res.ok });
-        reveal();
+        if (res.ok) reveal(); else gateFailed();
       }).catch(function () {
         gtag('event', 'email_submit', { form_source: 'quiz', success: false });
-        reveal(); // still show results — don't punish the visitor for a network hiccup
+        gateFailed();
       });
       return false;
     }
