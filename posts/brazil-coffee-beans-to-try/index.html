@@ -92,7 +92,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -331,7 +331,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Origin Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Origin Guide</span></div>
@@ -412,6 +412,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>There is a moment when you pour steamed milk into espresso where you can already tell whether the drink will work. Some coffees resist. They thin out, they disappear, or they turn sharp in a way that doesn't sit well. Brazil does the opposite. It folds into the milk, and the milk folds into it, and the result feels like something that was always meant to exist together.</p>
 <p>From a cooking perspective, it behaves like pairing fat with roasted sugars. Think of cream with caramel, or butter with toasted grains. The components don't compete, they support. The body of the coffee carries through the milk, the sweetness expands, and the bitterness stays controlled instead of becoming harsh.</p>
 <p>That is why so many cafés build their espresso and <a href="/posts/single-origin-vs-blend-coffee">coffee blends</a> around Brazil. Not because it is the most exciting, but because it is dependable in a way that allows everything else to work.</p>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="the-quiet-kind-of-quality">The quiet kind of quality</h2>
 <p>There is a tendency, especially when you go deeper into specialty coffee, to chase complexity as if it is the only measure of quality. Bright acidity, layered florals, fermentation notes that make you stop and think — these things have their place, and they can be beautiful when done well.</p>
@@ -770,7 +772,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -784,14 +786,30 @@ function toggleMenu() {
   syncActive();
   document.querySelectorAll('.toc-link[href^="#"]').forEach(link => {
     link.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
+      const target = document.getElementById(this.getAttribute('href').slice(1));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });
 })();
+</script>
+<script>
+/* Buy click tracking — one listener for every roaster link in the bean cards.
+   Use click_source, never "source": GA4 reads an event parameter called
+   "source" as the visitor's traffic source. */
+document.addEventListener('click', function (e) {
+  var link = e.target.closest ? e.target.closest('.bean-link') : null;
+  var card = link && link.closest('.bean-card');
+  if (!card || typeof gtag !== 'function') return;
+  var name = card.querySelector('h3'), brand = card.querySelector('.bean-roaster');
+  gtag('event', 'buy_click', {
+    bean_name: name ? name.textContent.trim() : '',
+    roaster: brand ? brand.textContent.split('·')[0].trim() : '',
+    click_source: window.location.pathname
+  });
+});
 </script>
 </body>
 </html>

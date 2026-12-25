@@ -192,7 +192,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -346,7 +346,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <!--#include virtual="/partials/header.html" -->
 
 <!-- ── HERO (MindMarket style) ── -->
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb">
 <a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Origins</span>
@@ -525,6 +525,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 
 <p>This is where the two labels diverge in practice. A specialty Cerrado estate controls that whole chain and dries in dependable sunshine. A generic Santos lot pools fruit from wherever, and lots from more humid microclimates often finish in mechanical dryers, which gets the job done but can flatten the aromatics.</p>
 
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 
 <h2 id="how-they-taste">How they taste, side by side</h2>
@@ -589,25 +591,25 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <div class="info-card">
 <h4>COFA Coffee &mdash; Brazil Santos &middot; RM50</h4>
 <p>Natural, medium roast, with cinnamon, toasted nuts and brown sugar. The textbook Santos cup, and a useful control sample if you want to taste what the standard actually tastes like.</p>
-<p><a href="https://cofastore.com.my/product/brazil-santos-2/" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Santos',roaster:'COFA Coffee',source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
+<p><a href="https://cofastore.com.my/product/brazil-santos-2/" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Santos',roaster:'COFA Coffee',click_source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
 </div>
 
 <div class="info-card">
 <h4>Cottle Coffee &mdash; Brazil Terrios Cerrado &middot; RM44</h4>
 <p>Natural, medium-dark, grown at 800 to 1,350 metres in Minas Gerais. Hazelnut and milk chocolate up front, then raisin, lemon, black tea and sugar cane &mdash; the long sweet finish Cerrado is known for.</p>
-<p><a href="https://www.cottlecoffee.com.my/coffeebeans/brazil-terrios-cerado" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Terrios Cerrado',roaster:'Cottle Coffee',source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
+<p><a href="https://www.cottlecoffee.com.my/coffeebeans/brazil-terrios-cerado" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Terrios Cerrado',roaster:'Cottle Coffee',click_source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
 </div>
 
 <div class="info-card">
 <h4>Tatih Roastworks &mdash; Brazil Cerrado &middot; RM30</h4>
 <p>The only pulped natural in the whole comparison, which makes it the one to buy if you want to taste <em>cereja descascada</em> rather than just read about it. Honey, caramel and peanut butter, with a smooth body.</p>
-<p><a href="https://tatihroastworks.easy.co/products/brazil-cerrado-pulped-natural" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Cerrado',roaster:'Tatih Roastworks',source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
+<p><a href="https://tatihroastworks.easy.co/products/brazil-cerrado-pulped-natural" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Cerrado',roaster:'Tatih Roastworks',click_source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
 </div>
 
 <div class="info-card">
 <h4>Port Coffee Roastery &mdash; Brazil Cerrado &middot; RM34</h4>
 <p>Medium-dark, with dark chocolate, cookies and hazelnut. Their most-loved single origin, and the easiest of the four to drink with milk.</p>
-<p><a href="https://www.portcoffeeroastery.com/product-page/brazil-cerrado-250g-1" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Cerrado',roaster:'Port Coffee Roastery',source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
+<p><a href="https://www.portcoffeeroastery.com/product-page/brazil-cerrado-250g-1" target="_blank" rel="noopener" class="pill-btn" onclick="gtag('event','buy_click',{bean_name:'Brazil Cerrado',roaster:'Port Coffee Roastery',click_source:'/posts/brazil-santos-vs-cerrado-coffee-beans'})">Buy from the roaster <span class="pill-ico">&rarr;</span></a></p>
 </div>
 
 <hr class="section-rule"/>
@@ -814,7 +816,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -831,7 +833,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

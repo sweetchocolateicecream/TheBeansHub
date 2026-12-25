@@ -92,7 +92,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -335,7 +335,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Origin Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Origin Guide</span></div>
@@ -498,6 +498,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
       disruptive or unnecessary. It tells you that coffee can also be delicate, aromatic, and transparent.</p>
 <p>That may not sound exciting on paper, but in a cup it can be very memorable. It is often one of those coffees
       that makes people realise there is a lot more range in coffee than they first assumed.</p>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="does-yirgacheffe-work-with-milk">Does Yirgacheffe work with milk?</h2>
 <p>You can absolutely use Yirgacheffe for milk drinks, but whether you should depends on what you want out of it.
@@ -566,7 +568,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 29 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://shopee.com.my/Single-Origin-(-ETHIOPIA-YIRGACHEFFE-)-i.233898652.2919666789?extraParams=%7B%22display_model_id%22%3A56129028724%7D" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe',roaster:'Sol Coffee Roastery',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://shopee.com.my/Single-Origin-(-ETHIOPIA-YIRGACHEFFE-)-i.233898652.2919666789?extraParams=%7B%22display_model_id%22%3A56129028724%7D" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe',roaster:'Sol Coffee Roastery',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -580,7 +582,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 44 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://www.rumahpanggang.com/product/ethiopia-yirgacheffe-koke/" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'ETHIOPIA YIRGACHEFFE KOKE',roaster:'Rumah Panggang',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://www.rumahpanggang.com/product/ethiopia-yirgacheffe-koke/" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'ETHIOPIA YIRGACHEFFE KOKE',roaster:'Rumah Panggang',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 
@@ -595,7 +597,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 48 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://decryptcoffee.com/products/ethiopia-gedeo-yirgacheffe-konga-amederaro-g1" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Gedeo Yirgacheffe Konga Amederaro G1',roaster:'Decrypt Coffee',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://decryptcoffee.com/products/ethiopia-gedeo-yirgacheffe-konga-amederaro-g1" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Gedeo Yirgacheffe Konga Amederaro G1',roaster:'Decrypt Coffee',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -609,7 +611,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 51 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://beamspecialty.com/product/ethiopia-yirgacheffe-idido-heirloom-washed/" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Idido Heirloom Washed',roaster:'BEAM Specialty',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://beamspecialty.com/product/ethiopia-yirgacheffe-idido-heirloom-washed/" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Idido Heirloom Washed',roaster:'BEAM Specialty',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -623,7 +625,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 60 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://badartistcoffee.com/products/ethiopia-yirgacheffe-lalesa-washed" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia - Yirgacheffe Lalesa Washed',roaster:'Bad Artist Coffee Co',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://badartistcoffee.com/products/ethiopia-yirgacheffe-lalesa-washed" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia - Yirgacheffe Lalesa Washed',roaster:'Bad Artist Coffee Co',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -637,7 +639,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 62 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://curatecoffeeroasters.co/products/ethiopia-aricha-wubanchi-g1/with-grind-options" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Aricha Wubanchi G1',roaster:'Curate Coffee Roaster',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://curatecoffeeroasters.co/products/ethiopia-aricha-wubanchi-g1/with-grind-options" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Aricha Wubanchi G1',roaster:'Curate Coffee Roaster',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -651,7 +653,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 64 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://thecrackpots.com/products/ethiopia-yirgacheffe-buduksa-ama-bezabesh-s-d-natural" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Buduksa AMA Bezabesh S.D. Natural',roaster:'The Crackpots',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://thecrackpots.com/products/ethiopia-yirgacheffe-buduksa-ama-bezabesh-s-d-natural" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Buduksa AMA Bezabesh S.D. Natural',roaster:'The Crackpots',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -665,7 +667,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 65 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://www.rumahpanggang.com/product/ethiopia-yirgacheffe-dumerso/" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'ETHIOPIA YIRGACHEFFE DUMERSO',roaster:'Rumah Panggang',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://www.rumahpanggang.com/product/ethiopia-yirgacheffe-dumerso/" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'ETHIOPIA YIRGACHEFFE DUMERSO',roaster:'Rumah Panggang',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -679,7 +681,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 71 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://thecrackpots.com/products/ethiopia-yirgacheffe-worka-queen-berry" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Worka Queen Berry',roaster:'The Crackpots',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://thecrackpots.com/products/ethiopia-yirgacheffe-worka-queen-berry" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Worka Queen Berry',roaster:'The Crackpots',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -693,7 +695,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 113 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://aarcoffeelibrary.com/products/ethiopia-yirgacheffe-gedeb-lalesa" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Gedeb Lalesa',roaster:'Ang Ang Roastery',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://aarcoffeelibrary.com/products/ethiopia-yirgacheffe-gedeb-lalesa" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Gedeb Lalesa',roaster:'Ang Ang Roastery',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -707,7 +709,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 120 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://aarcoffeelibrary.com/products/ethiopia-yirgacheffe-midsummer-night-moon" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Midsummer Night Moon',roaster:'Ang Ang Roastery',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://aarcoffeelibrary.com/products/ethiopia-yirgacheffe-midsummer-night-moon" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'Ethiopia Yirgacheffe Midsummer Night Moon',roaster:'Ang Ang Roastery',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
@@ -721,7 +723,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 145 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://theroastthings.com/products/ethiopia-koke-shalaye" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'ETHIOPIA KOKE SHALAYE',roaster:'The Roast Things',source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://theroastthings.com/products/ethiopia-koke-shalaye" rel="noopener" target="_blank" onclick="gtag('event','buy_click',{bean_name:'ETHIOPIA KOKE SHALAYE',roaster:'The Roast Things',click_source:'/posts/ethiopia-yirgacheffe-coffee-you-should-try'})">Buy Now ↗</a>
 </div>
 </div>
 </div>
@@ -879,7 +881,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -893,10 +895,10 @@ function toggleMenu() {
   syncActive();
   document.querySelectorAll('.toc-link[href^="#"]').forEach(link => {
     link.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
+      const target = document.getElementById(this.getAttribute('href').slice(1));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

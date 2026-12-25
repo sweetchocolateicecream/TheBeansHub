@@ -149,7 +149,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -311,7 +311,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
 
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Guide</span></div>
@@ -403,6 +403,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>Robusta's critical weakness is water. Despite being more heat-tolerant than Arabica, Robusta has poor drought resistance. It requires consistent, substantial rainfall and does not handle extended dry periods well. Research modelling Robusta's water requirements found that even where temperatures remain acceptable, drought stress significantly reduces plant height, leaf development, and ultimately yield. A 2025 study in <em>Frontiers in Climate</em> found that grafting Robusta onto Arabica rootstocks improved its physiological performance under water stress — a telling finding, because it means Robusta's own roots are part of the problem. Its root system does not penetrate deeply enough to access groundwater during dry spells.</p>
 
 <p>The irony of climate change for Robusta is that the regions where it grows most prolifically — lowland Vietnam, parts of West and Central Africa — are projected to face not just rising temperatures but increasingly erratic rainfall. The heat tolerance that was supposed to be Robusta's advantage may matter less than its water dependence if dry seasons lengthen and unpredictable weather disrupts the reliable wet-dry cycles the plant depends on to synchronise flowering and fruiting.</p>
+
+<!--#include virtual="/partials/quiz-inline.html" -->
 
 <hr class="section-rule"/>
 <h2 id="liberica-advantage">Why Liberica is built differently</h2>
@@ -636,7 +638,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -653,7 +655,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

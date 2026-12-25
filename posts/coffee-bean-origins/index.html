@@ -184,7 +184,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -343,7 +343,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </style>
 </head><body>
 <!--#include virtual="/partials/header.html" -->
-<div class="read-progress" id="readProgress"></div><div class="post-hero">
+<div class="read-progress" id="readProgress"></div><div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Guide</span></div>
@@ -438,6 +438,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <h2 id="colombia">Colombia</h2>
 <p>Colombia coffee beans are what a lot of people grew up drinking without realising it — they sit in the middle of the flavour map, which is exactly why they ended up in so many house blends. Specialty Colombian, though, is a different conversation. Most of the lots Malaysian roasters carry come from the Colombian coffee belt — Huila, Nariño, Antioquia, Cauca and Tolima — at roughly 1,400m to 2,100m. Colombia harvests twice a year thanks to its rainfall pattern, which is part of why it shows up year-round when other origins disappear.</p>
 <p>The classic Colombian profile is medium-bodied with caramel sweetness, milk chocolate, red apple and a clean, juicy acidity. Washed Colombians are often the safest &ldquo;first specialty bag&rdquo; recommendation. Naturals and honey-process Colombians push toward red fruit, plum and panela sugar, with some producers running anaerobic and co-fermentation lots that taste like strawberry milk or ripe peach. Colombia is one of the most forgiving origins to brew — it works in espresso, pour-over, French press, AeroPress and moka pot. Current bags are on the <a href="/shop/colombia-coffee-beans">Colombia shop page</a>.</p>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="brazil">Brazil</h2>
 <p>Brazil is the largest coffee producer in the world, and that scale shows up in your cup as consistency. Most of the Brazil coffee on Malaysian shelves comes from Minas Gerais, the Cerrado plateau, Mogiana in São Paulo and the Sul de Minas region — flatter land, bigger farms, lower elevations than much of Latin America, usually between 800m and 1,300m.</p>
@@ -642,7 +644,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -659,7 +661,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });
