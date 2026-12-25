@@ -780,7 +780,7 @@
       if (email.indexOf('@') === -1) return false;
       var btn = document.getElementById('gateBtn');
       btn.textContent = 'Joining…'; btn.disabled = true;
-      gtag('event', 'flight_quiz_complete', { source: 'tasting-flight' });
+      gtag('event', 'flight_quiz_complete', { form_source: 'tasting-flight' });
       answers.name = name;
       var payload = {
         name: name, email: email, source: 'tasting-flight',
@@ -795,10 +795,10 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (res) {
-        gtag('event', 'email_submit', { source: 'tasting-flight', success: res.ok });
+        gtag('event', 'email_submit', { form_source: 'tasting-flight', success: res.ok });
         reveal();
       }).catch(function () {
-        gtag('event', 'email_submit', { source: 'tasting-flight', success: false });
+        gtag('event', 'email_submit', { form_source: 'tasting-flight', success: false });
         reveal(); // still show the results step — don't punish the visitor for a network hiccup
       });
       return false;
@@ -825,14 +825,14 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ email: email, source: 'tasting-flight-notify' })
       }).then(function (res) {
-        gtag('event', 'email_submit', { source: 'tasting-flight-notify', success: res.ok });
+        gtag('event', 'email_submit', { form_source: 'tasting-flight-notify', success: res.ok });
         if (res.ok) {
           btn.textContent = 'You’re in ✓';
           input.disabled = true;
           document.getElementById('notifyMsg').style.display = 'block';
         } else { btn.textContent = 'Try again'; btn.disabled = false; }
       }).catch(function () {
-        gtag('event', 'email_submit', { source: 'tasting-flight-notify', success: false });
+        gtag('event', 'email_submit', { form_source: 'tasting-flight-notify', success: false });
         btn.textContent = 'Network error — try again'; btn.disabled = false;
       });
       return false;

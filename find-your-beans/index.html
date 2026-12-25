@@ -301,7 +301,7 @@
   <!--#include virtual="/partials/header.html" -->
 
   <!-- HERO -->
-  <main>
+  <main id="main-content">
   <div class="hero-wrap">
     <section class="hero">
       <div class="hero-grain"></div>
@@ -331,7 +331,7 @@
     <div class="quiz-head">
       <div class="sec-label">The taste quiz</div>
       <h2 class="sec-title">Find your 5 perfect Malaysian beans</h2>
-      <p class="sec-sub">Six quick taps. We'll read your taste, name your coffee profile, and match you to beans — and the roasters who make them — from across all 55.</p>
+      <p class="sec-sub">Six quick taps. We'll read your taste, name your coffee profile, and match you to beans — and the roasters who make them — from across all 71.</p>
     </div>
 
     <div class="quiz-card">
@@ -763,6 +763,22 @@
       });
     });
 
+    // Arriving from a post's inline quiz (/partials/quiz-inline.html):
+    // #start=<question 1 answer> pre-fills question 1 and opens question 2.
+    (function () {
+      var m = /^#start=([a-z-]+)$/.exec(window.location.hash);
+      if (!m) return;
+      var opt = document.querySelector('.quiz-opts[data-key="milk"] .quiz-opt[data-val="' + m[1] + '"]');
+      if (!opt) return;
+      opt.classList.add('selected');
+      answers.milk = m[1];
+      quizStarted = true;
+      gtag('event', 'quiz_start', { entry: 'post' });
+      // Drop the hash so a refresh doesn't count as a second start.
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* no-op */ }
+      goStep(2);
+    })();
+
     // ---------- MATCHING ----------
     function matchBeans() {
       var scored = BEANS.map(function (b) {
@@ -828,7 +844,7 @@
           + '<div><div class="bean-card-price">' + (b.price_200g || '—') + '</div>'
           + '<div class="bean-card-price-sub">' + (b.price_200g ? 'per 200g' : '') + '</div></div>'
           + '<a href="' + b.link + '" target="_blank" rel="noopener" class="bean-buy-btn" '
-          + 'onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + esc(b.name) + '\',roaster:\'' + esc(b.brands) + '\',source:\'find-your-beans\'})">Buy Now</a>'
+          + 'onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + esc(b.name) + '\',roaster:\'' + esc(b.brands) + '\',click_source:\'find-your-beans\'})">Buy Now</a>'
           + '</div></div>';
       }).join('');
     }
@@ -857,10 +873,10 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (res) {
-        gtag('event', 'email_submit', { source: 'quiz', success: res.ok });
+        gtag('event', 'email_submit', { form_source: 'quiz', success: res.ok });
         reveal();
       }).catch(function () {
-        gtag('event', 'email_submit', { source: 'quiz', success: false });
+        gtag('event', 'email_submit', { form_source: 'quiz', success: false });
         reveal(); // still show results — don't punish the visitor for a network hiccup
       });
       return false;
@@ -911,7 +927,7 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ name: name, email: email, source: 'find-your-beans-newsletter', marketing_consent: 'yes' })
       }).then(function (res) {
-        gtag('event', 'email_submit', { source: 'newsletter', success: res.ok });
+        gtag('event', 'email_submit', { form_source: 'newsletter', success: res.ok });
         if (res.ok) {
           btn.textContent = 'You are in! ✓';
           form.querySelector('.sub-name').disabled = true;
@@ -919,7 +935,7 @@
           document.getElementById('fybSubMsg').style.display = 'block';
         } else { btn.textContent = 'Try again'; btn.disabled = false; }
       }).catch(function () {
-        gtag('event', 'email_submit', { source: 'newsletter', success: false });
+        gtag('event', 'email_submit', { form_source: 'newsletter', success: false });
         btn.textContent = 'Network error'; btn.disabled = false;
       });
     }
@@ -932,7 +948,7 @@
     (function () {
       var w = document.getElementById('roasterWall');
       w.innerHTML = ROASTERS.map(function (r) { return '<span class="roaster-chip">' + r + '</span>'; }).join('')
-        + '<span class="roaster-chip roaster-more">+ 37 more</span>';
+        + '<span class="roaster-chip roaster-more">+ ' + (71 - ROASTERS.length) + ' more</span>';
     })();
 
     // ---------- NAV ----------

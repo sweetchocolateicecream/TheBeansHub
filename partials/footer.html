@@ -249,6 +249,7 @@
     shown = true;
     teardownTriggers();
     if (suppressed()) { return; }   // another tab may have set the flag meanwhile
+    if (window.tbhInlineQuizSeen) { return; }   // the post already offered the quiz (partials/quiz-inline.html)
 
     card = document.createElement('aside');
     card.className = 'tbh-qp';
@@ -294,5 +295,56 @@
   } else {
     arm();
   }
+})();
+</script>
+<script>
+/* Tracked links: add data-track to any roaster link and it is counted here.
+   data-track="buy" needs data-bean and data-roaster; data-track="roaster"
+   needs data-roaster. Never name a parameter "source": GA4 reads it as the
+   visitor's traffic source. */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
+  if (!a || typeof gtag !== 'function') { return; }
+  var p = { roaster: a.getAttribute('data-roaster') || '', click_source: window.location.pathname };
+  if (a.getAttribute('data-track') === 'buy') {
+    p.bean_name = a.getAttribute('data-bean') || '';
+    gtag('event', 'buy_click', p);
+  } else {
+    p.destination = 'website';
+    gtag('event', 'roaster_click', p);
+  }
+});
+</script>
+<script>
+/* Outbound link tracking: safety net for every external link on the site.
+   Sends outbound_click only when the click did not already send buy_click or
+   roaster_click, so nothing counts twice. Runs on window: the capture listener
+   fires before the page's own click handlers, the bubble listener after them. */
+(function () {
+  var last = null;
+  function externalLink(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !/^https?:$/.test(a.protocol)) { return null; }
+    return /(^|\.)thebeanshub\.com$/.test(a.hostname) || a.hostname === window.location.hostname ? null : a;
+  }
+  window.addEventListener('click', function (e) {
+    var dl = window.dataLayer || [];
+    last = externalLink(e) ? { entry: dl[dl.length - 1] } : null;
+  }, true);
+  window.addEventListener('click', function (e) {
+    var a = last && externalLink(e);
+    if (!a || typeof gtag !== 'function') { return; }
+    var dl = window.dataLayer || [];
+    var fresh = Array.prototype.slice.call(dl, dl.lastIndexOf(last.entry) + 1);
+    last = null;
+    var counted = fresh.some(function (x) { return x && x[0] === 'event' && (x[1] === 'buy_click' || x[1] === 'roaster_click'); });
+    if (counted) { return; }
+    gtag('event', 'outbound_click', {
+      link_url: a.href.slice(0, 100),
+      link_domain: a.hostname,
+      link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100),
+      click_source: window.location.pathname
+    });
+  });
 })();
 </script>

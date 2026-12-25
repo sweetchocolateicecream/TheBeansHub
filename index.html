@@ -842,7 +842,7 @@
         ? '<img src="' + escHtml(b.image_url) + '" alt="' + name + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
         : '<img alt="" aria-hidden="true" style="visibility:hidden">';
       var buy = b.link
-        ? '<a href="' + escHtml(b.link) + '" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + jsName + '\',roaster:\'' + jsBrand + '\',source:\'homepage_latest\'})">Buy Now</a>'
+        ? '<a href="' + escHtml(b.link) + '" target="_blank" rel="noopener" class="bean-buy-btn" onclick="gtag(\'event\',\'buy_click\',{bean_name:\'' + jsName + '\',roaster:\'' + jsBrand + '\',click_source:\'homepage_latest\'})">Buy Now</a>'
         : '';
       return '<div class="bean-card">'
         + img

@@ -1069,7 +1069,7 @@
       state.mode = f === 'state' ? 'state' : f;
       state.state = f === 'state' ? v : null;
       apply();
-      fire('filter_use', { filter_type: f, filter_value: v, source: location.pathname });
+      fire('filter_use', { filter_type: f, filter_value: v, click_source: location.pathname });
     });
   });
 
@@ -1080,14 +1080,14 @@
       if (i === -1) { state.areas.push(a); c.setAttribute('aria-pressed', 'true'); }
       else { state.areas.splice(i, 1); c.setAttribute('aria-pressed', 'false'); }
       apply();
-      fire('filter_use', { filter_type: 'kv_area', filter_value: a, source: location.pathname });
+      fire('filter_use', { filter_type: 'kv_area', filter_value: a, click_source: location.pathname });
     });
   });
 
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-evt="roaster_click"]');
     if (!el) return;
-    fire('roaster_click', { roaster: el.getAttribute('data-roaster'), state: el.getAttribute('data-state'), destination: el.getAttribute('data-dest'), source: location.pathname });
+    fire('roaster_click', { roaster: el.getAttribute('data-roaster'), state: el.getAttribute('data-state'), destination: el.getAttribute('data-dest'), click_source: location.pathname });
   });
 
   var bar = document.getElementById('filterBar');
