@@ -48,7 +48,7 @@
   "description": "Liberica coffee in Malaysia — where it grows, what it tastes like, how it ended up in kopi culture, and why it's worth trying at least once.",
   "url": "https://www.thebeanshub.com/posts/liberica-coffee-malaysia",
   "datePublished": "2026-06-02",
-  "dateModified": "2026-06-02",
+  "dateModified": "2026-12-25",
   "image": "https://www.thebeanshub.com/img/Girl-bought-coffee-from-the-beans-hub-2.jpg",
   "author": { "@type": "Organization", "name": "The Beans Hub" },
   "publisher": {
@@ -133,7 +133,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -289,18 +289,39 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+/* ── BEANS TO TRY (pick cards, copied from /posts/best-coffee-beans-malaysia) ── */
+.post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--text); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
+.post-body .pick-btn:hover { background: var(--orange-dark); color: var(--text); }
+.post-body .pick-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.post-body h3:has(+ .pick-card) { font-size: 1.28rem; line-height: 1.3; color: var(--green); margin: 36px 0 14px; text-wrap: balance; }
+.pick-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 0 24px; padding: 20px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; }
+.pick-img { aspect-ratio: 1; overflow: hidden; background: var(--tag-bg); border-radius: 12px; }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-img.is-empty { display: none; }
+.pick-card:has(.is-empty) { grid-template-columns: minmax(0, 1fr); }
+.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; }
+.pick-specs { margin: 14px 0 18px; font-size: 0.92rem; line-height: 1.5; }
+.pick-specs > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
+.pick-specs dt { color: var(--muted); }
+.pick-specs dd { color: var(--text); font-weight: 600; }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-body .see-also { font-size: 0.96rem; color: var(--muted); }
+@media (max-width: 600px) {
+  .pick-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .pick-actions .pick-btn { flex: 1 1 100%; min-height: 48px; }
+}
 </style>
 </head>
 <body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
 
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Local</span></div>
 <h1>Liberica Coffee Malaysia: The Native Bean Most Malaysians Have Never Tried</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>June 2026</span><span class="hero-meta-dot"></span><span>8 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>8 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/arabica-robusta-liberica.webp" alt="Liberica Coffee Malaysia: The Native Bean Most Malaysians Have Never Tried"/></figure>
@@ -308,7 +329,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">Liberica Coffee Malaysia: The Native Bean Most Malaysians Have Never Tried</p>
-<p class="rail-date">June 2026 · 8 min read</p>
+<p class="rail-date">Updated 25 December 2026 · 8 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#what-liberica-is">What Liberica actually is</a>
 <a class="toc-link" href="#why-malaysia">Why Malaysia became Liberica's home</a>
@@ -316,6 +337,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#liberica-in-kopi">Liberica in traditional kopi</a>
 <a class="toc-link" href="#specialty-liberica">Specialty Liberica — the new wave</a>
 <a class="toc-link" href="#should-you-try-it">Should you try Liberica</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#faq">Frequently Asked Questions</a></nav>
 <details>
 <summary>On this page</summary>
@@ -325,6 +347,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#liberica-in-kopi">Liberica in traditional kopi</a>
 <a class="toc-link" href="#specialty-liberica">Specialty Liberica — the new wave</a>
 <a class="toc-link" href="#should-you-try-it">Should you try Liberica</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#faq">Frequently Asked Questions</a></nav>
 </details>
 <div class="share-panel">
@@ -366,6 +389,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>Traditional kopi-style Liberica — drum-roasted with sugar and sometimes butter — compresses and transforms this profile considerably. The sugar caramelises during roasting, the smokiness intensifies, and the result is what most Malaysians know as the taste of morning kopi: dark, slightly sweet, deeply roasted, with a heaviness that cuts through condensed milk without disappearing.</p>
 <p>Specialty Liberica, processed more carefully and roasted lighter, shows an entirely different face. The florals come forward, the body is still heavy but more structured, and the fruit character is cleaner and easier to identify. If you've been dismissing Liberica based only on kopitiam experience, specialty-processed versions are genuinely surprising.</p>
 
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="liberica-in-kopi">Liberica in traditional Malaysian kopi</h2>
 <p>Walk into a traditional kopitiam in Johor Bahru, and there's a good chance the kopi you're being served is made from Liberica — either pure or blended with Robusta. The Hainanese and Hokkien immigrants who built Malaysia's kopitiam culture starting in the late 19th century developed a roasting style specific to local conditions: drum-roasting the beans with rock sugar and sometimes butter or margarine at high heat, producing a caramelised dark roast that is categorically different from any Western roasting style.</p>
@@ -389,6 +414,56 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>If you can find a specialty-roasted Liberica, brew it as a pourover or French press — methods that let the full body show without too much manipulation. Use a slightly coarser grind than you would for Arabica. Taste it black first, then with milk if you prefer. Compare the aroma before and after brewing — Liberica's aromatics shift dramatically in the cup.</p>
 </div>
 <p>If specialty Liberica isn't accessible to you, try ordering a kopi at a traditional kopitiam and drinking it slowly, thinking about what you're tasting rather than just consuming it. The woody smokiness, that distinctive heaviness, the way condensed milk integrates differently with Liberica than it would with an Arabica — these are specific sensory markers tied to a specific Malaysian agricultural history. For a full comparison of how Liberica stacks up against its more famous competition, the <a href="/posts/liberica-vs-arabica">Liberica vs Arabica guide</a> is worth the read.</p>
+
+<hr class="section-rule"/>
+<h2 id="beans-to-try">Beans to try</h2>
+<p>Three Libericas grown in different parts of Malaysia. All are listed as in stock in our catalogue as of 25 December 2026, but small batches sell out.</p>
+<h3>Sarawak Liberica Long Banga Honey</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://blaqcoffee.com/cdn/shop/files/StudioSession-206.webp?v=1776521392&amp;width=900" alt="Sarawak Liberica Long Banga Honey coffee beans by Blaq Coffee" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Tangerine, brown sugar, milk chocolate, coconut</p>
+<p class="pick-notes">Grown in Long Banga, Sarawak, honey-processed and roasted medium for filter. It has tangerine and coconut notes, a long way from kopitiam kopi.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Blaq Coffee</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="032">RM90</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://blaqcoffee.com/products/sarawak-liberica-long-banga-honey" target="_blank" rel="noopener" data-track="buy" data-bean="Sarawak Liberica Long Banga Honey" data-roaster="Blaq Coffee">See it at Blaq Coffee</a>
+</div>
+</div>
+</div>
+<h3>Malaysia Tampin Liberica Natural</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://down-my.img.susercontent.com/file/my-11134207-820lh-mki9fhoahlad92.webp" alt="Malaysia Tampin Liberica Natural coffee beans by Overdose Kitten" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Jackfruit, dried longan, sarsaparilla</p>
+<p class="pick-notes">A natural from Tampin, roasted for both espresso and filter. Jackfruit is a note you will see on several Liberica bags, so this is a good one to learn it from.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Overdose Kitten</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="797">RM70</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://shopee.com.my/Malaysia-Tampin-Liberica-Natural-i.13781295.14971490705" target="_blank" rel="noopener" data-track="buy" data-bean="Malaysia Tampin Liberica Natural" data-roaster="Overdose Kitten">See it at Overdose Kitten</a>
+</div>
+</div>
+</div>
+<h3>Meranti Liberica G1</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://images.ctfassets.net/vfhhplr8rv8r/27xLFDdyklXK0R8kExoI6I/8d68cfae1ca21076de6d809128716711/meranti-liberica-g1.png?w=1800&amp;h=1800&amp;fit=pad&amp;fm=webp&amp;q=86" alt="Meranti Liberica G1 coffee beans by Drunk Coffee Roasters" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Jackfruit, green mango, almond</p>
+<p class="pick-notes">A honey-process Liberica from Batu Pahat, Johor, roasted for espresso. Pick this one if you brew with a machine.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Drunk Coffee Roasters</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="479">RM69</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://drunkcoffeeroasters.com/coffee/meranti-liberica-g1" target="_blank" rel="noopener" data-track="buy" data-bean="Meranti Liberica G1" data-roaster="Drunk Coffee Roasters">See it at Drunk Coffee Roasters</a>
+</div>
+</div>
+</div>
+<p class="see-also">We do not have a Liberica page yet. For more fruit-forward coffees, browse <a href="/shop/natural-process-coffee-beans">natural process beans</a>.</p>
 
 <hr class="post-divider"/>
 <hr class="section-rule"/>
@@ -569,7 +644,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -586,7 +661,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

@@ -80,7 +80,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -236,6 +236,54 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+/* ── BEANS TO TRY (pick cards, copied from /posts/best-coffee-beans-malaysia) ── */
+.post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--text); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
+.post-body .pick-btn:hover { background: var(--orange-dark); color: var(--text); }
+.post-body .pick-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.post-body h3:has(+ .pick-card) { font-size: 1.28rem; line-height: 1.3; color: var(--green); margin: 36px 0 14px; text-wrap: balance; }
+.pick-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 0 24px; padding: 20px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; }
+.pick-img { aspect-ratio: 1; overflow: hidden; background: var(--tag-bg); border-radius: 12px; }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-img.is-empty { display: none; }
+.pick-card:has(.is-empty) { grid-template-columns: minmax(0, 1fr); }
+.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; }
+.pick-specs { margin: 14px 0 18px; font-size: 0.92rem; line-height: 1.5; }
+.pick-specs > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
+.pick-specs dt { color: var(--muted); }
+.pick-specs dd { color: var(--text); font-weight: 600; }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-body .see-also { font-size: 0.96rem; color: var(--muted); }
+@media (max-width: 600px) {
+  .pick-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .pick-actions .pick-btn { flex: 1 1 100%; min-height: 48px; }
+}
+    /* card styles restored: the July 2026 redesign dropped them */
+    .roast-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0 36px; }
+    .roast-card { border-radius: 14px; padding: 24px 20px; border: 1px solid var(--border); }
+    .roast-card.light { background: linear-gradient(135deg, #fff8ee, #fdf0d8); border-color: #e8d5a0; }
+    .roast-card.medium { background: linear-gradient(135deg, #f5ebe0, #ecdcc8); border-color: #c8a87a; }
+    .roast-card.dark { background: linear-gradient(135deg, #2a1f14, #3d2b1a); color: #f5e6d0; border-color: #1a120a; }
+    .roast-card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .roast-card-name { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: 1.1rem; margin-bottom: 10px; }
+    .roast-card.light .roast-card-name, .roast-card.medium .roast-card-name { color: var(--text); }
+    .roast-card.dark .roast-card-name { color: #f5e6d0; }
+    .roast-card ul { padding-left: 18px; margin: 0; }
+    .roast-card li { font-size: 0.83rem; line-height: 1.7; margin-bottom: 4px; }
+    .roast-card.light li, .roast-card.medium li { color: #2a3a2a; }
+    .roast-card.dark li { color: #d5c4b0; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.88rem; }
+    .compare-table thead tr { background: var(--green); color: #FDF6EC; }
+    .compare-table thead th { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .compare-table thead th:first-child { border-radius: 10px 0 0 0; }
+    .compare-table thead th:last-child { border-radius: 0 10px 0 0; }
+    .compare-table tbody tr { border-bottom: 1px solid var(--border); }
+    .compare-table tbody tr:last-child { border-bottom: none; }
+    .compare-table tbody tr:nth-child(even) { background: var(--tag-bg); }
+    .compare-table tbody td { padding: 12px 16px; color: #2a3a2a; line-height: 1.6; vertical-align: top; }
+    .compare-table tbody td:first-child { font-weight: 600; color: var(--green); }
+    .post-divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .post-divider + .section-rule { display: none; }
+    @media (max-width: 768px) { .roast-cards { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } .compare-table thead th, .compare-table tbody td { padding: 10px 6px; overflow-wrap: anywhere; } .compare-table thead th { font-size: 0.68rem; letter-spacing: 0; } }
 </style>
 </meta>
   <link rel="canonical" href="https://www.thebeanshub.com/posts/light-vs-medium-vs-dark-roast">
@@ -283,6 +331,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
   "description": "New to coffee and confused by roast levels? Honest, no-fluff breakdown of light vs medium vs dark roast coffee — and which one to actually buy first.",
   "url": "https://www.thebeanshub.com/posts/light-vs-medium-vs-dark-roast",
   "datePublished": "2026-03-05",
+  "dateModified": "2026-12-25",
   "publisher": {
     "@type": "Organization",
     "name": "The Beans Hub",
@@ -301,12 +350,12 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Beginner Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Beginner Guide</span></div>
 <h1>Light vs Medium vs Dark Roast — Which One Should You Actually Buy?</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>April 2025</span><span class="hero-meta-dot"></span><span>7 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>7 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/light-vs-medium-vs-dark-roast.webp" alt="Light vs Medium vs Dark Roast — Which One Should You Actually Buy?"/></figure>
@@ -314,7 +363,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">Light vs Medium vs Dark Roast — Which One Should You Actually Buy?</p>
-<p class="rail-date">April 2025 · 7 min read</p>
+<p class="rail-date">Updated 25 December 2026 · 7 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#what-does-roast-level-actually-change-in-coffee">What Does Roast Level Actually Change in Coffee?</a>
 <a class="toc-link" href="#what-is-light-roast-coffee">What Is Light Roast Coffee?</a>
@@ -323,6 +372,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#which-roast-level-works-best-for-which-brew-method">Which Roast Level Works Best for Which Brew Method?</a>
 <a class="toc-link" href="#does-dark-roast-have-more-caffeine-than-light-roast">Does Dark Roast Have More Caffeine Than Light Roast?</a>
 <a class="toc-link" href="#which-roast-level-is-easier-on-a-sensitive-stomach">Which Roast Level Is Easier on a Sensitive Stomach?</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#does-grind-size-change-for-different-roast-levels">Does Grind Size Change for Different Roast Levels?</a></nav>
 <details>
 <summary>On this page</summary>
@@ -333,6 +383,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#which-roast-level-works-best-for-which-brew-method">Which Roast Level Works Best for Which Brew Method?</a>
 <a class="toc-link" href="#does-dark-roast-have-more-caffeine-than-light-roast">Does Dark Roast Have More Caffeine Than Light Roast?</a>
 <a class="toc-link" href="#which-roast-level-is-easier-on-a-sensitive-stomach">Which Roast Level Is Easier on a Sensitive Stomach?</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#does-grind-size-change-for-different-roast-levels">Does Grind Size Change for Different Roast Levels?</a></nav>
 </details>
 <div class="share-panel">
@@ -435,6 +486,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </ul>
 </div>
 </div>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="which-roast-level-works-best-for-which-brew-method">Which Roast Level Works Best for Which Brew Method?</h2>
 <p>Different roast levels work better with different brewing methods. Very generally:</p>
@@ -466,6 +519,56 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <li>Adding milk</li>
 <li>Choosing naturally low-acid beans like some Brazil profiles</li>
 </ul>
+<hr class="section-rule"/>
+<h2 id="beans-to-try">Beans to try</h2>
+<p>One light, one medium, one dark. All three can go in an espresso machine or a filter brewer. All were in stock when we last checked on 25 December 2026, but small batches sell out.</p>
+<h3>Ethiopia Guji Hambela Deri Kidame Heirloom Natural</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://beamspecialty.com/wp-content/uploads/2026/02/Ethiopia-Guji-Hambela-01.jpg" alt="Ethiopia Guji Hambela Deri Kidame Heirloom Natural coffee beans by BEAM Specialty" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Orange blossom, marmalade, apricot, grapefruit</p>
+<p class="pick-notes">Light roast. Orange blossom, marmalade and grapefruit, so this is the bright, fruity end of the scale.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>BEAM Specialty</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="209">RM51</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://beamspecialty.com/product/ethiopia-guji-hambela-deri-kidame-heirloom-natural/" target="_blank" rel="noopener" data-track="buy" data-bean="Ethiopia Guji Hambela Deri Kidame Heirloom Natural" data-roaster="BEAM Specialty">See it at BEAM Specialty</a>
+</div>
+</div>
+</div>
+<h3>Colombia Nariño Excelso EP</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://43coffee.com/cdn/shop/files/ColombiaNarinoExcelsoEP.png?v=1789978853&amp;width=1445" alt="Colombia Nariño Excelso EP coffee beans by 43 Coffee" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Brown sugar, caramel, citrus</p>
+<p class="pick-notes">Medium roast. Brown sugar and caramel with a little citrus, which puts it right in the middle.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>43 Coffee</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="321">RM36</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://43coffee.com/products/colombia-narino-excelso-ep" target="_blank" rel="noopener" data-track="buy" data-bean="Colombia Narino Elcelso EP" data-roaster="43 Coffee">See it at 43 Coffee</a>
+</div>
+</div>
+</div>
+<h3>Brazil Fazenda Rio Brilhante Natural</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://cdn.store-assets.com/s/266069/i/90138999.png" alt="Brazil Fazenda Rio Brilhante Natural coffee beans by Brewsmith Coffee" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Almond, toffee, dark chocolate, raisin</p>
+<p class="pick-notes">Dark roast. Almond, toffee and dark chocolate, so start here if you do not like sour coffee.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Brewsmith Coffee</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="182">RM30</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://brewsmithcoffee.com/products/brazil-michelangelo-rio-brihante-natural-" target="_blank" rel="noopener" data-track="buy" data-bean="Brazil Fazenda Rio Brilhante - Natural" data-roaster="Brewsmith Coffee">See it at Brewsmith Coffee</a>
+</div>
+</div>
+</div>
+<p class="see-also">Want more like the dark one? Browse <a href="/shop/brazil-coffee-beans">Brazil beans</a>.</p>
+
 <hr class="section-rule"/>
 <h2 id="does-grind-size-change-for-different-roast-levels">Does Grind Size Change for Different Roast Levels?</h2>
 <p>This one a lot of people ignore — and then wonder why their coffee tastes off.</p>
@@ -666,7 +769,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -683,7 +786,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

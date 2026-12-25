@@ -81,7 +81,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -237,6 +237,31 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+.post-body .bean-stock-note { margin: 0 0 10px; font-size: 0.86rem; font-weight: 600; line-height: 1.4; color: var(--muted); }
+    /* card styles restored: the July 2026 redesign dropped them */
+    .section-break { border: none; border-top: 2px solid var(--border); margin: 56px 0 0; }
+    .section-type-label { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); display: inline-block; background: var(--green); color: #FDF6EC; font-size: 0.75rem; padding: 5px 16px; border-radius: 0 0 10px 10px; margin-bottom: 0; }
+    .bean-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin: 18px 0; position: relative; transition: box-shadow 0.2s; }
+    .bean-card:hover { box-shadow: 0 6px 24px rgba(41, 98, 65, 0.09); }
+    .bean-number { font-size: 0.65rem; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 6px; }
+    .bean-card-name { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: 1.05rem; color: var(--text); margin-bottom: 3px; }
+    .bean-card-brand { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+    .bean-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .bean-meta-tag { font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: var(--tag-bg); color: var(--muted); }
+    .bean-meta-tag.method { background: rgba(41, 98, 65, 0.1); color: var(--green); }
+    .bean-meta-tag.origin { background: rgba(253, 161, 29, 0.12); color: #9a6200; }
+    .bean-meta-tag.price { background: rgba(41, 98, 65, 0.07); color: var(--muted); }
+    .bean-taste-notes { font-size: 0.85rem; color: #2a3a2a; line-height: 1.6; margin-bottom: 10px; font-weight: 500; }
+    .bean-taste-notes span { color: var(--muted); font-weight: 400; }
+    .bean-card-body { font-size: 0.88rem; line-height: 1.75; color: #3a4a3a; }
+    .bean-card-link { display: inline-block; margin-top: 12px; font-size: 0.78rem; font-weight: 700; color: var(--green); text-decoration: none; letter-spacing: 0.04em; border-bottom: 1.5px solid rgba(41, 98, 65, 0.3); transition: color 0.2s; }
+    .bean-card-link:hover { color: var(--orange); border-color: var(--orange); }
+    .spectrum-bar { background: linear-gradient(90deg, #2A6241, #7BBF72, #FDA11D, #C2185B, #7A2E2E); border-radius: 8px; height: 12px; margin: 16px 0 8px; }
+    .spectrum-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .post-divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .post-divider + .section-rule { display: none; }
+    .toc-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    @media (max-width: 768px) { .bean-card-meta { gap: 5px; } }
 </style>
 </meta>
   <link rel="canonical" href="https://www.thebeanshub.com/posts/fermented-coffee-beans-to-try-clean">
@@ -284,6 +309,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
   "description": "Fermented coffee is one of specialty coffee's most polarising categories. Here are 20 fermented beans worth trying — ranked from mildly fruity to full-on funky.",
   "url": "https://www.thebeanshub.com/posts/fermented-coffee-beans-to-try-clean",
   "datePublished": "2026-03-05",
+  "dateModified": "2026-12-25",
   "publisher": {
     "@type": "Organization",
     "name": "The Beans Hub",
@@ -302,12 +328,12 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Beginner Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Beginner Guide</span></div>
 <h1>20 Fermented Coffee Beans to Try — From Funky to Floral</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>April 2025</span><span class="hero-meta-dot"></span><span>12 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>12 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/all-picks-coffee-beans.webp" alt="20 Fermented Coffee Beans to Try — From Funky to Floral"/></figure>
@@ -315,7 +341,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">20 Fermented Coffee Beans to Try — From Funky to Floral</p>
-<p class="rail-date">April 2025 · 12 min read</p>
+<p class="rail-date">Updated 25 December 2026 · 12 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#fermentation-what">What is fermentation in coffee, actually?</a>
 <a class="toc-link" href="#fermentation-taste">How does fermentation change how your coffee tastes?</a>
@@ -511,7 +537,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           beans sit in their fruit pulp, letting more of those fermentation flavours develop. The result is a delicate,
           almost perfume-like cup. Rose and strawberry upfront, then this gentle wine-like finish. Very easy to drink,
           not aggressive at all. Good bridge for someone who wants fermentation complexity without the funk.</div>
-<a class="bean-card-link" href="https://thecrackpots.coffee" rel="noopener" target="_blank">View bean →</a>
+<p class="bean-stock-note">Out of stock when last checked</p>
+<a class="bean-card-link" href="https://thecrackpots.com/products/ethiopia-guji-oiran-sd-anaerobic-natural" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 4 -->
 <div class="bean-card">
@@ -530,7 +557,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           already one of the most floral coffees in the world — creates this layered, intensely aromatic cup. It smells
           extraordinary before you even taste it. This is the kind of coffee you serve to people who say they don't like
           black coffee and watch them immediately change their minds.</div>
-<a class="bean-card-link" href="https://angangroastery.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://aarcoffeelibrary.com/products/ethiopia-yirgacheffe-gedeb-fresa-rosa" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 5 -->
 <div class="bean-card">
@@ -549,7 +576,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           this Honduras lot from Cloud Catcher is genuinely wine-like in a way that most anaerobic naturals only hint
           at. Pinot Noir in a coffee. I still think about this cup. If you're the person who drinks natural wine and
           specialty coffee, this bean was made for you.</div>
-<a class="bean-card-link" href="https://cloudcatcher.coffee" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://shop.cloudcatcher.asia/products/honduras-finca-la-cruz-anaerobic-mossto-natural" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 6 -->
 <div class="bean-card">
@@ -602,7 +629,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           coffees I've tasted that still feels clean and easy. Rose and lavender are upfront, then this muscat grape
           sweetness that fades into a berry tea finish. It's the kind of coffee you drink slowly, not over a laptop, not
           while driving. Just sit and pay attention.</div>
-<a class="bean-card-link" href="https://angangroastery.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://aarcoffeelibrary.com/products/ethiopia-yirgacheffe-midsummer-night-moon" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 8 -->
 <div class="bean-card">
@@ -641,7 +668,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           bubblegum note here isn't artificial; it's an ester compound that develops during the double fermentation
           process. Clean, precise, electric. This is a flex purchase. Expensive, yes. But if you ever want to understand
           why specialty coffee people go this deep, this is a cup that answers the question.</div>
-<a class="bean-card-link" href="https://cloudcatcher.coffee" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://shop.cloudcatcher.asia/products/panama-abu-geisha-lot-gw-2640-hybrid-washed-copy" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 10 -->
 <div class="bean-card">
@@ -660,13 +687,15 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           can do. The chamomile is subtle — it's more of an aftertaste impression than a frontline flavour — while the
           citrus and blackcurrant carry the cup. "Juicy mouthfeel" is exactly the right descriptor. It has this weight
           that makes it satisfying without being heavy. Underrated pick.</div>
-<a class="bean-card-link" href="https://angangroastery.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://aarcoffeelibrary.com/products/bolivia-caranavi-luis-choquenhuanca" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- ============================== -->
 <!-- SECTION 3: CO-FERMENTATION    -->
 <!-- ============================== -->
 <hr class="section-break"/>
 <div class="section-type-label">🍓 Co-Fermentation</div>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="co-fermentation">What makes co-fermented coffee beans taste so intensely fruity?</h2>
 <p>This is where it gets genuinely wild.</p>
@@ -696,6 +725,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           muddled: the grape and guava sit underneath, and there's a genuine cooling mint note on the finish that stops
           the whole thing from reading as sweet. Light roast, works on filter or espresso. It's the most expensive bean
           on this list and the one that will most convince a sceptic that co-fermentation is doing something real.</div>
+<p class="bean-stock-note">Out of stock when last checked</p>
 <a class="bean-card-link" href="https://emery.coffee/products/columbia-finca-milan" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 12 -->
@@ -715,7 +745,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           "honey" refers to the mucilage being left on during drying, not actual honey. What you get is this clean,
           sweet, fruit-forward cup where the strawberry is real and present but the hibiscus tea base keeps it from
           tasting like a flavoured coffee. A great example of co-fermentation done with restraint.</div>
-<a class="bean-card-link" href="https://overdosekitten.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://shopee.com.my/Thailand-Chiang-Rai-Srima-Strawberry-i.13781295.21013375578" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 13 -->
 <div class="bean-card">
@@ -734,7 +764,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           "interesting coffee" to "dessert in a cup." This is the one I recommend to people who claim they don't like
           specialty coffee. Black Forest Cake notes. In a black coffee. No one argues with Black Forest Cake. Start here
           if you want a crowd-pleaser that still has depth.</div>
-<a class="bean-card-link" href="https://angangroastery.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://aarcoffeelibrary.com/products/blueberry-tart-thailand-chiang-rai-srima" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- ============================== -->
 <!-- SECTION 4: YEAST FERMENTATION -->
@@ -845,7 +875,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           Kenya is famous for and lifts it into this champagne-like lightness. You get jasmine and mandarin at the
           front, white grape as it cools. Served cold or as a pour-over this is extraordinary. One of Cloud Catcher's
           most talked-about lots.</div>
-<a class="bean-card-link" href="https://cloudcatcher.coffee" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://shop.cloudcatcher.asia/products/kenya-maguta-estate-diamond-lot-hp4" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 18 -->
 <div class="bean-card">
@@ -898,7 +928,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           dark chocolate. It's bold and unusual and if you're the type who likes scotch and black coffee separately,
           this is the experiment of putting them together. At RM 80 it's also one of the more accessible specialty
           ferments available. A great talking point bean.</div>
-<a class="bean-card-link" href="https://kafeinroastery.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://shopee.com.my/-Coffee-Bean-Honduras-Mocha-Sherry-Whisky-Barrel-Fermentation-Process-%E6%B4%AA%E9%83%BD%E6%8B%89%E6%96%AF%E9%9B%AA%E8%8E%89%E8%8E%AB%E5%8D%A1%E5%BA%84%E5%9B%AD%E5%A8%81%E5%A3%AB%E5%BF%8C%E9%85%92%E6%A1%B6%E5%8F%91%E9%85%B5%E5%92%96%E5%95%A1%E8%B1%86-i.142994718.8885327738?extraParams=%7B%22display_model_id%22%3A111260444786%7D" rel="noopener" target="_blank">View bean →</a>
 </div>
 <!-- BEAN 20 -->
 <div class="bean-card">
@@ -918,7 +948,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
           taste it. The chrysanthemum note is unexpected and beautiful, the orange brightness carries through clean
           because it's washed. If you drink craft beer and specialty coffee you owe it to yourself to try this once. One
           of the most original things on this entire list.</div>
-<a class="bean-card-link" href="https://hanicoffeeroastery.com" rel="noopener" target="_blank">View bean →</a>
+<a class="bean-card-link" href="https://shopee.com.my/Colombia-Finca-El-Paseo-Hop-Fermentation-Washed-Light-Roast-150gram-can-Hani-Coffee-Roastery-i.1366418076.27670433052" rel="noopener" target="_blank">View bean →</a>
 </div>
 <hr class="post-divider"/>
 <hr class="section-rule"/>
@@ -1096,7 +1126,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -1113,11 +1143,27 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });
 })();
+</script>
+<script>
+/* Buy click tracking — one listener for every roaster link in the bean cards.
+   Use click_source, never "source": GA4 reads an event parameter called
+   "source" as the visitor's traffic source. */
+document.addEventListener('click', function (e) {
+  var link = e.target.closest ? e.target.closest('.bean-card-link') : null;
+  var card = link && link.closest('.bean-card');
+  if (!card || typeof gtag !== 'function') return;
+  var name = card.querySelector('.bean-card-name'), brand = card.querySelector('.bean-card-brand');
+  gtag('event', 'buy_click', {
+    bean_name: name ? name.textContent.trim() : '',
+    roaster: brand ? brand.textContent.trim() : '',
+    click_source: window.location.pathname
+  });
+});
 </script>
 </body>
 </html>

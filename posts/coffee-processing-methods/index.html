@@ -62,7 +62,7 @@
   "description": "Coffee processing methods explained — washed, natural, honey and anaerobic fermentation. How each style changes flavour, body and acidity, and which suits which brew.",
   "url": "https://www.thebeanshub.com/posts/coffee-processing-methods",
   "datePublished": "2026-05-17",
-  "dateModified": "2026-05-17",
+  "dateModified": "2026-12-25",
   "image": "https://www.thebeanshub.com/img/Girl-bought-coffee-from-the-beans-hub-2.jpg",
   "author": {
     "@type": "Organization",
@@ -184,7 +184,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -340,16 +340,37 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+/* ── BEANS TO TRY (pick cards, copied from /posts/best-coffee-beans-malaysia) ── */
+.post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--text); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
+.post-body .pick-btn:hover { background: var(--orange-dark); color: var(--text); }
+.post-body .pick-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.post-body h3:has(+ .pick-card) { font-size: 1.28rem; line-height: 1.3; color: var(--green); margin: 36px 0 14px; text-wrap: balance; }
+.pick-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 0 24px; padding: 20px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; }
+.pick-img { aspect-ratio: 1; overflow: hidden; background: var(--tag-bg); border-radius: 12px; }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-img.is-empty { display: none; }
+.pick-card:has(.is-empty) { grid-template-columns: minmax(0, 1fr); }
+.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; }
+.pick-specs { margin: 14px 0 18px; font-size: 0.92rem; line-height: 1.5; }
+.pick-specs > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
+.pick-specs dt { color: var(--muted); }
+.pick-specs dd { color: var(--text); font-weight: 600; }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-body .see-also { font-size: 0.96rem; color: var(--muted); }
+@media (max-width: 600px) {
+  .pick-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .pick-actions .pick-btn { flex: 1 1 100%; min-height: 48px; }
+}
 </style>
 </head><body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Guide</span></div>
 <h1>Coffee Processing Methods Explained: Washed, Natural, Honey &amp; Fermented</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>May 2026</span><span class="hero-meta-dot"></span><span>10 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>10 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/malaysia-coffee-brands-roasters.webp" alt="Coffee Processing Methods Explained: Washed, Natural, Honey &amp; Fermented"/></figure>
@@ -357,7 +378,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">Coffee Processing Methods Explained: Washed, Natural, Honey &amp; Fermented</p>
-<p class="rail-date">May 2026 · 10 min read</p>
+<p class="rail-date">Updated 25 December 2026 · 10 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#why-processing-matters">Why processing matters</a>
 <a class="toc-link" href="#the-four-styles">The four styles</a>
@@ -368,6 +389,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#processing-and-brewing">Processing and brewing</a>
 <a class="toc-link" href="#reading-a-bag">Reading a bag</a>
 <a class="toc-link" href="#processing-and-price">Processing and price</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#faq">FAQ</a></nav>
 <details>
 <summary>On this page</summary>
@@ -380,6 +402,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#processing-and-brewing">Processing and brewing</a>
 <a class="toc-link" href="#reading-a-bag">Reading a bag</a>
 <a class="toc-link" href="#processing-and-price">Processing and price</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#faq">FAQ</a></nav>
 </details>
 <div class="share-panel">
@@ -446,6 +469,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 
 <p>Honey-process coffees taste syrupy and balanced — caramel, brown sugar, red apple, panela, ripe stone fruit. Costa Rica still does the largest share of them, but you will increasingly see honey lots from Colombia, Brazil, Yunnan and a few Malaysian-imported micro-lots. The full breakdown is in our <a href="/posts/honey-process-coffee">honey process coffee guide</a>.</p>
 
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="anaerobic-fermentation">Anaerobic and fermentation process</h2>
 <p>Anaerobic and fermentation process is the youngest and most divisive corner of specialty coffee. The technique borrows from winemaking — the cherries (whole or depulped) are sealed in tanks where oxygen has been displaced, usually by carbon dioxide, and left to ferment for a controlled period before being dried as a natural, honey or washed lot. The closed environment lets producers control which microorganisms work on the cherry, which in turn changes the flavour compounds that end up in the bean.</p>
@@ -499,6 +524,56 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p class="callout-title">🫘 Shop by processing style</p>
 <p>Browse beans by processing on The Beans Hub — <a href="/shop/washed-process-coffee-beans">washed</a>, <a href="/shop/natural-process-coffee-beans">natural</a>, <a href="/shop/fermented-coffee-beans">anaerobic / fermented</a>, and more in the <a href="/shop">full catalogue</a>.</p>
 </div>
+
+<hr class="section-rule"/>
+<h2 id="beans-to-try">Beans to try</h2>
+<p>One washed, one natural and one anaerobic natural. All were in stock when we last checked on 25 December 2026, but small batches sell out.</p>
+<h3>Bona (Washed Ethiopian)</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://cdn.shopify.com/s/files/1/0857/6437/4885/files/bona.png?v=1772824196" alt="Bona (Washed Ethiopian) coffee beans by Theus Micro" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Primrose, bergamot, apricot</p>
+<p class="pick-notes">The washed example. An Ethiopia grown at 2,400 metres with bergamot and apricot, roasted for both espresso and filter.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Theus Micro</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="304">RM34</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://theusmicro.com/products/bona-washed-ethiopian" target="_blank" rel="noopener" data-track="buy" data-bean="Bona - Washed Ethiopian" data-roaster="Theus Micro">See it at Theus Micro</a>
+</div>
+</div>
+</div>
+<h3>Ethiopia Nensebo Roricho</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://cdn.shopify.com/s/files/1/0601/8954/0481/files/Roricho_200g_Packaging_grey_border.png?v=1797330000" alt="Ethiopia Nensebo Roricho coffee beans by Beanout Coffee Roastery" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Floral, melon, currant, tangerine</p>
+<p class="pick-notes">The natural example, also from Ethiopia, so you can compare it directly with the washed one. Medium-light, for filter.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Beanout Coffee Roastery</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="903">RM55</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://beanoutcoffee.com/products/ethiopia-nensebo-roricho" target="_blank" rel="noopener" data-track="buy" data-bean="Ethiopia Nensebo Roricho" data-roaster="Beanout Coffee Roastery">See it at Beanout Coffee Roastery</a>
+</div>
+</div>
+</div>
+<h3>Brazil Fazenda Lagoinha Anaerobic Natural</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://shop.cloudcatcher.asia/cdn/shop/files/Fazenda-Lagoinha.png?v=1751962988&amp;width=1024" alt="Brazil Fazenda Lagoinha Anaerobic Natural coffee beans by Cloud Catcher Roastery" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Purple grape, blueberry, starfruit, dark berries</p>
+<p class="pick-notes">The anaerobic example. A Brazil with purple grape, blueberry and starfruit, which shows how far processing can move the flavour.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>Cloud Catcher Roastery</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="439">RM72</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://shop.cloudcatcher.asia/products/brazil-fazenda-lagoinha-anaerobic-natural" target="_blank" rel="noopener" data-track="buy" data-bean="Brazil Fazenda Lagoinha - Anaerobic Natural" data-roaster="Cloud Catcher Roastery">See it at Cloud Catcher Roastery</a>
+</div>
+</div>
+</div>
+<p class="see-also">Curious about the third style? Browse <a href="/shop/fermented-coffee-beans">fermented beans</a>.</p>
 
 <hr class="section-rule"/>
 <h2 id="faq">Frequently Asked Questions</h2>
@@ -669,7 +744,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -686,7 +761,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

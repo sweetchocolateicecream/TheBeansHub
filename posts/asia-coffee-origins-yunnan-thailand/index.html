@@ -62,7 +62,7 @@
   "description": "Yunnan and Thailand are Asia's quiet specialty coffee origins — what they taste like, why proximity matters for Malaysian brewers, and where to buy.",
   "url": "https://www.thebeanshub.com/posts/asia-coffee-origins-yunnan-thailand",
   "datePublished": "2026-05-15",
-  "dateModified": "2026-05-15",
+  "dateModified": "2026-12-25",
   "image": "https://www.thebeanshub.com/img/Girl-bought-coffee-from-the-beans-hub-2.jpg",
   "author": {
     "@type": "Organization",
@@ -186,7 +186,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -342,15 +342,36 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+/* ── BEANS TO TRY (pick cards, copied from /posts/best-coffee-beans-malaysia) ── */
+.post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--text); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
+.post-body .pick-btn:hover { background: var(--orange-dark); color: var(--text); }
+.post-body .pick-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.post-body h3:has(+ .pick-card) { font-size: 1.28rem; line-height: 1.3; color: var(--green); margin: 36px 0 14px; text-wrap: balance; }
+.pick-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 0 24px; padding: 20px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; }
+.pick-img { aspect-ratio: 1; overflow: hidden; background: var(--tag-bg); border-radius: 12px; }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-img.is-empty { display: none; }
+.pick-card:has(.is-empty) { grid-template-columns: minmax(0, 1fr); }
+.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; }
+.pick-specs { margin: 14px 0 18px; font-size: 0.92rem; line-height: 1.5; }
+.pick-specs > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
+.pick-specs dt { color: var(--muted); }
+.pick-specs dd { color: var(--text); font-weight: 600; }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-body .see-also { font-size: 0.96rem; color: var(--muted); }
+@media (max-width: 600px) {
+  .pick-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .pick-actions .pick-btn { flex: 1 1 100%; min-height: 48px; }
+}
 </style>
 </head><body>
 <!--#include virtual="/partials/header.html" -->
-<div class="read-progress" id="readProgress"></div><div class="post-hero">
+<div class="read-progress" id="readProgress"></div><div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Origin Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Origin Guide</span></div>
 <h1>Yunnan & Thailand Coffee Beans: Asia's Specialty Origins</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>May 2026</span><span class="hero-meta-dot"></span><span>6 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>6 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/asia-coffee-origins-yunnan-thailand.jpg" alt="Yunnan & Thailand Coffee Beans: Asia's Specialty Origins"/><figcaption class="photo-credit">Photo: <a href="https://www.yunnanexploration.com/tours/yunnan-xishuangbanna-puer-coffee-tea-and-minority-culture-tour" target="_blank" rel="nofollow noopener">Yaso Trip (Yunnan Exploration)</a></figcaption></figure>
@@ -358,13 +379,14 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">Yunnan & Thailand Coffee Beans: Asia's Specialty Origins</p>
-<p class="rail-date">May 2026 · 6 min read</p>
+<p class="rail-date">Updated 25 December 2026 · 6 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#why-asia-origins-matter">Why Asia origins matter for Malaysian brewers</a>
 <a class="toc-link" href="#yunnan-china">Yunnan, China</a>
 <a class="toc-link" href="#thailand">Thailand</a>
 <a class="toc-link" href="#yunnan-vs-thailand">Yunnan vs Thailand</a>
 <a class="toc-link" href="#where-to-buy">Where to buy Yunnan &amp; Thai beans</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#faq">FAQ</a></nav>
 <details>
 <summary>On this page</summary>
@@ -373,6 +395,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <a class="toc-link" href="#thailand">Thailand</a>
 <a class="toc-link" href="#yunnan-vs-thailand">Yunnan vs Thailand</a>
 <a class="toc-link" href="#where-to-buy">Where to buy Yunnan &amp; Thai beans</a>
+<a class="toc-link" href="#beans-to-try">Beans to try</a>
 <a class="toc-link" href="#faq">FAQ</a></nav>
 </details>
 <div class="share-panel">
@@ -405,6 +428,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>Thailand's specialty scene has grown up over roughly the last 15 years, mostly thanks to the highland farms in Chiang Mai, Chiang Rai and the surrounding northern provinces. Most of the specialty production comes from areas like Doi Chaang, Doi Tung, Doi Pangkhon and Mae Hong Son — mountain villages that sit between around 1,000m and 1,600m above sea level.</p>
 <p>A lot of these farms grew out of the Royal Project, a long-running initiative that introduced arabica to the highlands as a replacement crop for opium poppies. The story is unusual but the coffee is genuinely good. Common varietals include Catimor, Caturra, Typica and Bourbon, with smaller lots of Geisha from competition farms. The classic Thai cup leans medium-bodied with cocoa, dried fruit, brown sugar and a soft citrus brightness — somewhere between Latin American sweetness and the cleaner side of Indonesian profiles.</p>
 <p>Processing covers the full range. Washed Thai lots are clean and approachable. Naturals can taste like ripe stone fruit or red berry. A growing number of producers in Chiang Rai are running anaerobic, honey and co-fermentation lots that compete on quality with anything from Central America. Current bags are on the <a href="/shop/thailand-coffee-beans">Thailand shop page</a>.</p>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="yunnan-vs-thailand">Yunnan vs Thailand</h2>
 <p>If you are choosing between the two, here is the practical contrast.</p>
@@ -426,6 +451,56 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p class="callout-title">🌏 Try a close-to-home origin</p>
 <p>Browse Yunnan and Thai bags from Malaysian roasters in the full <a href="/shop">coffee bean catalogue</a>.</p>
 </div>
+
+<hr class="section-rule"/>
+<h2 id="beans-to-try">Beans to try</h2>
+<p>One Yunnan and two Thai coffees. All were in stock when we last checked on 25 December 2026, but small batches sell out.</p>
+<h3>Yunnan Yellow Bourbon</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://cofastore.com.my/wp-content/uploads/2025/12/COFASTORE-101-1600x2400.jpg" alt="Yunnan Yellow Bourbon coffee beans by COFA Coffee" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> Orange, floral, intense sweetness</p>
+<p class="pick-notes">A natural Yellow Bourbon from Yunnan, medium-roasted for filter, with orange and floral notes and plenty of sweetness.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>COFA Coffee</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="257">RM71</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://cofastore.com.my/product/yunnan-yellow-bourbon/" target="_blank" rel="noopener" data-track="buy" data-bean="Yunnan Yellow Bourbon" data-roaster="COFA Coffee">See it at COFA Coffee</a>
+</div>
+</div>
+</div>
+<h3>Thailand Doi Pangkhon</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://theroastthings.com/cdn/shop/files/TRT26_ThailandDoiPangkhon_0328.jpg?v=1775543202&amp;width=1024" alt="Thailand Doi Pangkhon coffee beans by The Roast Things" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> 70% dark chocolate, macerated orange, almond</p>
+<p class="pick-notes">A washed coffee from Doi Pangkhon in Chiang Rai, for filter. Dark chocolate and almond with some orange.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>The Roast Things</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="484">RM47</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://theroastthings.com/products/thailand-doi-pangkhon" target="_blank" rel="noopener" data-track="buy" data-bean="THAILAND DOI PANGKHON" data-roaster="The Roast Things">See it at The Roast Things</a>
+</div>
+</div>
+</div>
+<h3>Thailand Chiang Rai Srima Apple Co-ferment D.A. Honey</h3>
+<div class="pick-card">
+<div class="pick-img"><img src="https://cdn.shopify.com/s/files/1/0510/5831/1346/files/TCRSACDAH-26-01_cover.png?v=1778777577" alt="Thailand Chiang Rai Srima Apple Co-ferment D.A. Honey coffee beans by The Crackpots" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')"/></div>
+<div class="pick-info">
+<p class="pick-notes"><strong>Tasting notes:</strong> White floral, citrus, grapefruit, vanilla, black tea</p>
+<p class="pick-notes">A honey-process Caturra co-fermented with apple. It shows the experimental side of Thai coffee, with white floral and black tea notes.</p>
+<dl class="pick-specs">
+<div><dt>Roaster</dt><dd>The Crackpots</dd></div>
+<div><dt>Price per 200g</dt><dd><span data-price="162">RM71</span></dd></div>
+</dl>
+<div class="pick-actions">
+<a class="pick-btn" href="https://thecrackpots.com/products/thailand-chiangrai-srima-apple-co-ferment-d-a-honey" target="_blank" rel="noopener" data-track="buy" data-bean="Thailand ChiangRai Srima Apple Co-ferment D.A. Honey" data-roaster="The Crackpots">See it at The Crackpots</a>
+</div>
+</div>
+</div>
+<p class="see-also">Want to see more from Thailand? Browse <a href="/shop/thailand-coffee-beans">Thailand beans</a>.</p>
 
 <hr class="section-rule"/>
 <h2 id="faq">Frequently Asked Questions</h2>
@@ -596,7 +671,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -613,7 +688,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

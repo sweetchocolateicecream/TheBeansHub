@@ -81,7 +81,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    BODY LAYOUT — sticky left rail + narrow reading column
    ══════════════════════════════════════════════════ */
 .post-layout { max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.post-body { max-width: 720px; margin: 0 auto; }
+.post-body { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
 
 /* Left rail */
 .post-rail { order: -1; }
@@ -237,6 +237,17 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
+    /* card styles restored: the July 2026 redesign dropped them */
+    .map-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .map-legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .legend-dot.jb { background: #296241; border: 2px solid #1a4a2a; }
+    .legend-dot.segamat { background: #FDA11D; border: 2px solid #c07a00; }
+    .cafe-card { border-left: 3px solid var(--border); padding: 4px 0 4px 20px; margin: 28px 0 32px; }
+    .cafe-card h3 { margin-top: 0; margin-bottom: 8px; }
+    .cafe-card p { margin-bottom: 0; color: var(--muted); }
+    .post-divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .post-divider + .section-rule { display: none; }
 </style>
 </link></meta>
   <link rel="canonical" href="https://www.thebeanshub.com/posts/specialty-coffee-johor">
@@ -284,6 +295,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
   "description": "JB is my hometown. The specialty coffee scene in Johor keeps growing — and I keep saving cafés I still haven't visited. Here's the honest list.",
   "url": "https://www.thebeanshub.com/posts/specialty-coffee-johor",
   "datePublished": "2026-03-05",
+  "dateModified": "2026-12-25",
   "publisher": {
     "@type": "Organization",
     "name": "The Beans Hub",
@@ -302,12 +314,12 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <body>
 <!--#include virtual="/partials/header.html" -->
 <div class="read-progress" id="readProgress"></div>
-<div class="post-hero">
+<div class="post-hero" id="main-content">
 <div class="post-hero-inner">
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Local Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Local Guide</span></div>
 <h1>Specialty Coffee in Johor: I Keep Saving Cafés… But Still End Up Brewing at Home</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>April 2025</span><span class="hero-meta-dot"></span><span>8 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>8 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/specialty-coffee-johor.webp" alt="Specialty Coffee in Johor: I Keep Saving Cafés… But Still End Up Brewing at Home"/></figure>
@@ -315,7 +327,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">Specialty Coffee in Johor: I Keep Saving Cafés… But Still End Up Brewing at Home</p>
-<p class="rail-date">April 2025 · 8 min read</p>
+<p class="rail-date">Updated 25 December 2026 · 8 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#is-the-specialty-coffee-scene-in-johor-actually-growing">Is the Specialty Coffee Scene in Johor Actually Growing?</a>
 <a class="toc-link" href="#what-is-liberica-malaysias-third-coffee">What Is Liberica — Malaysia's Third Coffee?</a>
@@ -378,11 +390,11 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>Just places I keep seeing, keep saving, and keep telling myself I'll visit… eventually. For beans to brew at home, the <a href="/posts/best-coffee-beans-malaysia">Malaysia buying guide</a> gives the practical checklist.</p>
 <div class="cafe-card">
 <h3>Sweet Blossom Coffee Roasters</h3>
-<p>One of those names that keeps appearing whenever people talk about specialty coffee in Johor. Clean, balanced flavours. Nothing too fancy — just done properly. The kind of place you can rely on for a consistent cup.</p>
+<p>One of those names that keeps appearing whenever people talk about specialty coffee in Johor. Clean, balanced flavours. Nothing too fancy — just done properly. The kind of place you can rely on for a consistent cup. Shop online: <a href="https://www.sweetblossomcoffee.com/shop-wholebeans" target="_blank" rel="noopener" data-track="roaster" data-roaster="Sweet Blossom Coffee Roasters">Sweet Blossom Coffee Roasters</a>.</p>
 </div>
 <div class="cafe-card">
 <h3>Dateless Coffee Roaster</h3>
-<p>Feels a bit more experimental. The kind of place that plays around with beans and flavour profiles. Probably somewhere I'd go when I'm in the mood to try something different.</p>
+<p>Feels a bit more experimental. The kind of place that plays around with beans and flavour profiles. Probably somewhere I'd go when I'm in the mood to try something different. Shop online: <a href="https://datelesscoffee.com/" target="_blank" rel="noopener" data-track="roaster" data-roaster="Dateless Coffee Roaster">Dateless Coffee Roaster</a>.</p>
 </div>
 <div class="cafe-card">
 <h3>August Drip Coffee</h3>
@@ -394,11 +406,11 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="cafe-card">
 <h3>Theus Micro</h3>
-<p>Feels quieter. More focused on the coffee itself rather than the crowd. Probably somewhere you go when you actually want to sit down and pay attention to what you're drinking.</p>
+<p>Feels quieter. More focused on the coffee itself rather than the crowd. Probably somewhere you go when you actually want to sit down and pay attention to what you're drinking. Shop online: <a href="https://theusmicro.com/" target="_blank" rel="noopener" data-track="roaster" data-roaster="Theus Micro">Theus Micro</a>.</p>
 </div>
 <div class="cafe-card">
 <h3>Lekker Coffee Roasters</h3>
-<p>Has that neighbourhood feel. Warm, comfortable, not trying too hard. The kind of place you could easily become a regular at.</p>
+<p>Has that neighbourhood feel. Warm, comfortable, not trying too hard. The kind of place you could easily become a regular at. Shop online: <a href="https://lekkercoffeeroasters.myshopify.com/" target="_blank" rel="noopener" data-track="roaster" data-roaster="Lekker Coffee Roasters">Lekker Coffee Roasters</a>.</p>
 </div>
 <div class="cafe-card">
 <h3>Cofa Store</h3>
@@ -414,13 +426,15 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="cafe-card">
 <h3>Vamos Coffee Roastery</h3>
-<p>Simple, straightforward. Focused on roasting and serving good coffee without overcomplicating things.</p>
+<p>Simple, straightforward. Focused on roasting and serving good coffee without overcomplicating things. Shop online: <a href="https://shopee.com.my/vamoscoffee" target="_blank" rel="noopener" data-track="roaster" data-roaster="Vamos Coffee Roastery">Vamos Coffee Roastery</a>.</p>
 </div>
 <div class="cafe-card">
 <h3>Brewsmith Coffee Roasters</h3>
-<p>Feels more serious, more craft-focused. Probably more appealing if you're already quite deep into coffee.</p>
+<p>Feels more serious, more craft-focused. Probably more appealing if you're already quite deep into coffee. Shop online: <a href="https://brewsmithcoffee.com/collections/all" target="_blank" rel="noopener" data-track="roaster" data-roaster="Brewsmith Coffee Roasters">Brewsmith Coffee Roasters</a>.</p>
 </div>
 <hr class="post-divider"/>
+<!--#include virtual="/partials/quiz-inline.html" -->
+
 <hr class="section-rule"/>
 <h2 id="is-there-specialty-coffee-in-johor-outside-of-jb">Is There Specialty Coffee in Johor Outside of JB?</h2>
 <p>My grandparents used to live in Segamat.</p>
@@ -431,7 +445,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <p>I still think about that sometimes. If I had known earlier, I probably would've gone for a cup every time I visited.</p>
 <div class="cafe-card">
 <h3>Soon Specialty Coffee</h3>
-<p>Feels like a hidden gem. Quiet, low-key. A reminder that good coffee doesn't only exist in busy cities.</p>
+<p>Feels like a hidden gem. Quiet, low-key. A reminder that good coffee doesn't only exist in busy cities. Shop online: <a href="https://soonspecialtycoffee.com/" target="_blank" rel="noopener" data-track="roaster" data-roaster="Soon Specialty Coffee">Soon Specialty Coffee</a>.</p>
 </div>
 <div class="cafe-card">
 <h3>V Coffee</h3>
@@ -439,7 +453,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 <div class="cafe-card">
 <h3>Drunk Coffee Roasters</h3>
-<p>The name is playful. But having a roastery in Segamat itself already says a lot about how far the specialty coffee scene in Johor has grown.</p>
+<p>The name is playful. But having a roastery in Segamat itself already says a lot about how far the specialty coffee scene in Johor has grown. Shop online: <a href="https://drunkcoffeeroasters.com/" target="_blank" rel="noopener" data-track="roaster" data-roaster="Drunk Coffee Roasters">Drunk Coffee Roasters</a>.</p>
 </div>
 <div class="callout">
 <p class="callout-title">☕ A note</p>
@@ -617,7 +631,7 @@ function toggleMenu() {
   let tocRaf = 0;
   function syncActive() {
     tocRaf = 0;
-    const line = 120;
+    const line = 140;
     let current = headings[0];
     for (let i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top <= line) current = headings[i];
@@ -634,7 +648,7 @@ function toggleMenu() {
       const target = document.querySelector(this.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - 126;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });
