@@ -313,17 +313,30 @@
     return false;
   }
 
-  // The price shown next to the link, as a number per 200g. Nothing is sent when
-  // no price is shown, or when it isn't clear which price belongs to the bean.
-  function shownPrice(a) {
+  // The price shown for the bean, as a number per 200g. A link in a sentence uses the
+  // price beside it, or the one on the same bean's card. Nothing is sent when no price
+  // is shown, or when it isn't clear which price belongs to the bean.
+  function onePrice(el) {
+    var found = (el ? el.textContent.match(/RM\s*\d[\d,]*(\.\d+)?/g) || [] : [])
+      .map(function (s) { return parseFloat(s.replace(/[^\d.]/g, '')); });
+    return found.length === 1 ? found[0] : null;
+  }
+  function boxPrice(a) {
     var fixed = parseFloat(a.getAttribute('data-bean-price'));
     if (fixed) { return fixed; }
     var box = a.closest('.card, .bean-card, .pick-card, .bp-card, .bean-shop-card, .info-card, .qp-row, tr, li');
-    if (!box) { return null; }
-    var el = box.querySelector('[data-price], [class*="price"]');
-    var found = ((el || box).textContent.match(/RM\s*\d[\d,]*(\.\d+)?/g) || [])
-      .map(function (s) { return parseFloat(s.replace(/[^\d.]/g, '')); });
-    return found.length === 1 ? found[0] : null;
+    if (box) { return onePrice(box.querySelector('[data-price], [class*="price"]') || box); }
+    return onePrice(a.parentElement.querySelector('[data-num^="sku:"]'));
+  }
+  function shownPrice(a) {
+    var price = boxPrice(a);
+    if (price) { return price; }
+    var links = document.querySelectorAll('a[data-track="buy"]');
+    for (var i = 0; i < links.length && !price; i++) {
+      if (links[i].getAttribute('data-bean') === a.getAttribute('data-bean') &&
+          links[i].getAttribute('data-roaster') === a.getAttribute('data-roaster')) { price = boxPrice(links[i]); }
+    }
+    return price;
   }
 
   document.addEventListener('click', function (e) {
