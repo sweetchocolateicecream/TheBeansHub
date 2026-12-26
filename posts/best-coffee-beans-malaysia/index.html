@@ -347,7 +347,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-body [id] { scroll-margin-top: 126px; }
 .bean-shortlist { max-width: 100%; overflow-x: auto; margin: 24px 0 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--white); }
 .bean-shortlist:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.bean-shortlist table { width: 100%; min-width: 660px; border-collapse: collapse; text-align: left; font-size: 0.86rem; line-height: 1.5; }
+.bean-shortlist table { color: var(--green); width: 100%; min-width: 660px; border-collapse: collapse; text-align: left; font-size: 0.86rem; line-height: 1.5; }
 .bean-shortlist th, .bean-shortlist td { padding: 13px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .bean-shortlist thead { background: var(--green); color: var(--cream); }
 .bean-shortlist tbody th { color: var(--green); }
@@ -426,7 +426,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-hero { padding: 150px 24px 28px; }
 .hero-figure { margin-top: 20px; }
 .hero-figure img { height: clamp(240px, 42vh, 460px); }
-.post-body h2 { line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+.post-body h2 { font-size: clamp(1.5rem, 2.4vw, 1.75rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
 
 /* ── QUICK PICKS (first thing in the article) ── */
 .quick-picks { margin: 0 0 40px; padding: 28px; background: var(--white); border: 1px solid var(--border); border-radius: 20px; }
@@ -439,9 +439,9 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .quick-picks .qp-row a.qp-name { align-self: flex-start; padding: 0; background: none; font-size: 1.06rem; font-weight: 700; color: var(--green); }
 .quick-picks .qp-row a.qp-name:hover { background: none; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .quick-picks .qp-meta { font-size: 0.88rem; color: var(--muted); }
-.quick-picks .qp-price { font-weight: 700; font-size: 1rem; color: var(--text); font-variant-numeric: tabular-nums; }
-.post-body .qp-row a.qp-btn, .bean-shortlist a.sl-buy, .post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--text); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
-.post-body .qp-row a.qp-btn:hover, .bean-shortlist a.sl-buy:hover, .post-body .pick-btn:hover { background: var(--orange-dark); color: var(--text); }
+.quick-picks .qp-price { font-weight: 700; font-size: 1rem; color: var(--green); font-variant-numeric: tabular-nums; }
+.post-body .qp-row a.qp-btn, .bean-shortlist a.sl-buy, .post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--white); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
+.post-body .qp-row a.qp-btn:hover, .bean-shortlist a.sl-buy:hover, .post-body .pick-btn:hover { background: var(--orange-dark); color: var(--white); }
 .post-body a:focus-visible, .post-body summary:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .quick-picks .qp-note { margin: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
 
@@ -452,11 +452,12 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pick-img.is-empty { display: none; }
 .pick-card:has(.is-empty) { grid-template-columns: minmax(0, 1fr); }
-.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; }
+.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; color: var(--green); }
+.post-body .pick-notes strong { color: var(--green); }
 .pick-specs { margin: 14px 0 18px; font-size: 0.92rem; line-height: 1.5; }
 .pick-specs > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
-.pick-specs dt { color: var(--muted); }
-.pick-specs dd { color: var(--text); font-weight: 600; }
+.pick-specs dt { color: var(--green); }
+.pick-specs dd { color: var(--green); font-weight: 600; }
 .pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .post-body .see-also { font-size: 0.96rem; color: var(--muted); }
 
@@ -488,7 +489,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
   .bean-shortlist td:nth-child(2) { grid-column: 2 / -1; grid-row: 1; }
   .bean-shortlist td:nth-child(2) a { display: inline-block; font-size: 1.02rem; line-height: 1.35; text-decoration: none; }
   .bean-shortlist td:nth-child(3) { grid-column: 2; grid-row: 2; }
-  .bean-shortlist td:nth-child(4) { grid-column: 2; grid-row: 3; color: var(--muted); font-size: 0.88rem; }
+  .bean-shortlist td:nth-child(4) { grid-column: 2; grid-row: 3; font-size: 0.88rem; }
   .bean-shortlist td:last-child { grid-column: 3; grid-row: 2 / 4; align-self: end; }
   .bean-shortlist a.sl-buy { min-height: 44px; padding: 8px 18px; font-size: 0.92rem; }
   .quick-picks { padding: 22px 18px; }

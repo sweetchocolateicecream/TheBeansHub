@@ -318,8 +318,8 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
 /* ── BEANS TO TRY (pick cards, copied from /posts/best-coffee-beans-malaysia) ── */
-.post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--text); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
-.post-body .pick-btn:hover { background: var(--orange-dark); color: var(--text); }
+.post-body .pick-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; background: var(--orange); color: var(--white); border-radius: 10px; font-size: 0.92rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background 0.18s; }
+.post-body .pick-btn:hover { background: var(--orange-dark); color: var(--white); }
 .post-body .pick-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .post-body h3:has(+ .pick-card) { font-size: 1.28rem; line-height: 1.3; color: var(--green); margin: 36px 0 14px; text-wrap: balance; }
 .pick-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 0 24px; padding: 20px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; }
@@ -327,11 +327,12 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pick-img.is-empty { display: none; }
 .pick-card:has(.is-empty) { grid-template-columns: minmax(0, 1fr); }
-.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; }
+.post-body .pick-notes { margin: 0 0 8px; font-size: 1rem; line-height: 1.55; color: var(--green); }
+.post-body .pick-notes strong { color: var(--green); }
 .pick-specs { margin: 14px 0 18px; font-size: 0.92rem; line-height: 1.5; }
 .pick-specs > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
-.pick-specs dt { color: var(--muted); }
-.pick-specs dd { color: var(--text); font-weight: 600; }
+.pick-specs dt { color: var(--green); }
+.pick-specs dd { color: var(--green); font-weight: 600; }
 .pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .post-body .see-also { font-size: 0.96rem; color: var(--muted); }
 @media (max-width: 600px) {
