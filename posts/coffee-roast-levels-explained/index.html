@@ -260,7 +260,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 @media (max-width: 768px) { .next-card { grid-template-columns: 1fr; } .next-card-img { min-height: 220px; } .next-card-body { padding: 36px 24px; } }
 
 /* MORE POSTS */
-.more-posts { background: var(--cream); border-top: 1px solid var(--border); padding: 64px 24px; margin-top: 48px; }
+.more-posts { background: var(--cream); border-top: 1px solid var(--border); padding: 64px 24px clamp(56px, 6vw, 80px); margin-top: 48px; }
 .more-posts-inner { max-width: 1100px; margin: 0 auto; }
 .more-posts h2 { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: 1.4rem; color: var(--green); margin-bottom: 32px; }
 .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -277,7 +277,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
   .post-hero { padding: 108px 20px 24px; }
   .hero-figure { padding: 0 16px; }
   .post-layout { padding: 40px 20px; }
-  .more-posts { padding: 48px 20px; }
+  .more-posts { padding: 48px 20px 56px; }
   .more-grid { grid-template-columns: 1fr; }
 }
 

@@ -667,97 +667,6 @@
       background: radial-gradient(circle at 30% 40%, rgba(253, 161, 29, 0.15), transparent 60%);
     }
 
-    /* ── NEWSLETTER ── */
-    .newsletter-section {
-      background: #296241;
-      padding: 80px 48px;
-      text-align: center;
-    }
-
-    .newsletter-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .newsletter-title {
-      font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
-      font-weight: var(--display-weight, 700);
-      font-stretch: var(--display-stretch, 100%);
-      text-transform: var(--display-transform, none);
-      letter-spacing: var(--display-tracking, -0.02em);
-      line-height: var(--display-leading, 1.05);
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      color: var(--cream);
-      margin-bottom: 12px;
-    }
-
-    .newsletter-sub {
-      color: rgba(253,246,236,0.75);
-      font-size: 0.92rem;
-      font-weight: 300;
-      margin-bottom: 32px;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.7;
-    }
-
-    .newsletter-form {
-      display: flex;
-      gap: 10px;
-      max-width: 460px;
-      margin: 0 auto;
-    }
-
-    .newsletter-input {
-      flex: 1;
-      padding: 13px 18px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(221, 213, 196, 0.25);
-      background: rgba(255, 255, 255, 0.07);
-      color: white;
-      font-family: "Outfit", sans-serif;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .newsletter-input::placeholder {
-      color: rgba(196, 180, 154, 0.5);
-    }
-
-    .newsletter-input:focus {
-      border-color: var(--accent);
-    }
-
-    .newsletter-btn {
-      padding: 13px 24px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-family: "Outfit", sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-
-    .newsletter-btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .newsletter-note {
-      margin-top: 12px;
-      font-size: 0.72rem;
-      color: rgba(196, 180, 154, 0.5);
-    }
-
     /* ── FOOTER ── */
 
 
@@ -804,7 +713,6 @@
       .taste-section,
       .featured-section,
       .teaser-section,
-      .newsletter-section,
       .stats-section {
         padding: 56px 20px;
       }
@@ -851,10 +759,6 @@
       .teaser-visual {
         width: 100%;
         height: 200px;
-      }
-
-      .newsletter-form {
-        flex-direction: column;
       }
 
 
@@ -907,128 +811,9 @@
       line-height: 1.7;
     }
 
-    /* SUBSCRIPTION FORM */
-    .sub-section {
-      background: #296241;
-      padding: 72px 48px;
-      text-align: center;
-    }
-
-    .sub-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .sub-title {
-      font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
-      font-weight: var(--display-weight, 700);
-      font-stretch: var(--display-stretch, 100%);
-      text-transform: var(--display-transform, none);
-      letter-spacing: var(--display-tracking, -0.02em);
-      line-height: var(--display-leading, 1.05);
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      color: var(--cream);
-      margin-bottom: 10px;
-    }
-
-    .sub-desc {
-      color: rgba(253,246,236,0.75);
-      font-size: 0.9rem;
-      font-weight: 300;
-      max-width: 460px;
-      margin: 0 auto 28px;
-      line-height: 1.7;
-    }
-
-    .sub-form {
-      display: flex;
-      gap: 10px;
-      max-width: 500px;
-      margin: 0 auto;
-      flex-wrap: wrap;
-    }
-
-    .sub-name,
-    .sub-email {
-      flex: 1;
-      min-width: 160px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(221, 213, 196, 0.25);
-      background: rgba(255, 255, 255, 0.07);
-      color: white;
-      font-family: "Outfit", sans-serif;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .sub-name::placeholder,
-    .sub-email::placeholder {
-      color: rgba(196, 180, 154, 0.5);
-    }
-
-    .sub-name:focus,
-    .sub-email:focus {
-      border-color: var(--accent);
-    }
-
-    .sub-btn {
-      padding: 12px 24px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-family: "Outfit", sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-
-    .sub-btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .sub-btn:disabled {
-      opacity: 0.7;
-      cursor: default;
-    }
-
-    .sub-msg {
-      display: none;
-      margin-top: 14px;
-      color: #A8D5A2;
-      font-size: 0.82rem;
-    }
-
-    .sub-note {
-      margin-top: 12px;
-      font-size: 0.72rem;
-      color: rgba(196, 180, 154, 0.45);
-    }
-
     @media (max-width: 768px) {
       .page-hero {
         padding: 138px 20px 48px;
-      }
-
-      .sub-section {
-        padding: 56px 20px;
-      }
-
-      .sub-form {
-        flex-direction: column;
-      }
-
-      .sub-name,
-      .sub-email {
-        min-width: 100%;
       }
     }
   
@@ -1373,8 +1158,7 @@
 </div>
 <div class="faq-item">
 <h4>How often is the catalogue updated?</h4>
-<p>We add new beans and roasters regularly. Subscribe to our newsletter to get notified when new listings go
-          live.</p>
+<p>We add new beans and roasters regularly. Take our <a href="/find-your-beans" style="color:inherit">taste quiz</a> and tick the box at the end, and we'll email you new beans that match your taste.</p>
 </div>
 <div class="faq-item">
 <h4>I found wrong information about a bean. What should I do?</h4>
@@ -1383,20 +1167,10 @@
 </div>
 </div>
 </section>
-<!-- SUBSCRIPTION -->
-<section class="sub-section">
-<div class="sub-eyebrow" data-anim="up">While You're Here</div>
-<div class="sub-title" data-anim="split" data-anim-stagger="0.055">Don't miss a single bean.</div>
-<p class="sub-desc" data-anim="up" data-anim-delay="0.15">New listings, roaster features, and the occasional brewing tip — dropped into your inbox
-      monthly. Pop your name and email below and we'll take care of the rest.</p>
-<div class="sub-form" data-anim="up" data-anim-delay="0.25" id="contactSub">
-<input class="sub-name" placeholder="Your first name 👋" type="text"/>
-<input class="sub-email" placeholder="Your email address" type="email"/>
-<button class="sub-btn" onclick="handleSubscribe('contactSub')">Count me in →</button>
+<!-- TASTE QUIZ -->
+<div class="tbh-iq-page" style="padding-top:8px">
+<!--#include virtual="/partials/quiz-inline.html" -->
 </div>
-<p class="sub-msg">🎉 Welcome to the club! We'll be in touch soon.</p>
-<p class="sub-note">No spam. Just good coffee, straight to your inbox.</p>
-</section>
 <!-- FOOTER -->
 <!-- FOOTER -->
 <!--#include virtual="/partials/footer.html" -->
@@ -1409,34 +1183,6 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    function handleSubscribe(formId) {
-      var form = document.getElementById(formId);
-      var nameEl = form.querySelector('.sub-name');
-      var emailEl = form.querySelector('.sub-email');
-      var btn = form.querySelector('.sub-btn');
-      var name = nameEl.value.trim();
-      var email = emailEl.value.trim();
-      nameEl.style.borderColor = '';
-      emailEl.style.borderColor = '';
-      if (!name) { nameEl.style.borderColor = '#e85d4a'; return; }
-      if (!email.includes('@')) { emailEl.style.borderColor = '#e85d4a'; return; }
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      function failed() { btn.textContent = 'Try again'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'contact-newsletter' }); }
-      fetch('https://formspree.io/f/mnjbkkaj', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: name, email: email, source: 'contact-newsletter' })
-      }).then(function (res) {
-        if (!res.ok) { failed(); return; }
-        btn.textContent = '✓ You\'re in!';
-        gtag('event', 'email_submit', { form_source: 'contact-newsletter' });
-        nameEl.disabled = true;
-        emailEl.disabled = true;
-        document.querySelector('.sub-msg').style.display = 'block';
-      }).catch(failed);
-    }
   </script>
 <script>
     function submitContact() {

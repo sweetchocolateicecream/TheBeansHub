@@ -1077,81 +1077,6 @@
       color: var(--green);
     }
 
-    /* ── NEWSLETTER STRIP ── */
-    .newsletter-strip {
-      background: var(--green);
-      border-radius: 24px;
-      padding: 48px 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-      margin-top: 72px;
-      margin-bottom: 72px;
-    }
-
-    .newsletter-strip-text h3 {
-      font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
-      font-weight: var(--display-weight, 700);
-      font-stretch: var(--display-stretch, 100%);
-      text-transform: var(--display-transform, none);
-      letter-spacing: var(--display-tracking, -0.02em);
-      line-height: var(--display-leading, 1.05);
-      font-size: 1.5rem;
-      color: #FDF6EC;
-      margin-bottom: 8px;
-    }
-
-    .newsletter-strip-text p {
-      font-size: 0.92rem;
-      color: rgba(253, 246, 236, 0.78);
-    }
-
-    .newsletter-strip-form {
-      display: flex;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .newsletter-strip-input {
-      padding: 13px 18px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(253, 246, 236, 0.25);
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      font-family: "Outfit", sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-      width: 240px;
-      transition: border-color 0.2s;
-    }
-
-    .newsletter-strip-input::placeholder {
-      color: rgba(253, 246, 236, 0.45);
-    }
-
-    .newsletter-strip-input:focus {
-      border-color: var(--orange);
-    }
-
-    .newsletter-strip-btn {
-      padding: 13px 24px;
-      background: var(--orange);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-family: "Outfit", sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-
-    .newsletter-strip-btn:hover {
-      background: var(--orange-dark);
-    }
-
     /* ── EMPTY STATE ── */
     .empty-state {
       text-align: center;
@@ -1289,21 +1214,6 @@
 
       .cat-title {
         font-size: 1.4rem;
-      }
-
-      .newsletter-strip {
-        flex-direction: column;
-        gap: 22px;
-        padding: 36px 24px;
-      }
-
-      .newsletter-strip-form {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .newsletter-strip-input {
-        width: 100%;
       }
 
       .search-row {
@@ -2141,19 +2051,12 @@
 
     </div>
 
-    <!-- NEWSLETTER -->
-    <div class="newsletter-strip">
-      <div class="newsletter-strip-text">
-        <h3>New posts, straight to your inbox.</h3>
-        <p>We don't have the resources to send you coffee updates via email right now. When we do, you'll be the first to know.</p>
-      </div>
-      <div class="newsletter-strip-form">
-        <input class="newsletter-strip-input" id="libEmail" placeholder="Your email address" type="email" />
-        <button class="newsletter-strip-btn" onclick="handleLibSub()">Subscribe →</button>
-      </div>
-    </div>
-
   </div><!-- /page-wrap -->
+
+  <!-- TASTE QUIZ -->
+<div class="tbh-iq-page" style="padding-top:24px">
+<!--#include virtual="/partials/quiz-inline.html" -->
+</div>
 
   <!-- FOOTER -->
   <!--#include virtual="/partials/footer.html" -->
@@ -2210,30 +2113,6 @@
       entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Newsletter
-    function handleLibSub() {
-      const email = document.getElementById('libEmail');
-      const btn = document.querySelector('.newsletter-strip-btn');
-      if (!email.value.includes('@')) { email.style.borderColor = '#e85d4a'; return; }
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      fetch('https://formspree.io/f/mnjbkkaj', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: email.value, source: 'library' })
-      }).then(function (res) {
-        if (res.ok) {
-          btn.textContent = 'You are in!';
-          gtag('event', 'email_submit', { form_source: 'library' });
-          email.disabled = true;
-        } else {
-          btn.textContent = 'Try again';
-          btn.disabled = false;
-          gtag('event', 'email_error', { form_source: 'library' });
-        }
-      }).catch(function () { btn.textContent = 'Network error'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'library' }); });
-    }
   </script>
 
 </body>

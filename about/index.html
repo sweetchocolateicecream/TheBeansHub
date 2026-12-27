@@ -503,51 +503,6 @@ color: var(--green);
 
   .faq-a p { padding: 0 44px 24px 4px; font-size: 0.93rem; color: var(--text-muted); line-height: 1.8; font-weight: 300; }
 
-  /* ── SUBSCRIPTION ── */
-  .sub-section {
-    background: linear-gradient(135deg, var(--green) 0%, #1d4a30 100%);
-    padding: 90px 48px; text-align: center;
-  }
-
-  .sub-title {
-    font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
-    font-weight: var(--display-weight, 700);
-    font-stretch: var(--display-stretch, 100%);
-    text-transform: var(--display-transform, none);
-    letter-spacing: var(--display-tracking, -0.02em);
-    line-height: var(--display-leading, 1.05);
-    font-size: clamp(1.4rem, 2.5vw, 2rem);
-    color: var(--cream);margin-bottom: 10px;
-  }
-
-  .sub-desc {
-    color: rgba(253,246,236,0.75); font-size: 0.92rem; font-weight: 300;
-    max-width: 460px; margin: 0 auto 28px; line-height: 1.7;
-  }
-
-  .sub-form { display: flex; gap: 10px; max-width: 500px; margin: 0 auto; flex-wrap: wrap; }
-
-  .sub-name, .sub-email {
-    flex: 1; min-width: 160px; padding: 12px 16px; border-radius: 10px;
-    border: 1.5px solid rgba(221,213,196,0.25); background: rgba(255,255,255,0.07);
-    color: white; font-family: "Outfit", sans-serif; font-size: 0.88rem;
-    outline: none; transition: border-color 0.2s;
-  }
-
-  .sub-name::placeholder, .sub-email::placeholder { color: rgba(196,180,154,0.5); }
-  .sub-name:focus, .sub-email:focus { border-color: var(--accent); }
-
-  .sub-btn {
-    padding: 12px 24px; background: var(--accent); color: white; border: none;
-    border-radius: 10px; font-family: "Outfit", sans-serif; font-size: 0.88rem;
-    font-weight: 700; cursor: pointer; transition: background 0.2s; white-space: nowrap;
-  }
-
-  .sub-btn:hover { background: var(--accent-hover); }
-  .sub-btn:disabled { opacity: 0.7; cursor: default; }
-  .sub-msg { display: none; margin-top: 14px; color: #A8D5A2; font-size: 0.82rem; }
-  .sub-note { margin-top: 12px; font-size: 0.72rem; color: rgba(196,180,154,0.45); }
-
   /* ── REVEAL ── */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -565,15 +520,12 @@ color: var(--green);
     .story-sticky { position: static; }
     .how-section, .faq-section, .roasters-section { padding: 64px 20px; }
     .stats-section { padding: 64px 20px; }
-    .sub-section { padding: 64px 20px; }
     .how-row { grid-template-columns: 1fr; gap: 14px; padding: 34px 0; }
     .how-num { font-size: 1.8rem; }
     .how-row img { display: none; }
     .stats-title { max-width: none; margin-bottom: 44px; }
     .stats-grid { grid-template-columns: 1fr; gap: 28px; }
     .stat-item:nth-child(even) { margin-top: 0; }
-    .sub-form { flex-direction: column; }
-    .sub-name, .sub-email { min-width: 100%; }
   }
 </style>
 
@@ -734,19 +686,10 @@ color: var(--green);
   </div>
 </section>
 
-<!-- SUBSCRIPTION -->
-<section class="sub-section">
-  <div class="section-label" data-anim="up" style="color:var(--accent)">Join the Community</div>
-  <div class="sub-title" data-anim="split" data-anim-stagger="0.055">Your next favourite coffee is out there.</div>
-  <p class="sub-desc" data-anim="up" data-anim-delay="0.15">New beans, roaster spotlights and brewing tips — straight to your inbox. No spam, just good coffee.</p>
-  <div class="sub-form" data-anim="up" data-anim-delay="0.25" id="aboutSub">
-    <input class="sub-name" placeholder="Your first name 👋" type="text">
-    <input class="sub-email" placeholder="Your email address" type="email">
-    <button class="sub-btn" onclick="handleSubscribe('aboutSub')">Count me in →</button>
-  </div>
-  <p class="sub-msg">🎉 Welcome to the club! We'll be in touch soon.</p>
-  <p class="sub-note">No spam. Just good coffee, straight to your inbox.</p>
-</section>
+<!-- TASTE QUIZ -->
+<div class="tbh-iq-page">
+<!--#include virtual="/partials/quiz-inline.html" -->
+</div>
 
 <!-- FOOTER -->
 <!--#include virtual="/partials/footer.html" -->
@@ -876,35 +819,6 @@ color: var(--green);
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(function (el) { revealObs.observe(el); });
 })();
-
-/* ── NEWSLETTER (kept global for onclick) ── */
-function handleSubscribe(formId) {
-  var form = document.getElementById(formId);
-  var nameEl = form.querySelector('.sub-name');
-  var emailEl = form.querySelector('.sub-email');
-  var btn = form.querySelector('.sub-btn');
-  var name = nameEl.value.trim();
-  var email = emailEl.value.trim();
-  nameEl.style.borderColor = '';
-  emailEl.style.borderColor = '';
-  if (!name) { nameEl.style.borderColor = '#e85d4a'; return; }
-  if (!email.includes('@')) { emailEl.style.borderColor = '#e85d4a'; return; }
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-  function failed() { btn.textContent = 'Try again'; btn.disabled = false; gtag('event', 'email_error', { form_source: 'about' }); }
-  fetch('https://formspree.io/f/mnjbkkaj', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ name: name, email: email, source: 'about' })
-  }).then(function (res) {
-    if (!res.ok) { failed(); return; }
-    btn.textContent = '✓ You\'re in!';
-    gtag('event', 'email_submit', { form_source: 'about' });
-    nameEl.disabled = true;
-    emailEl.disabled = true;
-    document.querySelector('.sub-msg').style.display = 'block';
-  }).catch(failed);
-}
 </script>
 </body>
 </html>

@@ -204,6 +204,9 @@
     }
   }
 
+  // The quiz is offered once per page: no slide-in where a quiz block already sits
+  // (partials/quiz-inline.html, or the quiz section on the homepage).
+  if (document.querySelector('.tbh-iq, .quiz-cta-section')) { return; }
   if (isExcluded() || suppressed()) { return; }
 
   var card = null, timer = null, shown = false, closing = false;
@@ -249,9 +252,6 @@
     shown = true;
     teardownTriggers();
     if (suppressed()) { return; }   // another tab may have set the flag meanwhile
-    if (window.tbhInlineQuizSeen) { return; }   // the page already offered the quiz (partials/quiz-inline.html)
-    var inline = document.querySelector('.tbh-iq');   // or is showing it right now
-    if (inline && inline.getBoundingClientRect().top < window.innerHeight) { return; }
 
     card = document.createElement('aside');
     card.className = 'tbh-qp';
