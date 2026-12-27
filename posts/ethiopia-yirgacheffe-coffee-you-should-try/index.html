@@ -46,7 +46,7 @@
   --text: #1a2e1f; --muted: #5a6e5a;
 }
 html { scroll-behavior: smooth; }
-body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(--green); overflow-x: hidden; }
 
 /* ── READING PROGRESS BAR (slim, MindMarket-inspired, brand-coloured) ── */
 .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--orange); z-index: 200; transition: width 0.08s linear; }
@@ -74,14 +74,14 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
    ══════════════════════════════════════════════════ */
 .post-hero { padding: 172px 24px 76px; background: var(--cream); text-align: center; }
 .post-hero-inner { max-width: 960px; margin: 0 auto; will-change: opacity, transform; }
-.hero-breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; color: var(--muted); margin-bottom: 26px; }
-.hero-breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.hero-breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; color: var(--green); margin-bottom: 26px; }
+.hero-breadcrumb a { color: var(--green); text-decoration: none; transition: color 0.2s; }
 .hero-breadcrumb a:hover { color: var(--green); }
-.hero-breadcrumb span { color: var(--border); }
+.hero-breadcrumb span { color: var(--green); }
 .hero-pills { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; }
 .hero-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 30px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--white); color: var(--green); border: 1px solid var(--border); }
 .post-hero h1 { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: clamp(2.4rem, 5.8vw, 4.4rem); color: var(--green); max-width: 16ch; margin: 0 auto 28px; }
-.hero-meta { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 0.86rem; color: var(--muted); }
+.hero-meta { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 0.86rem; color: var(--green); }
 .hero-meta-dot { width: 3px; height: 3px; background: var(--muted); border-radius: 50%; opacity: 0.6; }
 
 /* Full-width rounded hero image with overlaid pills (MindMarket signature) */
@@ -96,25 +96,25 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 
 /* Left rail */
 .post-rail { order: -1; }
-.rail-back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--green); text-decoration: none; background: var(--white); border: 1px solid var(--border); border-radius: 30px; padding: 8px 18px 8px 14px; transition: all 0.2s; }
+.rail-back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; color: var(--green); text-decoration: none; background: var(--white); border: 1px solid var(--border); border-radius: 30px; padding: 8px 18px 8px 14px; transition: all 0.2s; }
 .rail-back:hover { color: var(--orange-dark); border-color: var(--orange); }
-.rail-title { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text); line-height: 1.35; margin: 20px 0 6px; }
-.rail-date { font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
-.rail-toc-title { font-size: 0.62rem; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 10px; padding-top: 18px; border-top: 1px solid var(--border); }
+.rail-title { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--green); line-height: 1.35; margin: 20px 0 6px; }
+.rail-date { font-size: 0.8rem; color: var(--green); margin-bottom: 20px; }
+.rail-toc-title { font-size: 0.62rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 10px; padding-top: 18px; border-top: 1px solid var(--border); }
 .toc-nav { display: flex; flex-direction: column; gap: 1px; }
 #tocDesktop { display: none; } /* desktop-only TOC; the <details> handles mobile */
-.toc-link { display: block; font-size: 0.82rem; color: var(--muted); text-decoration: none; font-weight: 500; padding: 7px 10px; border-radius: 6px; border-left: 2px solid transparent; line-height: 1.45; transition: all 0.15s; overflow-wrap: anywhere; }
-.toc-link:hover { color: var(--text); background: var(--tag-bg); }
+.toc-link { display: block; font-size: 0.82rem; color: var(--green); text-decoration: none; font-weight: 400; padding: 7px 10px; border-radius: 6px; border-left: 2px solid transparent; line-height: 1.45; transition: all 0.15s; overflow-wrap: anywhere; }
+.toc-link:hover { color: var(--green); background: var(--tag-bg); }
 .toc-link.active { color: var(--green); font-weight: 700; border-left-color: var(--orange); background: rgba(41,98,65,0.05); }
 
 /* SHARE PANEL (sidebar, below the TOC) */
 .share-panel { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-.share-title { font-size: 0.62rem; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px; }
+.share-title { font-size: 0.62rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px; }
 .share-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .share-btn { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--green); color: var(--cream); border: none; padding: 0; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.2s; }
 .share-btn:hover { background: var(--orange); color: #fff; transform: translateY(-2px); }
 .share-btn svg { width: 17px; height: 17px; fill: currentColor; display: block; }
-.share-toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--green); color: var(--cream); padding: 11px 22px; border-radius: 30px; font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: 300; box-shadow: 0 10px 30px rgba(41,98,65,0.25); }
+.share-toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--green); color: var(--cream); padding: 11px 22px; border-radius: 30px; font-size: 0.86rem; font-weight: 400; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: 300; box-shadow: 0 10px 30px rgba(41,98,65,0.25); }
 .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* Desktop: two columns, rail sticky on the LEFT */
@@ -129,34 +129,34 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .rail-mobile-toggle { display: none; }
 @media (max-width: 999px) {
   .post-rail details { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 4px 16px 14px; margin-top: 16px; }
-  .post-rail summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--orange); }
+  .post-rail summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--green); }
   .post-rail summary::-webkit-details-marker { display: none; }
-  .post-rail summary::after { content: '\25BE'; color: var(--muted); transition: transform 0.2s; }
+  .post-rail summary::after { content: '\25BE'; color: var(--green); transition: transform 0.2s; }
   .post-rail details[open] summary::after { transform: rotate(180deg); }
   .rail-toc-title { display: none; }
 }
 
 /* ── ARTICLE TYPOGRAPHY ── */
-.post-body .lead { font-size: 1.18rem; line-height: 1.7; color: var(--text); margin-bottom: 40px; }
+.post-body .lead { font-size: 1.18rem; line-height: 1.7; color: var(--green); margin-bottom: 40px; }
 .post-body h2 { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--green); margin: 8px 0 6px; }
-.post-body .thesis { font-family: "Outfit", sans-serif; font-size: 1.22rem; font-weight: 600; color: var(--text); line-height: 1.4; margin: 0 0 24px; }
-.post-body h3 { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 30px 0 12px; }
-.post-body p { font-size: 1.02rem; line-height: 1.85; color: #2a3a2a; margin-bottom: 22px; }
+.post-body .thesis { font-family: "Outfit", sans-serif; font-size: 1.22rem; font-weight: 400; color: var(--green); line-height: 1.4; margin: 0 0 24px; }
+.post-body h3 { font-family: "Outfit", sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--green); margin: 30px 0 12px; }
+.post-body p { font-size: 1.02rem; line-height: 1.85; color: var(--green); margin-bottom: 22px; }
 .post-body ul, .post-body ol { padding-left: 22px; margin-bottom: 22px; }
-.post-body li { font-size: 1.02rem; line-height: 1.8; color: #2a3a2a; margin-bottom: 8px; }
-.post-body strong { font-weight: 700; color: var(--text); }
-.post-body em { font-style: italic; color: var(--muted); }
+.post-body li { font-size: 1.02rem; line-height: 1.8; color: var(--green); margin-bottom: 8px; }
+.post-body strong { font-weight: 700; color: var(--green); }
+.post-body em { font-style: italic; color: var(--green); }
 
 /* Inline links styled as subtle highlight pills (MindMarket pattern) */
-.post-body p a, .post-body li a { color: var(--green); font-weight: 600; text-decoration: none; background: var(--tag-bg); padding: 1px 7px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: all 0.18s; }
-.post-body p a:hover, .post-body li a:hover { background: var(--orange); color: var(--white); }
+.post-body p a:where(:not(.pill-btn)), .post-body li a:where(:not(.pill-btn)) { color: var(--green); font-weight: 400; text-decoration: none; background: var(--tag-bg); padding: 1px 7px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: all 0.18s; }
+.post-body p a:where(:not(.pill-btn)):hover, .post-body li a:where(:not(.pill-btn)):hover { background: var(--orange); color: var(--white); }
 
 /* Section divider — hairline rule between acts */
 .section-rule { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
 
 /* PULL-QUOTE (MindMarket signature) */
 .pullquote { margin: 40px 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--orange); }
-.pullquote p { font-size: 1.35rem; line-height: 1.5; font-weight: 600; font-style: italic; color: var(--green); margin: 0; }
+.pullquote p { font-size: 1.35rem; line-height: 1.5; font-weight: 400; font-style: italic; color: var(--green); margin: 0; }
 
 /* INFO CARD */
 .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px 26px; margin: 22px 0; }
@@ -166,7 +166,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 /* CTA BLOCK (MindMarket "Planning a study?" pattern) */
 .cta-block { margin: 48px 0; }
 .cta-block h2 { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--green); margin-bottom: 14px; }
-.cta-block p { font-size: 1.05rem; line-height: 1.7; color: #2a3a2a; margin-bottom: 20px; }
+.cta-block p { font-size: 1.05rem; line-height: 1.7; color: var(--green); margin-bottom: 20px; }
 .pill-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--orange); color: var(--white); font-weight: 700; font-size: 0.95rem; text-decoration: none; padding: 12px 14px 12px 24px; border-radius: 40px; transition: background 0.2s, transform 0.2s; }
 .pill-btn:hover { background: var(--orange-dark); transform: translateX(2px); }
 .pill-btn .pill-ico { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.22); font-size: 1rem; }
@@ -174,16 +174,16 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 /* FAQ ACCORDION (MindMarket rounded cards + toggle) */
 .faq-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
 .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-.faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; font-weight: 700; font-size: 1rem; color: var(--text); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; font-weight: 700; font-size: 1rem; color: var(--green); }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--orange); line-height: 1; flex-shrink: 0; transition: transform 0.2s; }
 .faq-item[open] summary::after { content: '\2212'; }
 .faq-item .faq-a { padding: 0 22px 20px; }
-.faq-item .faq-a p { font-size: 0.98rem; line-height: 1.8; color: #2a3a2a; margin: 0; }
+.faq-item .faq-a p { font-size: 0.98rem; line-height: 1.8; color: var(--green); margin: 0; }
 
 /* TAG ROW */
 .post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 0; }
-.post-tag { padding: 5px 14px; background: var(--tag-bg); color: var(--muted); border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+.post-tag { padding: 5px 14px; background: var(--tag-bg); color: var(--green); border-radius: 20px; font-size: 0.75rem; font-weight: 400; }
 
 /* NEXT ARTICLE — MindMarket split card */
 .next-article { max-width: 1240px; margin: 24px auto 0; padding: 0 24px; }
@@ -192,20 +192,20 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .next-card-img { position: relative; min-height: 300px; }
 .next-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .next-card-body { padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--cream); }
-.next-card-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.next-card-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 16px; }
 .next-card-title { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: clamp(1.2rem, 1.8vw, 1.7rem); color: var(--green); margin-bottom: 24px; }
 @media (max-width: 768px) { .next-card { grid-template-columns: 1fr; } .next-card-img { min-height: 220px; } .next-card-body { padding: 36px 24px; } }
 
 /* MORE POSTS */
 .more-posts { background: var(--cream); border-top: 1px solid var(--border); padding: 64px 24px; margin-top: 48px; }
 .more-posts-inner { max-width: 1100px; margin: 0 auto; }
-.more-posts h2 { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: 1.4rem; color: var(--text); margin-bottom: 32px; }
+.more-posts h2 { font-family: var(--font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif); font-weight: var(--display-weight, 700); font-stretch: var(--display-stretch, 100%); text-transform: var(--display-transform, none); letter-spacing: var(--display-tracking, -0.02em); line-height: var(--display-leading, 1.05); font-size: 1.4rem; color: var(--green); margin-bottom: 32px; }
 .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .more-card { background: var(--white); border-radius: 14px; border: 1px solid var(--border); padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; }
 .more-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(41,98,65,0.1); }
 .more-card-emoji { font-size: 2rem; }
-.more-card h3 { font-family: "Outfit", sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.4; }
-.more-card-meta { font-size: 0.72rem; color: var(--muted); margin-top: auto; }
+.more-card h3 { font-family: "Outfit", sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--green); line-height: 1.4; }
+.more-card-meta { font-size: 0.72rem; color: var(--green); margin-top: auto; }
 
 @media (max-width: 768px) {
   .site-nav { padding: 0 20px; }
@@ -245,7 +245,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .callout p { margin: 0; font-size: 0.95rem; line-height: 1.7; }
 .callout-title { font-weight: 700; color: var(--green); margin-bottom: 6px !important; font-size: 0.8rem !important; text-transform: uppercase; letter-spacing: 0.08em; }
 .post-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 28px 0 0; border-top: 1px solid var(--border); margin-top: 40px; }
-.post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--green); transition: color 0.2s; }
+.post-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 700; color: var(--green); transition: color 0.2s; }
 .post-nav a:hover { color: var(--orange); }
 .post-banner { background: var(--green-light); display: flex; align-items: center; justify-content: center; height: 220px; font-size: 7rem; border-radius: 20px; margin: 8px 0 24px; }
 
@@ -256,19 +256,35 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 .bean-shop-img { width: 100%; height: 170px; object-fit: cover; background: var(--cream); display: block; }
 .bean-shop-imgph { width: 100%; height: 170px; background: linear-gradient(135deg, #f0ebe0 0%, #DDD0BC 100%); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
 .bean-shop-body { padding: 15px 16px 8px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.bean-shop-brand { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
+.bean-shop-brand { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
 .bean-shop-name { font-family: "Outfit", sans-serif; font-size: 1rem; font-weight: 700; color: var(--green); line-height: 1.3; margin: 0; }
 .bean-shop-meta { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 1px; }
-.bean-shop-meta span { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+.bean-shop-meta span { font-size: 0.72rem; color: var(--green); font-weight: 400; }
 .bean-shop-notes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-.bean-shop-notes .note-tag { padding: 2px 9px; background: var(--tag-bg); color: var(--green); border-radius: 10px; font-size: 0.68rem; font-weight: 500; }
+.bean-shop-notes .note-tag { padding: 2px 9px; background: var(--tag-bg); color: var(--green); border-radius: 10px; font-size: 0.68rem; font-weight: 400; }
 .bean-shop-foot { padding: 11px 16px 15px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); margin-top: auto; }
 .bean-shop-price { font-size: 1.05rem; font-weight: 700; color: var(--green); }
-.bean-shop-price small { font-size: 0.68rem; color: var(--muted); font-weight: 400; }
-.bean-shop-buy { padding: 8px 15px; background: var(--orange); color: #fff; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 0.2s, transform 0.15s; }
+.bean-shop-price small { font-size: 0.68rem; color: var(--green); font-weight: 400; }
+.bean-shop-buy { padding: 8px 15px; background: var(--orange); color: #fff; border-radius: 8px; font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 0.2s, transform 0.15s; }
 .bean-shop-buy:hover { background: var(--orange-dark); transform: translateY(-1px); }
 @media (max-width: 900px) { .bean-shop-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .bean-shop-grid { grid-template-columns: 1fr; } }
+/* one text style: see apply-text-style.py */
+.post-body h2 { font-size: clamp(1.5rem, 2.4vw, 1.75rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+.post-body > h3 { font-size: 1.28rem; line-height: 1.3; }
+.post-body p a:where(:not(.pill-btn)), .post-body li a:where(:not(.pill-btn)) { font-weight: inherit; }
+.post-body .local-table td:nth-child(3) { font-weight: 700; }
+.post-body .local-table th { background: var(--green); color: var(--cream); font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+.post-body table:not(.price-table):not(.local-table):not([role]) { width: 100%; margin: 22px 0; border-collapse: collapse; background: var(--white); font-size: 0.95rem; line-height: 1.5; }
+.post-body table:not(.price-table):not(.local-table):not([role]) th { padding: 10px 14px; background: var(--green); color: var(--cream); font-weight: 700; text-align: left; }
+.post-body table:not(.price-table):not(.local-table):not([role]) td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+@media (max-width: 640px) { .post-body table:not(.price-table):not(.local-table):not([role]) { display: block; overflow-x: auto; } }
+.post-divider, .section-break { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+.post-divider + .section-rule, .section-break + .section-rule, .section-rule + .post-divider, .section-type-label + .section-rule { display: none; }
+.post-body em { color: inherit; }
+.post-body td:first-child { font-weight: 700; }
+.post-body .bean-taste-notes span { font-weight: 700; }
+.post-body .bean-taste-notes strong { font-weight: 400; }
 </style>
 
 </meta>
@@ -317,7 +333,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
   "description": "Ethiopia Yirgacheffe is the benchmark for floral, bright specialty coffee. Here's what makes it special and the best Yirgacheffe beans available in Malaysia.",
   "url": "https://www.thebeanshub.com/posts/ethiopia-yirgacheffe-coffee-you-should-try",
   "datePublished": "2026-03-05",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "publisher": {
     "@type": "Organization",
     "name": "The Beans Hub",
@@ -341,7 +357,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <div class="hero-breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/library">Coffee Library</a><span>&rsaquo;</span><span>Origin Guide</span></div>
 <div class="hero-pills"><span class="hero-pill">Origin Guide</span></div>
 <h1>Ethiopia Yirgacheffe Coffee Guide — Taste, Price, Brewing &amp; Why It Matters</h1>
-<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 25 December 2026</span><span class="hero-meta-dot"></span><span>9 min read</span></div>
+<div class="hero-meta"><span>The Beans Hub</span><span class="hero-meta-dot"></span><span>Updated 26 December 2026</span><span class="hero-meta-dot"></span><span>9 min read</span></div>
 </div>
 </div>
 <figure class="hero-figure"><img src="/img/ethiopia-yirgacheffe-coffee-you-should-try.jpeg" alt="Ethiopia Yirgacheffe Coffee Guide — Taste, Price, Brewing &amp; Why It Matters"/></figure>
@@ -349,7 +365,7 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 <aside class="post-rail" aria-label="Article navigation">
 <a class="rail-back" href="/library">&larr; Back to Coffee Library</a>
 <p class="rail-title">Ethiopia Yirgacheffe Coffee Guide — Taste, Price, Brewing &amp; Why It Matters</p>
-<p class="rail-date">Updated 25 December 2026 · 9 min read</p>
+<p class="rail-date">Updated 26 December 2026 · 9 min read</p>
 <div class="rail-toc-title">On this page</div>
 <nav class="toc-nav" id="tocDesktop"><a class="toc-link" href="#what-is-ethiopia-yirgacheffe-coffee-actually">What is Ethiopia Yirgacheffe coffee, actually?</a>
 <a class="toc-link" href="#why-yirgacheffe-tastes-so-different">Why Yirgacheffe tastes so different</a>
@@ -699,17 +715,19 @@ body { font-family: "Outfit", sans-serif; background: var(--cream); color: var(-
 </div>
 </div>
 <div class="bean-shop-card">
-<img class="bean-shop-img" src="https://theroastthings.com/cdn/shop/files/TRT26_EthiopiaKokeShalaye_0415.jpg?v=1776342384&width=1024" alt="ETHIOPIA KOKE SHALAYE" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+<img class="bean-shop-img" src="https://theroastthings.com/cdn/shop/files/TRT26_EthiopiaKongaAme_0328.jpg?v=1775544503&amp;width=1024" alt="ETHIOPIA KONGA AMEDERARO" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
 <div class="bean-shop-imgph" style="display:none">☕</div>
 <div class="bean-shop-body">
 <div class="bean-shop-brand">The Roast Things</div>
-<h3 class="bean-shop-name">ETHIOPIA KOKE SHALAYE</h3>
-<div class="bean-shop-meta"><span>⚙️ Washed</span><span>☕ Filter</span></div>
-<div class="bean-shop-notes"><span class="note-tag">Blueberry</span><span class="note-tag">Grapefruit</span><span class="note-tag">Ginger flower</span></div>
+<h3 class="bean-shop-name">ETHIOPIA KONGA AMEDERARO</h3>
+<div class="bean-shop-meta"><span>⚙️ Natural</span><span>☕ Filter</span></div>
+<div class="bean-shop-notes"><span class="note-tag">Spice</span>
+<span class="note-tag">Mango</span>
+<span class="note-tag">Black tea</span></div>
 </div>
 <div class="bean-shop-foot">
 <div class="bean-shop-price">RM 145 <small>/ 200g</small></div>
-<a class="bean-shop-buy" href="https://theroastthings.com/products/ethiopia-koke-shalaye" rel="noopener" target="_blank" data-track="buy" data-bean="ETHIOPIA KOKE SHALAYE" data-roaster="The Roast Things">Buy Now ↗</a>
+<a class="bean-shop-buy" href="https://theroastthings.com/products/ethiopia-konga-amederaro" rel="noopener" target="_blank" data-track="buy" data-bean="ETHIOPIA KONGA AMEDERARO" data-roaster="The Roast Things">Buy Now ↗</a>
 </div>
 </div>
 <div class="bean-shop-card">
